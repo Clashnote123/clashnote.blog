@@ -3,7 +3,7 @@ title: 隐私说明
 h1: 隐私说明
 layout: page
 description: Clash Note 如何处理数据：站内无账号系统，搜索与对比在浏览器本地完成，仅用 localStorage 保存主题偏好。
-updated: 2026-11-06
+updated: 2026-12-12 12:00:00
 ---
 
 本页说明 clashnote.blog 在**当前代码版本**中如何处理数据。线上部署后如接入统计、评论或其他第三方服务，会同步更新本页。

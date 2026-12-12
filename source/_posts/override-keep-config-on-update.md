@@ -1,7 +1,7 @@
 ---
 title: Clash 规则覆写与防止更新覆盖配置
 date: 2026-11-06 10:13:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 13
 hub: wiki
 categories: [Mihomo 知识库]

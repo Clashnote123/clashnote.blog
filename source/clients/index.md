@@ -4,7 +4,7 @@ h1: Clash 下载：各系统客户端怎么选、去哪里下载
 layout: page
 seoTitle: Clash 下载：各系统客户端与官方下载渠道 | Clash Note
 description: Clash 下载前先看：Clash Verge Rev、Clash Party、FlClash 等客户端的官方项目页、最新稳定版核对记录、系统与 CPU 对照及安全下载注意事项。
-updated: 2026-12-11
+updated: 2026-12-12 12:00:00
 ---
 
 先说结论：**客户端请只从项目的官方发布页下载**，不要使用网盘、第三方站点转发的安装包。本站不托管任何客户端安装文件。

@@ -1,7 +1,7 @@
 ---
 title: 向机场客服索取 Clash 订阅：流程、话术与各家资料所列客服渠道
 date: 2026-11-07 10:02:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 23
 hub: tutorials
 categories: [机场选择]

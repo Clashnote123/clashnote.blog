@@ -1,7 +1,7 @@
 ---
 title: Clash 机场怎么选：先确认能不能导入，再看套餐与线路
 date: 2026-11-07 09:06:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 21
 hub: tutorials
 categories: [机场选择]

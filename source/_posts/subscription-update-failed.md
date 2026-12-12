@@ -1,7 +1,7 @@
 ---
 title: Clash 订阅更新失败、失效与版本兼容
 date: 2026-11-06 10:12:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 12
 hub: troubleshooting
 categories: [故障排查]

@@ -1,7 +1,7 @@
 ---
 title: Mihomo DNS 模式：Fake-IP 与 Redir-Host 有什么区别
 date: 2026-12-11 09:00:00
-updated: 2026-12-11 09:00:00
+updated: 2026-12-12 12:00:00
 order: 26
 hub: wiki
 categories: [Mihomo 知识库]

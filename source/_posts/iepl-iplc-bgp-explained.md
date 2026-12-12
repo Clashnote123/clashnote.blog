@@ -1,7 +1,7 @@
 ---
 title: IEPL、IPLC、BGP 机场线路有什么区别，怎么看资料
 date: 2026-11-07 09:02:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 17
 hub: wiki
 categories: [Mihomo 知识库]

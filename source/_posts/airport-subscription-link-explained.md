@@ -1,7 +1,7 @@
 ---
 title: 机场订阅链接是什么？官方客户端、订阅与 Clash 导入的关系
 date: 2026-11-07 10:01:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 22
 hub: tutorials
 categories: [机场选择]

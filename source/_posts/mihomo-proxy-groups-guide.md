@@ -1,7 +1,7 @@
 ---
 title: Mihomo 策略组（proxy-groups）怎么写：字段、类型与常见错误
 date: 2026-12-11 09:00:00
-updated: 2026-12-11 09:00:00
+updated: 2026-12-12 12:00:00
 order: 27
 hub: wiki
 categories: [Mihomo 知识库]

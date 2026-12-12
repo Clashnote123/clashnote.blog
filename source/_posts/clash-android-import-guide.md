@@ -1,7 +1,7 @@
 ---
 title: Android 使用 Clash 导入订阅教程（FlClash 等）
 date: 2026-11-07 09:05:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 20
 hub: tutorials
 categories: [新手入门]

@@ -3,7 +3,7 @@ title: 关于
 h1: 关于 Clash Note 与编辑原则
 layout: page
 description: 了解 Clash Note 的定位与编辑原则、技术资料与机场资料的来源和核查方式、测速方法、推广链接与佣金披露，以及错误资料的更正与隐私说明。
-updated: 2026-12-11
+updated: 2026-12-12 12:00:00
 ---
 
 Clash Note（clashnote.blog）是一个独立的中文内容站，主要内容是 **Clash / Mihomo 的使用教程、订阅导入、配置知识与故障排查**，另有一部分**机场订阅兼容与套餐资料**作为辅助。本站不是 Clash、Mihomo、Clash Verge Rev 等任何项目的官方网站，也不是任何机场的官方网站。

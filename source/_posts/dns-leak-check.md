@@ -1,7 +1,7 @@
 ---
 title: Clash DNS 泄露与 DNS 请求路径检查
 date: 2026-11-06 10:09:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 9
 hub: wiki
 categories: [Mihomo 知识库]

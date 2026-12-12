@@ -1,7 +1,7 @@
 ---
 title: Mihomo 配置里的 YAML 锚点与配置文件备份恢复
 date: 2026-12-11 09:00:00
-updated: 2026-12-11 09:00:00
+updated: 2026-12-12 12:00:00
 order: 29
 hub: wiki
 categories: [Mihomo 知识库]

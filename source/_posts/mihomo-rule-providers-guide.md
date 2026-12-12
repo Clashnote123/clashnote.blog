@@ -1,7 +1,7 @@
 ---
 title: Mihomo 规则集 rule-providers 入门：type、behavior 与 RULE-SET
 date: 2026-12-11 09:00:00
-updated: 2026-12-11 09:00:00
+updated: 2026-12-12 12:00:00
 order: 28
 hub: wiki
 categories: [Mihomo 知识库]

@@ -1,6 +1,6 @@
 <% page.type = 'home';
 const A = site.data.airports;
-const featured = A.slice(0, 5);
+const featured = A;
 const faqs = (site.data.faq || []).reduce((acc, g) => acc.concat(g.items), []).slice(0, 5);
 const quick = [
   ['clash-verge-rev-import-subscription', '订阅导入失败'],
@@ -55,7 +55,7 @@ const wiki = hub_posts('wiki');
 
 <section class="section alt">
   <div class="wrap">
-    <div class="sec-head"><div><h2>精选机场</h2><p class="muted">17 家机场资料库中的前五家（固定编辑顺序，并非性能排名）。价格以结算页为准，订阅获取方式见各家详情页。</p></div><a class="more" href="/airports/">查看全部 17 家 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="sec-head"><div><h2>精选机场</h2><p class="muted">本站整理的 17 家机场（固定编辑顺序，并非性能排名）。价格以结算页为准，订阅获取方式见各家详情页。</p></div><a class="more" href="/airports/">查看全部 17 家 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="a-grid">
       <% featured.forEach(function(a){ %><%- partial('partials/airport-card', { a: a }) %><% }) %>
     </div>

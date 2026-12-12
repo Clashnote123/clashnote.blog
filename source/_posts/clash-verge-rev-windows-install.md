@@ -1,7 +1,7 @@
 ---
 title: Clash Verge Rev Windows 11 安装与使用
 date: 2026-11-06 10:01:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 1
 hub: tutorials
 categories: [新手入门]

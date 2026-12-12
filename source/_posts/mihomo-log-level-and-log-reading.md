@@ -1,7 +1,7 @@
 ---
 title: Mihomo 日志级别与日志怎么看：从 error 到 debug
 date: 2026-12-11 09:00:00
-updated: 2026-12-11 09:00:00
+updated: 2026-12-12 12:00:00
 order: 30
 hub: wiki
 categories: [Mihomo 知识库]

@@ -1,7 +1,7 @@
 ---
 title: Clash 配置文件 YAML 报错怎么看、怎么改
 date: 2026-11-07 09:01:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 16
 hub: wiki
 categories: [Mihomo 知识库]

@@ -1,7 +1,7 @@
 ---
 title: 如何正确阅读机场节点测速图
 date: 2026-11-06 10:15:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 15
 hub: speedtests
 categories: [节点测速]

@@ -1,7 +1,7 @@
 ---
 title: 想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接
 date: 2026-11-09 11:01:00
-updated: 2026-12-11 12:00:00
+updated: 2026-12-12 12:00:00
 order: 25
 hub: tutorials
 categories: [机场选择]
