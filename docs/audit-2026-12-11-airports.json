@@ -1,0 +1,322 @@
+{
+ "brands": [
+  {
+   "slug": "lingdongyun",
+   "name": "灵动云",
+   "rawFileClaims": "原资料第五节：订阅链接已暂停提供（平台遭遇异常流量攻击），第三方客户端暂不支持导入 Clash、小火箭等；官方客户端账号登录；设备不限；客服渠道 Crisp 在线客服、工单、Telegram 公告频道，工单 24 小时内回复；优惠码 ld888 八折；60 节点（港20/台10/日10/新10/美10）；IEPL+BGP，穿云为 IPLC；1x；月付 ¥20 起；10-28 晚高峰文字实测记 Claude 三地均无法连接。无资料日期。",
+   "siteClaims": "editorial 与 airports.json 的 clashSupport：status=supported，lastVerified=2026-11-09，method=contact-support，称订阅需经 Crisp/工单领取；editorial FAQ 与 watch：站长已确认可导入 Clash，需通过官网客服渠道获取。价格、节点、优惠码、设备与原资料一致。speedtests.yml 为 2026-11-09 站长提供截图记录（Claude 可用 110 ms，未独立复测）。",
+   "conflicts": [
+    "原资料写订阅已暂停、暂不支持导入 Clash，站点写成已确认可导入，仅有站长口头证实；站长在总指令与 2026-11-09 两次表述，均无书面记录或截图",
+    "站点把暂停原因（遭遇流量攻击）与站长声明并列，但没有任何关于暂停是否已解除的来源",
+    "airports.json 仍保留旧 measured（10-28，Claude 三地无法连接），与 speedtests.yml（11-09，Claude 可用）互相矛盾；页面已改用新记录，但旧数据仍留在数据文件里",
+    "clashSupport.lastVerified=2026-11-09 实为站长表述日期，并非服务商或实测核验日期",
+    "原资料 raw-data/01 的『适合人群』与 Desktop\\MD AND SEO 下原始文件不一致（项目内已改写，对应提交 bf15366），raw-data 目录被 .gitignore 忽略，无法追溯",
+    "资料无日期，officialUrl 为空，platforms 为 null（原资料未列系统）"
+   ],
+   "dataIssues": [
+    "sourceDate=null、officialUrl=null、platforms=null、englishName=null",
+    "旧 measured 记录残留在 airports.json"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确写『订阅已暂停、暂不支持导入 Clash』，属直接冲突；站长声明（owner_statement）无书面记录，原资料为较早期品牌文件。冲突且双方都缺当前有效验证，按证据强度只能判为证据不足。如站长补充客服答复截图，可升为 support_after_contact。"
+  },
+  {
+   "slug": "muguang-jiasu",
+   "name": "暮光加速",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭（原因：防订阅外泄）；设备不限；Windows/macOS/iOS/Android；客服工单 24 小时；付款：支付宝，微信、USDT 需联系客服；优惠码 mm88 八折（不适用年付轻量版）；55 节点（无分地区数）；BGP+IPLC；1x。",
+   "siteClaims": "clashSupport=supported（站长证实，品牌资料写『不推荐』）；editorial 称订阅需经官网客服获取；价格、55 节点、mm88、24 小时工单与原资料一致。",
+   "conflicts": [
+    "原资料只写『不推荐』，未写不支持，站点升级为『已确认可导入』，仅有站长转述",
+    "站点 FAQ『17 家统一支付宝，大额可联系客服用微信或 USDT』看起来只来自本家原资料，被推广到全部 17 家"
+   ],
+   "dataIssues": [
+    "无分地区节点数（regionCounts=null）",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只表示不推荐，不构成不支持；站长称需联系客服获取订阅，与『不推荐』不直接冲突。证据级别为 owner_statement，未书面核验，故不能定为 confirmed_supported，只能定为需联系客服申请。"
+  },
+  {
+   "slug": "breezenet",
+   "name": "微风网络",
+   "rawFileClaims": "订阅链接不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）；第三方客户端不支持导入 Clash、小火箭；设备不限、共用流量；iOS 通过 Nextin；客服 7×24 小时，夜间 AI 客服；优惠码 weifeng90 九折；53 节点（港14/日14/新10/美10/台5）；全 IPLC；全节点住宅 IP；原文称『每GB约¥0.13，34家中并列第1』。无倍率字段。",
+   "siteClaims": "clashSupport=supported（站长证实），evidence 保留『2026 年 10 月起新订单不提供订阅』；editorial 写站长已确认可导入、需客服获取；34 家表述已移除；约 ¥0.13/GB 保留为资料自述。",
+   "conflicts": [
+    "原资料明确『2026 年 10 月起新订单不支持』，站点改为已确认支持，仅站长转述且无书面记录",
+    "站点 evidence 保留了原资料『新订单不提供订阅』的原文，与同卡片的『已确认可导入』并列，读者会看到互相矛盾的陈述",
+    "原资料没有列客服渠道，只有客服时间，站点 howTo 只能写『官网客服渠道』，未能给出具体联系方式",
+    "原资料的『34 家中并列第1』被剔除，站点保留『约 ¥0.13/GB』（已按 ¥25÷200 复算为 0.125，属资料自述）"
+   ],
+   "dataIssues": [
+    "multiplier=null（原资料无倍率）",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确写新订单不提供订阅、不支持导入第三方客户端（2026-10），与站长 11-09 的口头说法直接冲突；站长无书面证据，品牌文件又是较早期但明确的反向政策，证据不足以判断当前状态。"
+  },
+  {
+   "slug": "feimaoyun",
+   "name": "飞猫云",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备不限；总节点 57，但分地区 20+10+10+10+10+3=63；全 IPLC；1x；优惠码 flycat888 八折，新用户专享，仅季付及以上；不限时套餐 1000GB ¥680，重置 ¥612；定制套餐 ¥550/月；未列客服渠道与客服时间。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 如实标出 57 与 63 的矛盾；价格、优惠码一致；定制套餐 ¥550 在 airports.json 有，editorial 正文未提。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述",
+    "节点总数 57 与分地区合计 63 为原资料内部矛盾，站点并列展示，未解决",
+    "原资料没有任何客服渠道，站点 howTo 只能写『具体渠道以官网用户中心为准』"
+   ],
+   "dataIssues": [
+    "原资料无 services 字段，客服渠道、时间均空",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料仅不推荐，不构成不支持；站长称需联系客服获取订阅，属 owner_statement，无书面核验，且原资料没有任何客服渠道，只能判为需联系客服申请。"
+  },
+  {
+   "slug": "dalaoyun",
+   "name": "大佬云",
+   "rawFileClaims": "订阅链接不提供（只能使用官方客户端）；第三方客户端不支持导入 Clash、小火箭；设备不限；Windows/macOS/Android，iOS 通过 Nextin；客服 7×24 真人；付款仅支持支付宝；优惠码 dly88 七折（未写适用范围）；6 地区 60 节点，IEPL；周期套餐 1x；初云福利版 120GB ¥19.99/月，无半年付；官方不提供试用；原文称『入门价低于34家中位数』。",
+   "siteClaims": "clashSupport=supported（站长证实），evidence 保留原资料『不提供订阅，不支持导入』；editorial 各处写站长已确认可导入。editorial.fit 仍保留『可以接受仅用官方客户端的用户』。价格、节点、dly88 与原资料一致；『2026 年 9 月新上线』仍作品牌自述。",
+   "conflicts": [
+    "原资料明确不提供订阅、不支持导入第三方客户端，站点改为已确认可导入，仅站长转述",
+    "editorial.fit 残留『用量不大、可以接受仅用官方客户端的用户』与新结论矛盾（同卡片 FAQ 说可经客服获取订阅）",
+    "站点 FAQ 称大额可联系客服用微信或 USDT，原资料写『仅支持支付宝』，两者冲突",
+    "原资料称『晚高峰不限速、单节点最高 2.5Gbps』为品牌自述，无实测"
+   ],
+   "dataIssues": [
+    "dly88 适用范围未写",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确不提供订阅、不支持导入，站长口头说法无书面记录，两者直接冲突，且新上线品牌无长期记录，证据不足。"
+  },
+  {
+   "slug": "yinxingren",
+   "name": "隐形人",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；周期套餐不限设备，一次性流量包限 1/2/3 台；Windows/macOS/Linux/iOS/Android；节点 50+（港20/台10/日10/新10/美10/韩2，合计 62）；IEPL+BGP；1x；优惠码 yxr888 未写折扣；退款支持，适用范围以条款为准；未列客服渠道。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 称订阅需经官网客服；价格、设备限制与资料一致；FAQ 说明 yxr888 折扣未标注。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述",
+    "原资料无客服渠道，站点 howTo 只能写泛指的『官网用户中心客服渠道』",
+    "『50+ 个节点』与分地区合计 62 不完全对应（非矛盾，但口径松散）"
+   ],
+   "dataIssues": [
+    "yxr888 无折扣、无适用范围",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只不推荐，未否定；站长称需联系客服获取订阅，owner_statement 级别，无书面核验，无具体客服渠道可验证。"
+  },
+  {
+   "slug": "tiziyun",
+   "name": "梯子云",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备不限；自研全平台客户端（含 Android、iOS）；节点 50+，6 地区，无分地区数；IEPL+BGP 三网优化与高速中转；1x；优惠码 tzy888 未写折扣；原资料没有客服渠道、退款与试用政策；AI 工具只列 ChatGPT。",
+   "siteClaims": "clashSupport=supported（站长证实，2026-11-07 曾是待核实）；editorial 称订阅需经官网客服获取，并写明客服渠道、退款与试用政策资料未提供。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述（11-07 时仍为待核实，11-09 改为已确认，期间无新书面证据）",
+    "原资料没有任何客服渠道，要求用户『联系官网客服』但站点无法给出渠道",
+    "站点称订阅须由客服提供，editorial.watch 又写客服渠道资料未提供，二者并列自相矛盾"
+   ],
+   "dataIssues": [
+    "tzy888 折扣与范围未写",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料仅不推荐；站长称需联系客服获取订阅，属 owner_statement，无书面核验；且未提供客服渠道，不能升级为已确认支持。"
+  },
+  {
+   "slug": "flyv",
+   "name": "飞V",
+   "rawFileClaims": "订阅链接不对外发放（防外泄），第三方客户端不支持导入 Clash、小火箭；设备常规周期套餐不限，所有设备共享流量；Windows/macOS/Android/iOS，电视盒子/软路由先问客服；客服渠道：官网用户中心工单；官网 flyv.site；60 节点，IEPL/IPLC/BGP 分地区标注；优惠码 fly20 八折，新用户首单；长周期只写比例（95%/90%/85%）；防骗提醒『¥9.9/月』『1折码』非官方。项目内 raw-data 有推广链接 varnexa.flyvaff.com，但 Desktop 原始文件该行为空。",
+   "siteClaims": "clashSupport=supported（站长证实），evidence 保留『不对外发放订阅、不支持导入』；editorial 写站长已确认可导入、需客服获取；airports.json 有 referralUrl=varnexa.flyvaff.com，officialUrl=flyv.site；editorial.seoDesc 提官网 flyv.site。DATA_AUDIT 与 README 仍写『飞V 无推广链接，仅官网』。",
+   "conflicts": [
+    "原资料明确不对外发放订阅链接、不支持导入第三方客户端，站点改为已确认可导入，仅站长转述",
+    "推广链接冲突：Desktop 原始资料该字段为空，DATA_AUDIT 第 1 节与 README 称『无推广链接、未生成邀请码』，但 raw-data/08、airports.json 与提交 a1fd0b2『Add FlyV referral link』已加入推广链接，页面 CTA 优先使用推广链接并标 sponsored；文档未同步",
+    "原资料购买流程第 1 步写在官网 flyv.site 注册，站点 CTA 却指向 varnexa.flyvaff.com 推广链接",
+    "airports.json 的 lineTypeText 为空，线路详情在别的字段，列表/对比页可能出现空线路"
+   ],
+   "dataIssues": [
+    "lineTypeText 为空",
+    "长周期折扣只有比例，无价格",
+    "raw-data 与原始文件不一致（08 推广链接为后期添加），且 raw-data 被 .gitignore 忽略",
+    "sourceDate 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确『不对外发放订阅、不支持导入』，且设计初衷是保护线路；站长口头声明无书面记录，两者直接冲突，证据不足。"
+  },
+  {
+   "slug": "wanglang",
+   "name": "浪网",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备不限；Windows 10+/macOS 10.15+/iOS 12+/Android 5+；客服 24/7 在线；优惠码 lw888 八折，新用户首单专享；6 地区 50+ 节点；月付为 BGP+专线出口，年付标准为全 IPLC；1x；商业档 2000GB ¥200；定制线路包 ¥640/月；原文称『34 家中排第 1』。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 称订阅需经官网客服；价格、线路类型区分、lw888 与资料一致；34 家表述已删。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述",
+    "原资料写 24/7 在线协助但未写渠道，站点 howTo 无法给出具体渠道"
+   ],
+   "dataIssues": [
+    "sourceDate/officialUrl 为空",
+    "无分地区节点数"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料仅不推荐；站长称需联系客服获取订阅（owner_statement，无书面核验）；无明确渠道，故为需联系客服申请，不能判为已确认支持。"
+  },
+  {
+   "slug": "wuyou",
+   "name": "无忧",
+   "rawFileClaims": "订阅链接不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）；第三方客户端不支持导入 Clash、小火箭；设备不限；客服 7×24，夜间 AI 客服；优惠码 wuyou666 八折，不适用 MINI；IPLC，1x；月付 ¥19 起，年付 MINI ¥79；无半年付；跨境电商与 TikTok 直连。",
+   "siteClaims": "clashSupport=supported（站长证实），evidence 保留原资料『2026 年 10 月起新订单不提供订阅』；editorial 写站长已确认可导入、需客服获取；价格与 wuyou666 一致。",
+   "conflicts": [
+    "原资料明确 2026 年 10 月起新订单不支持，站点改为已确认可导入，仅站长转述",
+    "站点 evidence 保留原资料『新订单不提供订阅』与『已确认支持』并列",
+    "原资料无客服渠道，只有时间"
+   ],
+   "dataIssues": [
+    "sourceDate/officialUrl 为空",
+    "无分地区节点数"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确 2026-10 起新订单不提供订阅、不支持第三方客户端，站长 11-09 说法无书面记录，直接冲突且双方都不是当前验证，证据不足。"
+  },
+  {
+   "slug": "firefly",
+   "name": "Firefly",
+   "rawFileClaims": "订阅链接不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）；第三方客户端不支持导入 Clash、小火箭；设备不限；客服 7×24，夜间 AI 客服；优惠码 firefly 八折，新用户专享，不适用年付版；IPLC；原生 IP；无倍率字段；无半年付；资料未列系统。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 写站长已确认可导入、需客服获取；价格、优惠码与资料一致；FAQ『Firefly 和飞V 的 Firefly 是一回事吗』表述容易混淆。",
+   "conflicts": [
+    "原资料明确 2026 年 10 月起新订单不支持，站点改为已确认可导入，仅站长转述",
+    "原资料没有倍率，站点未补充，但 editorial 未说明",
+    "原资料无客服渠道，只有时间"
+   ],
+   "dataIssues": [
+    "multiplier=null、platforms 空",
+    "FAQ 标题『Firefly 和飞V 的 Firefly』措辞错乱",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确新订单不提供订阅、不支持导入，站长口头说法无书面记录，直接冲突，证据不足。"
+  },
+  {
+   "slug": "weituyun",
+   "name": "唯兔云",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备不限；客服全天在线；优惠码 rabbit 九折，新用户专享；节点 50+，分地区 20/10/10/10/10/2/1/1/1 合计 65；全 IPLC，年付加强专线为 IEPL；周期套餐含节假日限时档 ¥14.9；别名 V2云。",
+   "siteClaims": "clashSupport=supported（站长证实，11-07 曾为待核实，11-09 改为已确认）；editorial 称订阅需经官网客服；常规起价 ¥19.9（不计限时档）。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述（11-07 时站长称待核实，11-09 改口，无新书面证据）",
+    "『50+ 节点』与分地区合计 65 口径不一致",
+    "原资料无客服渠道，仅写『全天在线』"
+   ],
+   "dataIssues": [
+    "sourceDate/officialUrl 为空",
+    "限时档是否有效未知"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只不推荐；站长称需联系客服获取订阅，owner_statement 级别；站长自己 11-07 到 11-09 的状态曾变化，可靠性有限，但与资料不直接冲突，故为需联系客服申请。"
+  },
+  {
+   "slug": "lingmao",
+   "name": "灵猫",
+   "rawFileClaims": "订阅链接不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）；第三方客户端不支持导入 Clash、小火箭；设备不限；客服全天在线，增加节点需提交工单；优惠码 lingmao 八折（不适用年付小包）；全 IPLC；Small ¥25 / Big ¥45；大流量定制 ¥999/月；原文称『34 家中最低 ¥0.082/GB』。",
+   "siteClaims": "clashSupport=supported（站长证实），但 evidence 字符串里残留『站长表示 Clash 兼容待核实』（旧版本）；editorial.watch 仍写『2026 年 10 月起新订单只能使用官方客户端，老用户例外』，同卡 FAQ 却写『站长已确认可导入』。",
+   "conflicts": [
+    "原资料明确 2026 年 10 月起新订单不支持，站点改为已确认可导入，仅站长转述",
+    "站点内部自相矛盾：editorial.watch 保留『新订单只能使用官方客户端』，FAQ 却写已确认可导入",
+    "airports.json evidence 同时包含『Clash 兼容待核实』与『站长证实』两种相反状态",
+    "站长 11-07 称灵猫待核实，11-09 改称已确认，无书面证据",
+    "原资料无倍率以外的客服渠道，只有『全天在线』与『增加节点需提交工单』"
+   ],
+   "dataIssues": [
+    "evidence 文字残留旧状态",
+    "『约 ¥0.082/GB』为年付口径资料自述",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确 2026-10 新订单不支持，站长说法无书面记录且站长自己的表述曾变化，站点内部又同时保留两种相反表述，证据不足。"
+  },
+  {
+   "slug": "quanqiuyun",
+   "name": "全球云",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备常规套餐不限；Windows/macOS/iOS/Android/路由器；付款方式支付宝、微信、USDT；优惠码 qq88 八折，不适用独享私人专线；节点 60+，分地区只列港20/台10/日10/新10/美10；BGP+专线出口，轻量版全 IPLC；长周期三年付 6 折；未列客服渠道。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 称订阅需经官网客服；FAQ 与文章称 17 家统一通过支付宝付款。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述",
+    "站点 FAQ『17 家统一支付宝，大额联系客服用微信或 USDT』与原资料写『支付宝、微信、USDT』直接冲突",
+    "原资料无客服渠道，站点 howTo 无法给出具体渠道"
+   ],
+   "dataIssues": [
+    "60+ 节点与分地区合计 60 口径不一致（马来西亚、德国、土耳其、巴西等无节点数）",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只不推荐，不构成不支持；站长称需联系客服获取订阅，owner_statement 级别，无书面核验，无客服渠道可验证。"
+  },
+  {
+   "slug": "kuajie",
+   "name": "跨界",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；设备不限登录设备数；客服渠道在线客服；付款方式微信、支付宝；优惠码 kuajie 八折，新用户专享；IPLC，1x；无半年付、无不限时包、高档位未列季付；原文称『顶档1800GB在34家中并列第2』。",
+   "siteClaims": "clashSupport=supported（站长证实）；editorial 称订阅需经官网客服（资料所列在线客服）；34 家表述已删；FAQ 称 17 家统一支付宝。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述（11-07 时曾为待核实）",
+    "站点 FAQ『17 家统一通过支付宝』与原资料写『微信、支付宝』冲突（微信可直接付，而非需联系客服）"
+   ],
+   "dataIssues": [
+    "sourceDate/officialUrl 为空",
+    "无不限时流量包"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只不推荐；站长称需联系客服获取订阅，属 owner_statement，无书面核验；原资料确有在线客服渠道，故判为需联系客服申请，不是已确认支持。"
+  },
+  {
+   "slug": "shanyue",
+   "name": "闪跃",
+   "rawFileClaims": "订阅链接不推荐使用，第三方客户端不推荐导入 Clash、小火箭；流量规则、设备数仅写『以官网说明为准』；Windows/macOS/iOS/Android/Linux；全 IPLC；原生 IP；无倍率字段；优惠码 shanyue 八折（不适用年付版）；入门约 ¥0.16/GB（品牌自述）；未列客服渠道。",
+   "siteClaims": "clashSupport=supported（站长证实，11-07 曾待核实）；editorial 称订阅需经官网客服；流量规则与设备数显示为『以官网为准』；¥0.16/GB 按 24÷150 复算相符。",
+   "conflicts": [
+    "原资料只写『不推荐』，站点升级为已确认可导入，仅站长转述（11-07 时曾为待核实）",
+    "原资料无客服渠道，站点 howTo 无法给出具体渠道",
+    "流量规则与设备数资料未提供，站点无法判断订阅方式下的设备限制"
+   ],
+   "dataIssues": [
+    "traffic rules 与 devices 缺失，multiplier=null",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "support_after_contact",
+   "compatBasis": "原资料只不推荐；站长称需联系客服获取订阅，owner_statement 级别，无书面核验，原资料缺流量规则与设备说明，不能判为已确认支持。"
+  },
+  {
+   "slug": "sogoyun",
+   "name": "Sogo云",
+   "rawFileClaims": "订阅链接不提供（只能使用自研官方客户端）；第三方客户端不支持导入 Clash、小火箭；设备不限；Windows/macOS/iOS/Android/软路由；优惠码 SOGO10000 九折（未写适用范围）；节点 55，分地区港20/台5/日10/新10/美10（合计 55）；称覆盖 15 个国家和地区，但资料只列 13 个名称；IEPL+三网 BGP；每 30 天刷新流量；无试用；未列客服渠道。",
+   "siteClaims": "clashSupport=supported（站长证实），evidence 保留原资料『不提供订阅，不支持导入』；editorial 写站长已确认可导入、需客服获取；editorial 如实标出 15 国与五地区合计 55 的口径差异。",
+   "conflicts": [
+    "原资料明确不提供订阅、不支持导入第三方客户端，站点改为已确认可导入，仅站长转述",
+    "『覆盖 15 个国家和地区』与分地区只列 5 个地区、其余地区无节点数，口径不一致（资料内部）",
+    "原资料无客服渠道，站点 howTo 无法给出具体渠道"
+   ],
+   "dataIssues": [
+    "SOGO10000 适用范围未写",
+    "sourceDate/officialUrl 为空"
+   ],
+   "suggestedCompat": "unverified",
+   "compatBasis": "原资料明确不提供订阅、不支持导入，站长口头说法无书面记录，直接冲突，证据不足。"
+  }
+ ],
+ "crossBrandIssues": [
+  "证据级别问题：17 家的 clashSupport.status 全部为 supported，lastVerified 全部为 2026-11-09，evidence 为『站长证实』，无书面记录或截图；lastVerified 实为站长表述日期，并非服务商或实测核验日期，易被误读为已核验。按证据强度，大多只能是 support_after_contact，8 家与原资料直接冲突者为 unverified。",
+  "8 家原资料明确写不支持或已暂停（灵动云、微风、大佬云、飞V、无忧、Firefly、灵猫、Sogo云），页面却统一写『站长已确认可导入』；站点把这一结论硬编码在 airport.ejs 第 61 行和 airports.ejs 第 28 行，没有按品牌区分证据级别，也没有显示与原资料的冲突。",
+  "9 家原资料只写『不推荐』（暮光、飞猫云、隐形人、梯子云、浪网、唯兔云、全球云、跨界、闪跃）：不推荐不等于不支持，与站长说法不直接冲突。",
+  "编辑内容残留旧说法：editorial 大佬云 fit 仍写『可以接受仅用官方客户端的用户』；灵猫 watch 仍写『2026 年 10 月起新订单只能使用官方客户端，老用户例外』，与同卡 FAQ『站长已确认可导入』并存；灵猫 clashSupport.evidence 里还残留『站长表示 Clash 兼容待核实』。",
+  "站长陈述随时间变动：2026-11-07 称 6 家待核实（梯子云、唯兔云、灵猫、全球云、跨界、闪跃），11-09 称全部 17 家可导入，无新增书面证据。",
+  "新字段未落地：working tree 的 compare.ejs 读取 clashSupport.compat（5 类：confirmed_supported 等），但 airports.json 只有 status，没有 compat 字段，因此对比表『Clash 订阅获取』一列 17 家全部显示『待核实』；且 DATA_AUDIT 第 7 节写站内不再展示兼容状态，与新对比表列矛盾。",
+  "DATA_AUDIT.md 过时：第 1 节、第 3 节、README 仍写『飞V 无推广链接，仅官网』，但 raw-data/08、airports.json 与提交 a1fd0b2 已加推广链接；第 5–6 节的状态表被第 9 节覆盖，易让读者误读。",
+  "raw-data 并非原样：项目内 01_灵动云.md 的适合人群和 08_飞V.md 的推广链接与 Desktop\\MD AND SEO 下原始文件不一致（其余 15 个哈希相同）；raw-data 被 .gitignore 忽略，改动不可追溯。",
+  "付款方式泛化：FAQ 与文章 airport-differences-by-need 写『17 家统一通过支付宝，大额可联系客服用微信或 USDT』，原资料只有 4 家写了付款方式：暮光（支付宝，微信、USDT 需联系客服）、大佬云（仅支付宝）、全球云（支付宝、微信、USDT）、跨界（微信、支付宝）；其余 13 家无资料，该声明无法追溯，且与大佬云、全球云、跨界冲突。",
+  "客服渠道：原资料只有灵动云（Crisp、工单、Telegram）、暮光（工单）、飞V（用户中心工单）、跨界（在线客服）写了具体渠道，其余 13 家要么没有渠道（飞猫云、隐形人、梯子云、全球云、闪跃、Sogo云），要么只写了在线时间，站点要求用户『联系官网客服』却无法给出渠道。",
+  "资料无日期：17 家 sourceDate=null、officialUrl 基本为空（仅飞V 有）、站长声明 11-09 距今已逾一个月（当前 2026-12-11），未复核。",
+  "缺字段：倍率缺失（微风、Firefly、闪跃）、分地区节点数缺失（暮光、大佬云、梯子云、浪网、无忧、Firefly、灵猫、跨界、闪跃）、优惠码折扣或范围缺失（隐形人、梯子云、大佬云适用范围、Sogo 范围）。",
+  "节点口径矛盾：飞猫云总数 57 ≠ 分地区合计 63；Sogo 称 15 个国家和地区，分地区只列 5 地；唯兔云『50+』与分地区合计 65、隐形人『50+』与合计 62 口径松散。",
+  "灵动云测速：airports.json 仍保留旧 measured（10-28，Claude 无法连接），speedtests.yml 为 11-09（Claude 可用）；记录本身有 NRT 日本 / 台湾8 不一致、上传 > 下载等自标注疑点，且只有 1 家有测速。",
+  "34 家表述：5 条品牌自述已剔除（微风、大佬云、浪网、灵猫、跨界），但保留『约 ¥0.13/GB』『约 ¥0.082/GB』等单价自述；本站无 34 家的比较依据，符合『不编造』。",
+  "undefined/null 泄漏：已检查 source/_data 的 yml 与 _posts、about、faq，没有发现 undefined、NaN 或字符串 null；public/ 下 2 个旧构建文件仅命中中文『Clash：』，不属于泄漏。airports.json 中大量字段为 null，需靠模板兜底。",
+  "重复 id：airports.json 的 id、slug、rank、referralUrl、coupon.code 均无重复；speedtests.yml 仅 1 条，无重复。",
+  "raw-data 部分内部口径：品牌 Firefly 与飞V 的 FAQ 措辞容易混淆；飞V 资料写 60个节点（缺少空格）；多家为品牌自述（低延迟、晚高峰稳定、2.5Gbps、住宅 IP），站点标为资料自述，无独立实测。"
+ ]
+}

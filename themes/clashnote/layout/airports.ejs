@@ -5,6 +5,8 @@ const byGB = A.slice().sort((x, y) => (y.derived.maxMonthlyGB || 0) - (x.derived
 const five = ['香港', '台湾', '日本', '新加坡', '美国'];
 const allFive = A.filter(a => five.every(r => airport_regions(a).includes(r))).length;
 const withOnce = A.filter(a => a.plans.onetime.length).length;
+const nUnv = A.filter(a => (a.clashSupport || {}).compat === 'unverified').length;
+const nContact = A.filter(a => (a.clashSupport || {}).compat === 'support_after_contact').length;
 const le20 = A.filter(a => a.derived.minMonthly.price <= 20).length;
 const allRegions = ['香港', '台湾', '日本', '新加坡', '美国', '韩国', '马来西亚', '英国', '德国', '法国', '日本'].filter((v, i, s) => s.indexOf(v) === i);
 page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -25,11 +27,11 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
         <li>常规周期套餐的月付起价在 <strong><%= yuan(byMin[0].derived.minMonthly.price) %>（<%= byMin[0].name %>）至 <%= yuan(byMin[byMin.length - 1].derived.minMonthly.price) %>（<%= byMin[byMin.length - 1].name %>）</strong>之间，其中 <%= le20 %> 家起价不超过 ¥20。</li>
         <li>单档月流量最大的是 <strong><%= byGB[0].name %>（<%= gb(byGB[0].derived.maxMonthlyGB) %>）</strong>，其后是 <%= byGB[1].name %>、<%= byGB[2].name %>（均为 <%= gb(byGB[1].derived.maxMonthlyGB) %>）。</li>
         <li>全部 17 家都有年付小包，<%= withOnce %> 家提供不限时流量包；年付、不限时与月付套餐口径不同，不能直接比较。</li>
-        <li>站长已确认这些机场都可以通过订阅链接导入 Clash 等第三方客户端，订阅链接需通过官网客服渠道获取（没有公开入口），流程见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。</li>
+        <li>这些机场都没有公开的订阅入口。站长转述可通过客服渠道获取 Clash 订阅（无书面记录）；其中 <%= nContact %> 家的品牌资料只写“不推荐”导入第三方客户端，<%= nUnv %> 家的品牌资料写的是不支持或暂停，与站长转述不一致、待核实。流程见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。</li>
       </ul>
       <p class="tiny">以上数字均由本站机场资料自动统计，实际价格以官网结算页为准。</p>
     </div>
-    <p class="info-strip"><strong>想用 Clash 导入？</strong>想用 Clash 等第三方客户端：订阅链接需通过官网客服渠道获取，没有公开入口。先读：<a href="/posts/register-official-account-get-clash-subscription/">注册官方账号并向客服索取订阅</a> · <a href="/posts/airport-subscription-link-explained/">机场订阅链接是什么</a> · <a href="/posts/get-clash-subscription-from-support/">向客服索取 Clash 订阅</a> · <a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a>。</p>
+    <p class="info-strip"><strong>想用 Clash 导入？</strong>想用 Clash 等第三方客户端：这些机场没有公开的订阅入口，请通过官网客服渠道询问。先读：<a href="/posts/register-official-account-get-clash-subscription/">注册官方账号并向客服索取订阅</a> · <a href="/posts/airport-subscription-link-explained/">机场订阅链接是什么</a> · <a href="/posts/get-clash-subscription-from-support/">向客服索取 Clash 订阅</a> · <a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a>。</p>
   </div>
 </section>
 

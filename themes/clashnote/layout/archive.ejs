@@ -6,5 +6,6 @@ page.title = heading;
 <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span aria-current="page"><%= heading %></span></nav></div>
 <section class="page-hero"><div class="wrap"><h1><%= heading %></h1><p class="lead">共 <%= page.posts.length %> 篇。想按主题浏览，请从<a href="/tutorials/">教程目录</a>进入。</p></div></section>
 <div class="wrap">
+  <h2 class="sr-only">文章列表</h2>
   <div class="post-grid"><% page.posts.sort('-date').forEach(function(p){ %><%- partial('partials/post-card', { p: p }) %><% }) %></div>
 </div>

@@ -44,14 +44,14 @@ ${air.length} 家机场按**固定的编辑顺序**排列，**不是性能排名
 |---|---|---|---|---|---|
 ${rows.join('\n')}
 
-**Clash 订阅怎么拿：** 站长已确认上述机场都可以通过订阅链接导入 Clash 等第三方客户端，订阅链接**需要通过官网客服渠道获取**，没有公开入口。具体套餐与获取方式以客服答复为准（该结论目前为站长转述，无书面记录）。
+**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 ${air.filter(a => a.clashSupport.compat === 'support_after_contact').length} 家的品牌资料只写“不推荐”，${air.filter(a => a.clashSupport.compat === 'unverified').length} 家写的是不支持或暂停、与站长转述不一致，标为待核实。具体以客服答复为准。
 
 - 流程与话术：[向机场客服索取 Clash 订阅](${SITE}/posts/get-clash-subscription-from-support/)
 - 完整路线：[想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接](${SITE}/posts/register-official-account-get-clash-subscription/)
 - 选择思路：[Clash 机场怎么选](${SITE}/posts/how-to-choose-clash-airport/)、[17 家机场各有什么不同](${SITE}/posts/airport-differences-by-need/)
 - 并排对比价格与流量：[套餐对比](${SITE}/compare/)
 
-**付款方式：** 17 家统一通过支付宝付款；金额较大（超过 ¥500–¥1000）可联系客服使用微信或 USDT 渠道。
+**付款方式：** 据站长说明，这些机场统一通过支付宝付款；金额较大（超过 ¥500–¥1000）可联系客服使用微信或 USDT 渠道，具体以客服答复和结算页为准。
 
 > **商业披露：** 表中"官网注册"为推广链接（sponsored），通过链接注册可能为本站带来佣金，但不影响购买价格。本站为独立内容站，不是 Clash、Mihomo 或任何客户端、机场的官方网站。
 

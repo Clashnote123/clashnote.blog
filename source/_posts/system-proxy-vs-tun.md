@@ -1,7 +1,7 @@
 ---
 title: Windows 系统代理与 TUN 模式有什么区别
 date: 2026-11-06 10:07:00
-updated: 2026-11-06 10:07:00
+updated: 2026-12-11 12:00:00
 order: 7
 hub: tutorials
 categories: [新手入门]
@@ -50,3 +50,22 @@ sources:
 ## 五、一个常见坑
 
 关闭客户端后系统代理没有还原，导致浏览器无法上网，见[退出 Clash 后 Windows 仍无法联网](/posts/windows-no-internet-after-exit/)。
+
+## 你可能遇到的问题
+
+- 浏览器能用，但某些软件不走代理；
+- 开了 TUN 之后网络反而异常；
+- 关闭客户端后无法上网，不知是系统代理残留还是 TUN 导致。
+
+## 失败后的下一步
+
+先只保留一种方式：只开系统代理，确认浏览器正常；再关闭它，单独测试 TUN。TUN 无法开启见[TUN 模式无法开启的排查](/posts/tun-mode-cannot-enable/)；开着也打不开网页见[已连接但无法访问网页](/posts/connected-but-no-web/)。
+
+## 回退方法
+
+不再使用时，在客户端中关闭 TUN 与系统代理，再正常退出。若仍无法联网，到 Windows 设置的代理页确认'使用代理服务器'已关闭，并参考[退出 Clash 后 Windows 仍无法联网](/posts/windows-no-internet-after-exit/)。
+
+## 更新记录
+
+- 2026-11-06：首次发布。
+- 2026-12-11：按全站审计补充结构（正常结果判断、失败后的下一步、回退方法与更新记录）。

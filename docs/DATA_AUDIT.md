@@ -108,3 +108,8 @@
 - 新增文章：`/posts/register-official-account-get-clash-subscription/`。
 - 卡片简介加长（每家补充倍率、套餐、客户端、客服等资料事实）。
 - 风险提示：品牌原资料对其中多家写的是不支持或不推荐；该结论目前只有站长转述，建议留存各家客服答复截图。
+
+## 11. 更正与最新口径（2026-12-11，以本节与 CLASHNOTE_AIRPORT_DATA_CONFLICTS.md 为准）
+- **飞V 推广链接：** 第 1、3 节与 README 早期写的"飞V 无推广链接，仅官网"已过时。2026-11-09 起 `raw-data/08_飞V.md`、`airports.json` 已有推广链接（`varnexa.flyvaff.com`），页面按钮使用推广链接并标 sponsored，官网 `flyv.site` 保留在数据中。
+- **兼容性：** 第 5–6、9 节中的"17 家均 supported"已废弃。现为 5 级 `compat`：support_after_contact 9 家、unverified 8 家，没有 confirmed_supported；证据仅为站长转述，无书面记录；`lastVerified` 为 null。详见 CLASHNOTE_AIRPORT_DATA_CONFLICTS.md。
+- **旧测速文字记录：** 10-28 的资料内文字记录（含"Claude 三地无法连接"）已从数据中移除，测速只读 `source/_data/speedtests.yml`。

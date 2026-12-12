@@ -121,7 +121,7 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
   // ---------- sitemap.xml ----------
   const urls = [];
   const add = (loc, lastmod) => urls.push({ loc, lastmod });
-  add('/', '2026-11-06');
+  add('/', locals.posts.toArray().map(p => (p.updated || p.date).format('YYYY-MM-DD')).sort().pop());
   Object.keys(pageMeta).forEach(k => add('/' + k));
   add('/airports/'); add('/compare/');
   airports.forEach(a => add(`/airports/${a.slug}/`));

@@ -38,7 +38,7 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
   <section class="section-tight">
     <h2>一条合格的测速记录必须包含</h2>
     <ul class="bullets cols">
-      <li>原始截图或导出文件（遮挡订阅地址与账号信息）</li><li>测速工具与版本</li><li>测试设备与客户端版本</li><li>运营商与接入方式（宽带 / 移动网络）</li>
+      <li>原始截图或导出文件（遮挡订阅地址、账号信息与完整 IP）</li><li>测速工具与版本</li><li>测试设备与客户端版本</li><li>运营商与接入方式（宽带 / 移动网络）</li><li>出口 IP 信息与数据来源</li><li>下载、上传、延迟、抖动与丢包</li>
       <li>测试日期与时段（是否晚高峰）</li><li>具体节点名称与地区</li><li>测速口径（延迟 / 下载 / 上传 / 流媒体 / AI）</li><li>样本次数与适用范围说明</li>
     </ul>
   </section>
@@ -69,6 +69,22 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
       <a href="<%= r.image %>" target="_blank" rel="noopener"><img src="<%= r.image %>" alt="<%= r.imageAlt %>" width="1122" height="1402" loading="lazy"></a>
       <figcaption>图：灵动云测速与节点记录汇总图（测试者提供，点击查看大图）。图中完整 IP 已遮挡；本站未独立复测。</figcaption>
     </figure>
+    <h3>这条记录的字段完整度</h3>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>必备字段</th><th>本条记录</th></tr></thead>
+      <tbody>
+        <tr><td>测试日期与时段</td><td><%= r.time %>（<%= r.timezone %>）；是否晚高峰：未提供</td></tr>
+        <tr><td>测速工具</td><td><%= r.tools.join('、') %></td></tr>
+        <tr><td>测试设备</td><td>未提供</td></tr>
+        <tr><td>本地运营商 / 接入方式</td><td>未提供</td></tr>
+        <tr><td>客户端版本</td><td>未提供</td></tr>
+        <tr><td>节点地区</td><td>测速服务器 <%= r.server %>；客户端选择：<%= r.selectedNode %></td></tr>
+        <tr><td>下载 / 上传 / 延迟 / 抖动</td><td><%= r.download %> / <%= r.upload %> Mbps / <%= r.latency %> ms / <%= r.jitter %> ms</td></tr>
+        <tr><td>丢包</td><td>未提供</td></tr>
+        <tr><td>IP 信息</td><td><%= r.exit.location %>；<%= r.exit.network %>（<%= r.exit.asn %>）</td></tr>
+        <tr><td>数据来源</td><td><%= r.source %>；<%= r.verifiedBy %></td></tr>
+      </tbody>
+    </table></div>
     <h3>阅读这条记录时要注意</h3>
     <ul class="bullets"><% r.caveats.forEach(function(c){ %><li><%= c %></li><% }) %></ul>
     <p class="muted"><strong>目前在更新中，请拭目以待。</strong>读图方法见<a href="/posts/how-to-read-speedtest-images/">《如何正确阅读机场节点测速图》</a>。</p>

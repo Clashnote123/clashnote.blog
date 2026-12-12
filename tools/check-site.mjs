@@ -46,6 +46,10 @@ for (const f of htmls) {
   if (/Clash[:：]\s*undefined/.test(html)) err(u + ': 出现 Clash: undefined');
   if (/undefined|\[object Object\]|NaN/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) err(`${u}: 页面含 undefined/NaN/[object Object]`);
   if (/jichang|stellar/i.test(html)) warn(`${u}: 含旧站关键字`);
+  // 重复 id 与标题层级（H2→H4 跳级）
+  { const seen = new Set(); for (const m of html.matchAll(/\sid="([^"]+)"/g)) { if (seen.has(m[1])) err(`${u}: 重复 id "${m[1]}"`); seen.add(m[1]); }
+    const hs = [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<h([1-6])[\s>]/g)].map(m => +m[1]);
+    for (let i = 1; i < hs.length; i++) if (hs[i] - hs[i - 1] > 1) { warn(`${u}: 标题层级跳级 h${hs[i - 1]}→h${hs[i]}`); break; } }
   // JSON-LD
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { err(`${u}: JSON-LD 无法解析`); } }
   // 图片 alt

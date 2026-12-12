@@ -202,10 +202,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实：可以导入 Clash 并连接，订阅配置必须通过客服 / 工单领取（站长另在总指令中声明同一做法）；同一份品牌资料注明官方公开订阅链接已暂停提供（平台遭遇异常流量攻击）。依据为站长证实，本站未取得服务商公开文档或书面记录",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「已暂停提供（平台遭遇异常流量攻击，为保护节点安全，暂停第三方客户端订阅链接）」；第三方客户端「暂不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "01_灵动云.md",
+        "date": null,
+        "subscription": "已暂停提供（平台遭遇异常流量攻击，为保护节点安全，暂停第三方客户端订阅链接）",
+        "thirdParty": "暂不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -213,11 +227,7 @@
         "说明需要「适用于 Clash 客户端的订阅配置」，按客服指引领取",
         "订阅含个人凭证，不要公开或转发；网上出售的订阅不是官方渠道",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入"
-      ],
-      "sourceRaw": {
-        "subscription": "已暂停提供（平台遭遇异常流量攻击，为保护节点安全，暂停第三方客户端订阅链接）",
-        "thirdParty": "暂不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -228,18 +238,7 @@
       "maxMonthlyGB": 1500,
       "cyclePlanCount": 4
     },
-    "measured": {
-      "time": "2026-10-28 晚高峰（21:26–21:45）",
-      "network": "中国联通",
-      "rows": [
-        "香港：下载 10.8 Mbps / 上传 16 Mbps，延迟 84ms，抖动 6ms",
-        "新加坡：下载 13.2 Mbps / 上传 18.7 Mbps，延迟 64ms，抖动 18ms",
-        "美国：下载 7.07 Mbps / 上传 9.06 Mbps，延迟 101ms，抖动 23ms"
-      ],
-      "apps": "YouTube 香港 720p 播放顺畅；ChatGPT 香港、新加坡可用；Claude 三地均无法连接；Netflix 连接较慢",
-      "conclusion": "适合网页、AI 与 720p 视频，不适合 1080p 以上或大文件下载",
-      "evidence": "资料文件内文字记录；未附截图、工具名称、设备与原始数据"
-    }
+    "measured": null
   },
   {
     "id": "muguang-jiasu",
@@ -431,10 +430,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：仅写\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "02_暮光加速.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -442,11 +455,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -618,10 +627,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：2026 年 10 月起新订单不提供订阅、不支持导入第三方客户端；老用户原有订阅不受影响",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "03_微风网络.md",
+        "date": null,
+        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -629,11 +652,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -810,22 +829,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：仅写\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "04_飞猫云.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -994,10 +1023,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：不提供订阅链接，只能使用官方客户端，不支持导入第三方客户端",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（只能使用官方客户端）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "05_大佬云.md",
+        "date": null,
+        "subscription": "不提供（只能使用官方客户端）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -1005,11 +1048,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（只能使用官方客户端）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -1212,22 +1251,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：仅写\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "06_隐形人.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -1424,22 +1473,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "07_梯子云.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -1635,10 +1694,24 @@
       "防骗提醒": "宣称「¥9.9/月」「1 折码」「全场免费」的都不是官方；官方入门价为 ¥25/月，正规优惠码只有 fly20"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：不对外发放订阅链接，不支持导入第三方客户端",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不对外发放，防止订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "08_飞V.md",
+        "date": null,
+        "subscription": "不对外发放，防止订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -1646,11 +1719,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不对外发放，防止订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -1852,10 +1921,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：仅写\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "09_浪网.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -1863,11 +1946,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2041,10 +2120,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：2026 年 10 月起新订单不提供订阅、不支持导入第三方客户端；老用户原有订阅不受影响",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "10_无忧.md",
+        "date": null,
+        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -2052,11 +2145,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2218,10 +2307,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：2026 年 10 月起新订单不提供订阅、不支持导入第三方客户端；老用户原有订阅不受影响",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "11_Firefly.md",
+        "date": null,
+        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -2229,11 +2332,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2451,10 +2550,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "12_唯兔云.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -2462,11 +2575,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2604,10 +2713,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：站长表示 Clash 兼容待核实；品牌资料早期记载：2026 年 10 月起新订单不提供订阅、不支持导入第三方客户端；老用户原有订阅不受影响",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "13_灵猫.md",
+        "date": null,
+        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -2615,11 +2738,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2819,22 +2938,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "14_全球云.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -2985,10 +3114,24 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "15_跨界.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
@@ -2996,11 +3139,7 @@
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -3149,22 +3288,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：\"不推荐\"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认",
-      "lastVerified": "2026-11-09",
+      "compat": "support_after_contact",
+      "compatLabel": "需联系客服申请订阅",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": false,
+      "evidence": "品牌资料只写「不推荐」导入第三方客户端，未写不支持。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。",
+      "brandDocument": {
+        "file": "16_闪跃.md",
+        "date": null,
+        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+        "thirdParty": "不推荐导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
-        "thirdParty": "不推荐导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {
@@ -3361,22 +3510,32 @@
       "防骗提醒": "只通过官网注册购买，价格与优惠以结算页为准"
     },
     "clashSupport": {
-      "status": "supported",
-      "displayName": "支持导入 Clash",
-      "evidence": "站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：不提供订阅链接，只能使用自研官方客户端，不支持导入第三方客户端",
-      "lastVerified": "2026-11-09",
+      "compat": "unverified",
+      "compatLabel": "待核实（资料与站长说明不一致）",
+      "evidenceLevel": "owner_statement",
+      "conflictWithBrandDoc": true,
+      "evidence": "品牌资料写：订阅链接「不提供（只能使用自研官方客户端）」；第三方客户端「不支持导入 Clash、小火箭等」。站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（2026-11-09）。两者不一致，且都没有当前有效的核验记录，故标为待核实。",
+      "brandDocument": {
+        "file": "17_Sogo云.md",
+        "date": null,
+        "subscription": "不提供（只能使用自研官方客户端）",
+        "thirdParty": "不支持导入 Clash、小火箭等"
+      },
+      "ownerStatement": {
+        "date": "2026-11-09",
+        "text": "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口",
+        "writtenRecord": false
+      },
+      "siteTest": null,
+      "lastVerified": null,
       "subscriptionAvailable": null,
       "method": "contact-support",
       "howTo": [
-        "通过官网用户中心的客服渠道联系客服（具体渠道以官网用户中心为准）",
+        "通过官网用户中心的客服渠道联系客服（资料未列具体渠道，以官网用户中心为准）",
         "询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」",
         "按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅",
         "领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点"
-      ],
-      "sourceRaw": {
-        "subscription": "不提供（只能使用自研官方客户端）",
-        "thirdParty": "不支持导入 Clash、小火箭等"
-      }
+      ]
     },
     "derived": {
       "minMonthly": {

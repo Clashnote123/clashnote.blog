@@ -1,0 +1,122 @@
+{
+ "clients": [
+  {
+   "name": "clash-verge-rev",
+   "repoUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+   "releasesUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+   "verified": true,
+   "evidence": "主页与 /releases 页面均以 HTTP 200 读取成功。/releases 中 v2.5.10 带有 Latest 标记，页面显示 released this 03 Nov，Created at 为 2026 年 11 月 3 日。主页未见 Archived 标记或停止声明。README 中的 Alpha 通道标注为 \"Alpha(废弃)\"。",
+   "latestStableTag": "v2.5.10",
+   "latestStableDate": "2026-11-03",
+   "platforms": [
+    "Windows：x64 安装包（-setup.exe）、ARM64 安装包，另有内置 WebView2 版本；页面注明不再支持 Win7",
+    "macOS：aarch64 .dmg（Apple M 芯片）、x64 .dmg（Intel），另有 .app.tar.gz",
+    "Linux：deb（amd64、arm64、armhf）；rpm（x86_64、aarch64、armhfp）"
+   ],
+   "archNotes": "命名不统一：Windows 与 macOS 使用 x64/arm64/aarch64；Linux deb 使用 amd64/arm64/armhf，rpm 使用 x86_64/aarch64/armhfp。README 写的是 Windows (x64/x86)、Linux (x64/arm64)、macOS 11+ (intel/apple)。",
+   "archivedOrStopped": "否，未见归档或停止声明",
+   "maintenanceNote": "v2.5.10 发布说明中无维护通知。改名：未见改名说明。主页写有 \"Continuation of Clash Verge\"，表明它延续 zzzgydi/clash-verge，这是来源说明，不是改名。",
+   "unverifiedItems": [
+    "模型摘要提到 v2.5.4-rc 有服务模式相关的 Important 通知，该段未逐字读取，未核实",
+    "模型摘要给出的最新稳定版为 v2.5.2（2026-07-19），与页面逐字内容冲突，已弃用；摘要只覆盖了页面末尾的旧版本",
+    "v2.5.10 的 25 个资产中只有部分在页面文本中可见"
+   ]
+  },
+  {
+   "name": "clash-party（mihomo-party-org）",
+   "repoUrl": "https://github.com/mihomo-party-org/clash-party",
+   "releasesUrl": "https://github.com/mihomo-party-org/clash-party/releases",
+   "verified": true,
+   "evidence": "主页与 /releases 均读取成功。/releases 中 v2.0.5 带有 Latest 标记，发布于 2026-11-20（资产时间戳）。主页 About 写的是 \"Another Mihomo GUI.\"，未见归档标记。",
+   "latestStableTag": "v2.0.5",
+   "latestStableDate": "2026-11-20",
+   "platforms": [
+    "Windows 10/11：安装版 setup.exe 与便携版 .7z，有 64 位、32 位（ia32）、ARM64 三种",
+    "Windows 7/8：安装版与便携版，仅 64 位和 32 位",
+    "macOS 11+：pkg，Intel 与 Apple Silicon 两种；macOS 10.15+ 另有 catalina pkg",
+    "Linux：deb、rpm、pacman（pkg.tar.zst）、tar.gz，均有 64 位与 ARM64"
+   ],
+   "archNotes": "命名混用：Windows 为 x64/ia32/arm64；macOS 为 x64/arm64；Linux 中 deb 为 amd64，rpm 为 x86_64 与 aarch64，pacman 与 tar.gz 为 x64 与 arm64。",
+   "archivedOrStopped": "否，未见归档或停止声明",
+   "maintenanceNote": "页面未见维护或停止公告，也未见改名说明。主页含机场推广链接，属页面内容，本报告未作判断。",
+   "unverifiedItems": [
+    "页面共 91 个资产，只有部分在文本中可见",
+    "主页显示的分支为 smart_core，默认分支未核实"
+   ]
+  },
+  {
+   "name": "FlClash",
+   "repoUrl": "https://github.com/chen08209/FlClash",
+   "releasesUrl": "https://github.com/chen08209/FlClash/releases",
+   "verified": true,
+   "evidence": "请求的 chen08209/FlClash 地址返回 HTTP 200，但页面标题与导航显示仓库位于 concord-net/FlClash 下，About 中的站点为 concord-net.github.io/FlClash/。工具未报告重定向。/releases 中 v0.9.5 带有 Latest 标记，released 26 Nov，资产时间戳为 2026-11-26，非 Pre-release。之后还有 3 个预发布：v0.9.5-rs.2+1（25 Nov）、v0.9.6-pre.1+2（09 Dec）、v0.9.6-pre.2（10 Dec），均不是稳定版。",
+   "latestStableTag": "v0.9.5",
+   "latestStableDate": "2026-11-26",
+   "platforms": [
+    "Android：APK，arm64、armv7、amd64",
+    "Windows：安装包 setup.exe 与便携版 zip，主页说明 x64 与 ARM64 两种",
+    "macOS：dmg，Apple Silicon（arm64）与 Intel（amd64），另有 Homebrew 安装",
+    "Linux：AppImage、deb、rpm，amd64 与 arm64"
+   ],
+   "archNotes": "文件名使用 amd64 表示 x64，同时有 arm64、armv7（仅 Android）；macOS 文件名为 macos-arm64、macos-amd64。",
+   "archivedOrStopped": "否，未见归档或停止声明",
+   "maintenanceNote": "未见维护公告。改名/迁移：仓库在 concord-net 下显示，页面未说明迁移原因。v0.9.5-rs.2+1 的说明中有 \"FlClash RS installs beside FlClash under its own name\"，即 FlClash RS 与 FlClash 并存安装，属于预发布分支。主页还说明 macOS 未公证，首次打开需额外操作，这是使用说明，不是维护公告。",
+   "unverifiedItems": [
+    "仓库从 chen08209 迁移到 concord-net 的具体原因与性质（是否重定向）未在页面说明",
+    "v0.9.5 可见资产中没有 Windows 与 macOS arm64 文件名，资产共 25 个，其余部分未核实",
+    "模型摘要称最新稳定版为 v0.9.4（19 Nov），与逐字页面冲突，已弃用"
+   ]
+  },
+  {
+   "name": "ClashMetaForAndroid",
+   "repoUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+   "releasesUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
+   "verified": true,
+   "evidence": "主页与 /releases 均以 HTTP 200 读取成功（releases 页面未截断）。/releases 中 v2.11.37 带有 Latest 标记，released 11 Nov。Prerelease-alpha 为预发布，不计入稳定版。主页未见归档标记；仓库标注 forked from xuhaoyang/ClashForAndroid。",
+   "latestStableTag": "v2.11.37",
+   "latestStableDate": "2026-11-11",
+   "platforms": [
+    "仅 Android：README 写明最低 Android 5.0，推荐 7.0 及以上",
+    "资产共 8 个，页面未展示文件名"
+   ],
+   "archNotes": "README 列出的架构为 armeabi-v7a、arm64-v8a、x86、x86_64。",
+   "archivedOrStopped": "否，未见归档或停止声明",
+   "maintenanceNote": "README 的维护段说明，Clash.Meta 内核更新后会自动触发依赖更新 PR，属于日常维护机制，不是停止公告。改名：未见改名公告；README 称内核取自 MetaCubeX/Clash.Meta 的 android-real 分支。",
+   "unverifiedItems": [
+    "页面未显示 v2.11.37 的年份，2026 年是按同页发布顺序推断的，未直接核实",
+    "v2.11.37 的资产文件名未在页面文本中出现",
+    "Clash.Meta 与 mihomo 仓库的关系未在页面说明"
+   ]
+  },
+  {
+   "name": "mihomo（MetaCubeX）",
+   "repoUrl": "https://github.com/MetaCubeX/mihomo",
+   "releasesUrl": "https://github.com/MetaCubeX/mihomo/releases",
+   "verified": true,
+   "evidence": "/releases 页面中 v1.19.34 带有 Latest 标记，released 11 Nov，资产时间戳为 2026-11-11。Prerelease-Alpha 为滚动预发布，不计入稳定版。异常：主页抓取到的内容是一个 Python 库（Honkai: Star Rail 数据模型，含 pyproject.toml，main 分支 26 次提交），与 Clash 内核不符。该异常无法仅凭这两页判断是缓存还是仓库内容问题，需要人工核对。主页未见归档标记。",
+   "latestStableTag": "v1.19.34",
+   "latestStableDate": "2026-11-11",
+   "platforms": [
+    "可见资产：Android（386、amd64、arm64-v8、armv7，均为 .gz）",
+    "可见资产：macOS darwin-amd64 的多个变体（compatible、v1、v1-go120/122/124）",
+    "总计 129 个资产，Windows 与 Linux 资产未在可见文本中出现，未核实"
+   ],
+   "archNotes": "命名：android-386 / android-amd64 / android-arm64-v8 / android-armv7；darwin-amd64 带有微架构后缀（如 v1-go120）。",
+   "archivedOrStopped": "否，未见归档或停止声明（主页内容异常，见 evidence）",
+   "maintenanceNote": "v1.19.34 发布说明中无维护通知。改名：未见明确改名公告。模型摘要（未逐字核实）称 v1.19.28 把监听器配置改名为 tlsmirror-config，v1.19.27 移除了 global-client-fingerprint。",
+   "unverifiedItems": [
+    "主页内容与 Clash 内核不符，原因未知",
+    "Windows 与 Linux 资产名未核实",
+    "模型摘要中的 breaking change 与 tlsmirror-config 改名未逐字核实",
+    "摘要称最新稳定版为 v1.19.30（16 Aug），与逐字页面冲突，已弃用"
+   ]
+  }
+ ],
+ "summary": "五个仓库的主页与 /releases 页面均读取成功（HTTP 200），未发现任何仓库标注为归档或停止维护。各项最新稳定版（页面标注 Latest、非预发布）：clash-verge-rev v2.5.10（2026-11-03）；clash-party v2.0.5（2026-11-20）；FlClash v0.9.5（2026-11-26，仓库页面显示在 concord-net/FlClash 下）；ClashMetaForAndroid v2.11.37（2026-11-11，年份为推断）；mihomo v1.19.34（2026-11-11）。架构命名各家不一，主要是 x64/amd64、arm64/aarch64、x86_64 混用。需要注意：部分页面内容经过了模型摘要，摘要给出的“最新稳定版”与逐字页面冲突（clash-verge-rev 写成 v2.5.2，FlClash 写成 v0.9.4，mihomo 写成 v1.19.30，clash-party 写成未确定），均已弃用。mihomo 主页抓到的内容与 Clash 内核不符（显示为 Python Honkai 库），需人工核对。FlClash 存在迁移痕迹，是唯一有明确改名或迁移迹象的项目。",
+ "webFetchSavedFiles": {
+  "dirs": [
+   "C:\\Users\\USERR\\.claude\\projects\\C--Users-USERR-Desktop----cloude-clashnote-blog\\702793c5-c539-4323-a46b-e564699912d4\\tool-results"
+  ],
+  "paths": []
+ }
+}

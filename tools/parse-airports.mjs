@@ -16,48 +16,38 @@ const SLUGS = {
   '15': 'kuajie', '16': 'shanyue', '17': 'sogoyun',
 };
 
-// Clash 兼容状态（统一数据源）。结构：
-//   clashSupport: { status: supported|unsupported|unknown, displayName, evidence, lastVerified, subscriptionAvailable, ... }
-// 规则：只有"有确认依据"才标 supported；资料明确写不支持 → unsupported；资料仅写"不推荐"、既未确认支持也未确认不支持 → unknown。
-// lastVerified 一律为 null：本次没有联网核验服务商后台或实际订阅。
-const DISPLAY = { supported: '支持导入 Clash', unsupported: '暂不支持导入 Clash', unknown: 'Clash 兼容待核实' };
-const OWNER = '站长证实：可以导入 Clash 并连接，订阅配置必须通过客服 / 工单领取（站长另在总指令中声明同一做法）';
-const UNSUP_NEW = '品牌资料：2026 年 10 月起新订单不提供订阅、不支持导入第三方客户端；老用户原有订阅不受影响';
-const DISCOURAGED = '品牌资料仅写"不推荐"导入第三方客户端（避免订阅外泄），未明确支持也未明确不支持，待向服务商确认';
-const OPCONF = '站长证实：该服务商可以导入 Clash 并连接成功，但订阅链接必须通过客服渠道询问获取，没有公开的订阅入口（2026-11-07，站长证实，本站未取得书面记录或截图）；品牌资料早期记载与之不同：';
-const CLASH_SUPPORT = {
-  lingdongyun: { status: 'supported', evidence: OWNER + '；同一份品牌资料注明官方公开订阅链接已暂停提供（平台遭遇异常流量攻击）。依据为站长证实，本站未取得服务商公开文档或书面记录', subscriptionAvailable: null, method: 'contact-support',
-    howTo: ['在官网用户中心通过 Crisp 在线客服或工单联系客服（资料：工单 24 小时内回复）', '说明需要「适用于 Clash 客户端的订阅配置」，按客服指引领取', '订阅含个人凭证，不要公开或转发；网上出售的订阅不是官方渠道', '领取后按《Clash Verge Rev 正确导入订阅链接》导入'] },
-  'muguang-jiasu': { status: 'supported', evidence: OPCONF + (DISCOURAGED).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  breezenet: { status: 'supported', evidence: OPCONF + (UNSUP_NEW).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  feimaoyun: { status: 'supported', evidence: OPCONF + (DISCOURAGED).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  dalaoyun: { status: 'supported', evidence: OPCONF + ('品牌资料：不提供订阅链接，只能使用官方客户端，不支持导入第三方客户端').replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  yinxingren: { status: 'supported', evidence: OPCONF + (DISCOURAGED).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  tiziyun: { status: 'unknown', evidence: DISCOURAGED, subscriptionAvailable: null },
-  flyv: { status: 'supported', evidence: OPCONF + ('品牌资料：不对外发放订阅链接，不支持导入第三方客户端').replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  wanglang: { status: 'supported', evidence: OPCONF + (DISCOURAGED).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  wuyou: { status: 'supported', evidence: OPCONF + (UNSUP_NEW).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  firefly: { status: 'supported', evidence: OPCONF + (UNSUP_NEW).replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
-  weituyun: { status: 'unknown', evidence: DISCOURAGED, subscriptionAvailable: null },
-  lingmao: { status: 'unknown', evidence: '站长表示 Clash 兼容待核实；品牌资料早期记载：' + UNSUP_NEW.replace(/^品牌资料：/, ''), subscriptionAvailable: null },
-  quanqiuyun: { status: 'unknown', evidence: DISCOURAGED, subscriptionAvailable: null },
-  kuajie: { status: 'unknown', evidence: DISCOURAGED, subscriptionAvailable: null },
-  shanyue: { status: 'unknown', evidence: DISCOURAGED, subscriptionAvailable: null },
-  sogoyun: { status: 'supported', evidence: OPCONF + ('品牌资料：不提供订阅链接，只能使用自研官方客户端，不支持导入第三方客户端').replace(/^品牌资料：?/, ''), subscriptionAvailable: null, verifiedOn: '2026-11-07' },
+// Clash 兼容性（统一数据源；2026-12-11 按证据强度重构）
+// compat：confirmed_supported 有当前有效支持证据 | support_after_contact 需联系客服申请 | conditional_support 有明确条件
+//        | unsupported 有当前不支持依据 | unverified 缺少足够证据或证据互相冲突
+// 证据层：brand_document 品牌资料（无日期）｜owner_statement 站长转述（2026-11-09，无书面记录）｜site_test 本站独立测试（目前没有）
+// lastVerified 恒为 null：没有服务商公开文档、实际订阅或独立测试的核验记录。
+const COMPAT_LABEL = {
+  confirmed_supported: '已确认支持', support_after_contact: '需联系客服申请订阅', conditional_support: '有条件支持',
+  unsupported: '暂不支持', unverified: '待核实（资料与站长说明不一致）',
 };
+const OWNER_DATE = '2026-11-09';
+const OWNER_TEXT = '站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口';
+// 按审计结论：品牌资料明确写"不支持 / 暂停 / 新订单不提供"的 8 家，与站长转述直接冲突 → unverified；
+// 品牌资料仅写"不推荐"的 9 家，与站长转述不直接冲突 → support_after_contact。
+const CONFLICT = new Set(['lingdongyun', 'breezenet', 'dalaoyun', 'flyv', 'wuyou', 'firefly', 'lingmao', 'sogoyun']);
+const LINGDONG_STEPS = ['在官网用户中心通过 Crisp 在线客服或工单联系客服（资料：工单 24 小时内回复）', '说明需要「适用于 Clash 客户端的订阅配置」，按客服指引领取', '订阅含个人凭证，不要公开或转发；网上出售的订阅不是官方渠道', '领取后按《Clash Verge Rev 正确导入订阅链接》导入'];
 function supportSteps(service) {
-  const ch = service && (service['客服渠道'] || service['客服时间']) ? '（资料所列：' + [service['客服渠道'], service['客服时间'] ? '客服时间 ' + service['客服时间'] : null].filter(Boolean).join('；') + '）' : '（具体渠道以官网用户中心为准）';
+  const ch = service && (service['客服渠道'] || service['客服时间']) ? '（资料所列：' + [service['客服渠道'], service['客服时间'] ? '客服时间 ' + service['客服时间'] : null].filter(Boolean).join('；') + '）' : '（资料未列具体渠道，以官网用户中心为准）';
   return ['通过官网用户中心的客服渠道联系客服' + ch, '询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」', '按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅', '领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点'];
 }
-function buildClashSupport(slug, dev, service) {
-  // 2026-11-09 站长证实：17 家均可通过订阅链接导入第三方客户端（如 Clash），订阅须通过客服渠道获取（无书面记录）
-  const ALL = '站长证实（2026-11-09）：该机场可以通过订阅链接导入第三方客户端（如 Clash），订阅链接必须通过客服渠道获取，没有公开入口；本站未取得书面记录或截图。品牌资料早期记载：';
-  const c = CLASH_SUPPORT[slug];
-  if (!c) throw new Error('缺少 Clash 状态: ' + slug);
+function buildClashSupport(slug, dev, service, sourceFile) {
+  const conflict = CONFLICT.has(slug);
+  const compat = conflict ? 'unverified' : 'support_after_contact';
+  const brandSub = dev['订阅链接'] || null, brandThird = dev['第三方客户端'] || null;
+  const evidence = conflict
+    ? `品牌资料写：订阅链接「${brandSub}」；第三方客户端「${brandThird}」。${OWNER_TEXT}（${OWNER_DATE}）。两者不一致，且都没有当前有效的核验记录，故标为待核实。`
+    : `品牌资料只写「不推荐」导入第三方客户端，未写不支持。${OWNER_TEXT}（${OWNER_DATE}）。两者不直接冲突，但站长转述无书面记录，故标为需联系客服申请。`;
   return {
-    status: 'supported', displayName: DISPLAY.supported, evidence: c.status === 'supported' && slug === 'lingdongyun' ? c.evidence : (ALL + String(c.evidence).replace(/^.*?(?:早期记载与之不同：|品牌资料：|品牌资料仅写)/, '')), lastVerified: '2026-11-09',
-    subscriptionAvailable: null, method: 'contact-support', howTo: c.howTo || supportSteps(service),
-    sourceRaw: { subscription: dev['订阅链接'] || null, thirdParty: dev['第三方客户端'] || null },
+    compat, compatLabel: COMPAT_LABEL[compat], evidenceLevel: 'owner_statement', conflictWithBrandDoc: conflict, evidence,
+    brandDocument: { file: sourceFile, date: null, subscription: brandSub, thirdParty: brandThird },
+    ownerStatement: { date: OWNER_DATE, text: OWNER_TEXT, writtenRecord: false },
+    siteTest: null, lastVerified: null, subscriptionAvailable: null, method: 'contact-support',
+    howTo: slug === 'lingdongyun' ? LINGDONG_STEPS : supportSteps(service),
   };
 }
 
@@ -207,22 +197,12 @@ function parseFile(file) {
       excludes: coupon['不适用'] || null, limit: coupon['使用限制'] || null,
     } : null,
     service,
-    clashSupport: buildClashSupport(slug, dev, service),
+    clashSupport: buildClashSupport(slug, dev, service, file),
     derived: { minMonthly, maxMonthlyGB: maxGB, cyclePlanCount: groups.cycle.length },
     measured: null,
   };
 
-  // 灵动云：第十节「晚高峰实测」为资料提供方自带，无截图/原始数据
-  const m = secs['晚高峰实测'];
-  if (m) {
-    const k = kv(m);
-    rec.measured = {
-      time: k['测试时间'] || null, network: k['测试网络'] || null,
-      rows: m.filter(l => /^(香港|新加坡|美国|台湾|日本)：/.test(l.trim())).map(l => l.trim()),
-      apps: k['流媒体与 AI'] || null, conclusion: k['结论'] || null,
-      evidence: '资料文件内文字记录；未附截图、工具名称、设备与原始数据',
-    };
-  }
+  // 测速记录统一放在 source/_data/speedtests.yml，这里不再解析品牌资料里的旧文字记录
   return rec;
 }
 

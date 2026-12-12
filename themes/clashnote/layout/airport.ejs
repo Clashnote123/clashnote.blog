@@ -56,15 +56,22 @@ const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofol
     </section>
     <% } %>
 
+    <% const cs = a.clashSupport || {}; const cbadge = { support_after_contact: 'badge-info', unverified: 'badge-mid', confirmed_supported: 'badge-ok', conditional_support: 'badge-info', unsupported: 'badge-no' }[cs.compat] || 'badge-mid'; %>
     <section class="d-sec" id="clash">
       <h2>Clash 订阅与导入指引</h2>
-      <p>Clash 客户端本身不提供节点，需要服务商提供<strong>兼容 Clash / Mihomo 的订阅</strong>。站长已确认 <%= a.name %> 可以通过订阅链接导入 Clash 等第三方客户端，订阅链接<strong>需要通过官网客服渠道获取</strong>，没有公开入口；具体套餐与获取方式以客服答复为准。</p>
-      <ol class="steps-list">
-        <li>通过官网用户中心联系客服<%= (a.service['客服渠道'] || a.service['客服时间']) ? '（资料所列：' + [a.service['客服渠道'], a.service['客服时间'] ? '客服时间 ' + a.service['客服时间'] : null].filter(Boolean).join('；') + '）' : '（具体渠道以官网为准）' %>。</li>
-        <li>询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」</li>
-        <li>按客服指引领取；订阅含个人凭证，不要公开或转发，也不要购买转售订阅。</li>
-        <li>领取后按教程导入并验证节点。</li>
-      </ol>
+      <p>Clash 客户端本身不提供节点，需要服务商提供<strong>兼容 Clash / Mihomo 的订阅</strong>。<%= a.name %> 没有公开的订阅入口。</p>
+      <p><strong>兼容性状态：</strong><span class="badge <%= cbadge %>"><%= cs.compatLabel || '待核实' %></span></p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>依据层次</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>品牌方资料</td><td>订阅链接：<%= (cs.brandDocument || {}).subscription || '未提供' %>；第三方客户端：<%= (cs.brandDocument || {}).thirdParty || '未提供' %>。来源：<%= a.sourceFile %>，资料日期未标注。</td></tr>
+          <tr><td>站长转述（编辑核对）</td><td><%= (cs.ownerStatement || {}).text || '无' %>（<%= (cs.ownerStatement || {}).date || '' %>）。<strong>无书面记录或截图。</strong></td></tr>
+          <tr><td>本站独立测试</td><td>目前没有。本站没有实际购买订阅或导入测试。</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tiny"><strong>核实范围：</strong>未联网核验服务商后台、公开文档或实际订阅；<%= cs.conflictWithBrandDoc ? '品牌资料与站长转述不一致，请以客服答复为准，购买前先确认。' : '品牌资料未写"不支持"，但站长转述也无书面记录，请以客服答复为准。' %></p>
+      <h3>怎么向客服确认并领取订阅</h3>
+      <ol class="steps-list"><% (cs.howTo || []).forEach(function(s){ %><li><%= s %></li><% }) %></ol>
       <p class="tiny">本站不提供、也不公开任何订阅链接或令牌。官方客户端不等同于 Clash 客户端，官方客户端的账号登录与 Clash 订阅是两种不同机制。</p>
       <h3>相关阅读</h3>
       <ul class="bullets">
@@ -73,15 +80,6 @@ const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofol
         <li><a href="/posts/clash-verge-rev-import-subscription/">Clash Verge Rev 正确导入订阅链接</a></li>
         <li><a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a></li>
       </ul>
-      <details class="raw-src">
-        <summary>品牌资料中的客户端说明（原文，可能不是最新）</summary>
-        <ul class="kv-list">
-          <li><span>使用方式</span><span><%= a.usage || '未提供' %></span></li>
-          <li><span>订阅链接</span><span><%= a.subscription || '未提供' %></span></li>
-          <li><span>第三方客户端</span><span><%= a.thirdParty || '未提供' %></span></li>
-          <li><span>下载渠道</span><span><%= a.download || '未提供' %></span></li>
-        </ul>
-      </details>
     </section>
 
     <section class="d-sec" id="plans">

@@ -30,14 +30,14 @@
 | 16 | **[闪跃](https://clashnote.blog/airports/shanyue/)** | ¥24（闪动 Flicker 150 GB） | 香港、台湾、日本、新加坡、美国 | 全 IPLC 专线、原生 IP，闪动档 150 GB ¥24；支持 Linux，流量与设备规则以官网为准 | [官网注册](https://vip02.flashleapaff.com/#/?code=mS7mSSyk) |
 | 17 | **[Sogo云](https://clashnote.blog/airports/sogoyun/)** | ¥25（基础版 150 GB） | 香港、台湾、日本、新加坡、美国 等 | IEPL + 三网 BGP，资料称覆盖 15 个国家和地区；提供 4 档不限时流量，支持软路由 | [官网注册](https://wzjc.sogoyunaff.cc/#/?code=EJx2Kerr) |
 
-**Clash 订阅怎么拿：** 站长已确认上述机场都可以通过订阅链接导入 Clash 等第三方客户端，订阅链接**需要通过官网客服渠道获取**，没有公开入口。具体套餐与获取方式以客服答复为准（该结论目前为站长转述，无书面记录）。
+**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 9 家的品牌资料只写“不推荐”，8 家写的是不支持或暂停、与站长转述不一致，标为待核实。具体以客服答复为准。
 
 - 流程与话术：[向机场客服索取 Clash 订阅](https://clashnote.blog/posts/get-clash-subscription-from-support/)
 - 完整路线：[想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接](https://clashnote.blog/posts/register-official-account-get-clash-subscription/)
 - 选择思路：[Clash 机场怎么选](https://clashnote.blog/posts/how-to-choose-clash-airport/)、[17 家机场各有什么不同](https://clashnote.blog/posts/airport-differences-by-need/)
 - 并排对比价格与流量：[套餐对比](https://clashnote.blog/compare/)
 
-**付款方式：** 17 家统一通过支付宝付款；金额较大（超过 ¥500–¥1000）可联系客服使用微信或 USDT 渠道。
+**付款方式：** 据站长说明，这些机场统一通过支付宝付款；金额较大（超过 ¥500–¥1000）可联系客服使用微信或 USDT 渠道，具体以客服答复和结算页为准。
 
 > **商业披露：** 表中"官网注册"为推广链接（sponsored），通过链接注册可能为本站带来佣金，但不影响购买价格。本站为独立内容站，不是 Clash、Mihomo 或任何客户端、机场的官方网站。
 
