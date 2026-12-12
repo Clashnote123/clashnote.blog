@@ -22,9 +22,9 @@ const wiki = hub_posts('wiki');
 %>
 <section class="hero">
   <div class="wrap hero-in">
-    <p class="eyebrow">Clash 教程 · Mihomo 配置 · 故障排查</p>
-    <h1>Clash 使用笔记：订阅导入、Mihomo 配置与故障排查</h1>
-    <p class="hero-sub">从 Clash 客户端安装、机场订阅导入到 DNS、TUN、规则与节点异常，按步骤理解 Clash 使用方法，掌握 Mihomo 配置并解决常见连接问题。</p>
+    <p class="eyebrow">Clash 教程 · Mihomo 配置 · 机场资料</p>
+    <h1>Clash 订阅机场推荐与第三方客户端导入指南</h1>
+    <p class="hero-sub">本站专注整理支持 Clash 订阅链接导入的机场服务，为用户提供兼容第三方客户端的机场推荐、订阅获取指南及使用教程。涵盖 Clash Verge Rev、Mihomo Party、Clash Party 等常见客户端，帮助用户了解各机场的订阅方式、节点地区、线路类型、套餐价格及使用特点。同时提供 Clash 订阅导入、节点更新、DNS 配置、TUN 模式与连接故障排查指南，让用户更轻松地找到适合自己的机场服务，实现便捷的第三方订阅管理与节点切换。</p>
     <form class="hero-search" role="search" action="/search/" method="get" data-search-form data-inline>
       <svg class="ic"><use href="#i-search"/></svg>
       <input type="search" name="q" placeholder="搜索：订阅导入、DNS 泄露、TUN、节点超时…" autocomplete="off" aria-label="站内搜索">
@@ -55,6 +55,16 @@ const wiki = hub_posts('wiki');
 
 <section class="section alt">
   <div class="wrap">
+    <div class="sec-head"><div><h2>精选机场</h2><p class="muted">17 家机场资料库中的前五家（固定编辑顺序，并非性能排名）。价格以结算页为准，订阅获取方式见各家详情页。</p></div><a class="more" href="/airports/">查看全部 17 家 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="a-grid">
+      <% featured.forEach(function(a){ %><%- partial('partials/airport-card', { a: a }) %><% }) %>
+    </div>
+    <p class="note-line">含推广链接（sponsored），佣金不影响购买价格。想用 Clash 导入：订阅需通过官网客服渠道获取，详见每家详情页的「Clash 订阅与导入指引」。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
     <div class="sec-head"><div><h2>Clash 客户端下载入口</h2><p class="muted">只从项目官方发布页下载，本站不托管任何安装包。</p></div><a class="more" href="/clients/">客户端总览 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="quad">
       <a class="q-card" href="/posts/clash-verge-rev-windows-install/"><span class="q-ic"><svg class="ic"><use href="#i-download"/></svg></span><h2>Windows</h2><p>Clash Verge Rev 安装与使用。</p></a>
@@ -65,7 +75,7 @@ const wiki = hub_posts('wiki');
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <div class="sec-head"><div><h2>Clash 订阅导入教程</h2><p class="muted">订阅怎么获取、怎么导入、导入失败怎么办。</p></div><a class="more" href="/tutorials/">全部教程 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="post-grid">
@@ -74,7 +84,7 @@ const wiki = hub_posts('wiki');
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <div class="sec-head"><div><h2>Clash 故障排查中心</h2><p class="muted">按症状直达对应的排查教程。</p></div><a class="more" href="/troubleshooting/">全部故障排查 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <ul class="chips">
@@ -83,7 +93,7 @@ const wiki = hub_posts('wiki');
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <div class="sec-head"><div><h2>Mihomo 知识库</h2><p class="muted">理解配置，才不会被更新覆盖或被 DNS 坑。</p></div><a class="more" href="/wiki/">全部知识库 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <ul class="plain-list">
@@ -92,22 +102,12 @@ const wiki = hub_posts('wiki');
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <div class="sec-head"><div><h2>最新原创教程</h2></div><a class="more" href="/tutorials/">教程目录 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="post-grid">
       <% latest.forEach(function(p){ %><%- partial('partials/post-card', { p: p }) %><% }) %>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>机场兼容性资料</h2><p class="muted">17 家机场资料库中的前五家（固定编辑顺序，并非性能排名）。价格以结算页为准，订阅获取方式见各家详情页。</p></div><a class="more" href="/airports/">查看全部 17 家 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-    <div class="a-grid">
-      <% featured.forEach(function(a){ %><%- partial('partials/airport-card', { a: a }) %><% }) %>
-    </div>
-    <p class="note-line">含推广链接（sponsored），佣金不影响购买价格。想用 Clash 导入：订阅需通过官网客服渠道获取，详见每家详情页的「Clash 订阅与导入指引」。</p>
   </div>
 </section>
 
