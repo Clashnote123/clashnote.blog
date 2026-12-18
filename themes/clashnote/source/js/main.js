@@ -178,7 +178,7 @@
     function render() {
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(sel.indexOf(c.dataset.slug) > -1)); });
       cc.textContent = '已选 ' + sel.length + ' / 4';
-      history.replaceState(null, '', sel.length ? '?s=' + sel.join(',') : location.pathname);
+      history.replaceState(null, '', (sel.length ? '?s=' + sel.join(',') : location.pathname) + location.hash);
       if (sel.length < 2 || !data) { res.hidden = true; msg.textContent = sel.length ? '再选至少 ' + (2 - sel.length) + ' 家即可对比。' : '至少选择 2 家开始对比。'; return; }
       msg.textContent = '正在对比 ' + sel.length + ' 家。'; res.hidden = false;
       var list = sel.map(function (s) { return data.filter(function (a) { return a.slug === s; })[0]; });

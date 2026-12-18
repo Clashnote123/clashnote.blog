@@ -1,7 +1,7 @@
 ---
 title: Clash Verge Rev macOS 安装与使用指南
 date: 2026-11-07 09:03:00
-updated: 2026-12-12 12:00:00
+updated: 2026-12-18 12:00:00
 order: 18
 hub: tutorials
 categories: [新手入门]
@@ -21,7 +21,7 @@ sources:
 
 **结论：** 在 macOS 上，从 Clash Verge Rev 官方发布页下载与你芯片匹配的 dmg，拖入"应用程序"后首次打开处理好系统的开发者提示，再按需开启系统代理或 TUN 即可。
 
-> 提示：客户端本身不提供节点，需要服务商提供兼容订阅。订阅怎么向客服索取见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)；导入方法见[正确导入订阅链接](/posts/clash-verge-rev-import-subscription/)。
+> 提示：客户端本身不提供节点，需要服务商提供兼容订阅。订阅怎么向客服索取见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)；导入方法见[正确导入订阅链接](/posts/clash-verge-rev-import-subscription/)。还没选定机场的，见[本站的机场订阅资料列表](/airports/)。
 
 ## 一、确认芯片并下载
 
@@ -92,3 +92,4 @@ shasum -a 256 ~/Downloads/你下载的文件.dmg
 - 2026-11-07：首次发布。
 - 2026-11-07：调整机场订阅相关表述。
 - 2026-12-11：按全站审计补充结构（正常结果判断、失败后的下一步、回退方法与更新记录）。
+- 2026-12-18：开头提示补充指向机场推荐列表的链接，安装步骤未变。

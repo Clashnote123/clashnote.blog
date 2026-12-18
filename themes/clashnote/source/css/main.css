@@ -112,7 +112,7 @@ small { font-size: .82em; }
 .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .q-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; color: var(--text); box-shadow: var(--shadow); transition: transform .15s, box-shadow .2s, border-color .2s; }
 .q-card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-h); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
-.q-card h2 { font-size: 1.1rem; margin: 12px 0 4px; } .q-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+.q-card h2, .q-card h3 { font-size: 1.1rem; font-weight: 700; margin: 12px 0 4px; } .q-card p { color: var(--muted); font-size: .9rem; margin: 0; }
 .q-ic { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--soft); color: var(--primary); }
 .q-ic .ic { width: 22px; height: 22px; }
 .chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -233,7 +233,7 @@ summary::-webkit-details-marker { display: none; } summary::after { content: "+"
 /* footer */
 .site-footer { margin-top: 64px; background: var(--card); border-top: 1px solid var(--border); padding: 44px 0 28px; font-size: .9rem; }
 .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
-.foot-brand p { color: var(--muted); margin-top: 12px; max-width: 360px; } .foot-col h2 { font-size: .9rem; color: var(--muted); margin-bottom: 10px; } .foot-col ul { list-style: none; margin: 0; padding: 0; } .foot-col li { margin: 6px 0; } .foot-col a { color: var(--text); } .foot-col a:hover { color: var(--primary); }
+.foot-brand p { color: var(--muted); margin-top: 12px; max-width: 360px; } .foot-col h2, .foot-col .foot-h { font-size: .9rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--muted); margin: 0 0 10px; } .foot-col ul { list-style: none; margin: 0; padding: 0; } .foot-col li { margin: 6px 0; } .foot-col a { color: var(--text); } .foot-col a:hover { color: var(--primary); }
 .foot-note { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .84rem; } .foot-note p { margin: 4px 0; }
 .to-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--primary); box-shadow: var(--shadow-h); cursor: pointer; z-index: 40; display: grid; place-items: center; } .to-top[hidden] { display: none; }
 
@@ -272,3 +272,10 @@ summary::-webkit-details-marker { display: none; } summary::after { content: "+"
 .hero-sub { max-width: 820px; font-size: 1rem; line-height: 1.85; text-align: left; } @media (min-width: 900px) { .hero-sub { text-align: justify; text-align-last: center; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* 首页版块底色交替顺延后，知识库列表落在浅底版块上：条目改用卡片底色以保持与背景的区分 */
+.section:not(.alt) .plain-list a { background: var(--card); }
+
+/* 2026-12-18: cards on alt sections; long section leads */
+.section.alt .chips a, .section.alt details { background: var(--bg); }
+.sec-head > div { flex: 1 1 0; min-width: min(100%, 280px); }

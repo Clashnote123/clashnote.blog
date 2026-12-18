@@ -32,7 +32,7 @@ const md = `# Clash Note｜Clash 订阅机场推荐与第三方客户端导入�
 
 > 专注 Clash 机场推荐与第三方订阅导入，整理兼容 Clash、Mihomo 的机场服务，提供订阅获取、节点配置及客户端教程。
 >
-> 网站：[${SITE}](${SITE})（部署中；上线前部分链接暂不可访问）
+> 网站：[${SITE}](${SITE})
 
 本站整理 **${air.length} 家机场**的套餐、节点地区、线路类型与订阅获取方式，兼容 Clash Verge Rev、Mihomo Party、Clash Party 等第三方客户端，并提供订阅导入、节点更新、DNS 配置、TUN 模式与连接故障排查教程。
 

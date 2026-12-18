@@ -39,6 +39,12 @@
       a: "<p>见<a href=\"/posts/dns-leak-check/\">DNS 泄露与 DNS 请求路径检查</a>。</p>"
 - title: 机场资料与商业
   items:
+    - id: airport-subscription
+      q: 机场订阅是什么？和订阅链接是一回事吗？
+      a: "<p>机场订阅（也叫订阅链接、订阅地址）是机场发给每个用户的一个带个人凭证的地址，客户端通过它下载并更新节点配置。官方客户端靠账号登录，不一定用到订阅；Clash 必须有格式兼容的订阅才能读到节点。详见<a href=\"/posts/airport-subscription-link-explained/\">机场订阅链接是什么</a>。</p>"
+    - id: choose-clash-airport
+      q: 想用 Clash，机场应该怎么选？
+      a: "<p>先确认这家机场能否提供兼容 Clash 的订阅、怎么获取，再比较套餐与线路；首次购买选最小周期，导入后立刻验证。本站收录的机场都没有公开的订阅入口，需通过官网客服渠道询问，是否提供以客服答复为准。方法见<a href=\"/posts/how-to-choose-clash-airport/\">Clash 机场怎么选</a>。</p>"
     - id: ranking
       q: 机场推荐的顺序是性能排名吗？
       a: "<p>不是。顺序是编辑固定顺序，并非测速或质量排名。本站目前只有 1 条站长提供、未独立复测的测速记录（灵动云）。</p>"

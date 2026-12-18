@@ -2,7 +2,7 @@
 
 > 专注 Clash 机场推荐与第三方订阅导入，整理兼容 Clash、Mihomo 的机场服务，提供订阅获取、节点配置及客户端教程。
 >
-> 网站：[https://clashnote.blog](https://clashnote.blog)（部署中；上线前部分链接暂不可访问）
+> 网站：[https://clashnote.blog](https://clashnote.blog)
 
 本站整理 **17 家机场**的套餐、节点地区、线路类型与订阅获取方式，兼容 Clash Verge Rev、Mihomo Party、Clash Party 等第三方客户端，并提供订阅导入、节点更新、DNS 配置、TUN 模式与连接故障排查教程。
 
@@ -41,7 +41,7 @@
 
 > **商业披露：** 表中"官网注册"为推广链接（sponsored），通过链接注册可能为本站带来佣金，但不影响购买价格。本站为独立内容站，不是 Clash、Mihomo 或任何客户端、机场的官方网站。
 
-## 教程与文章（25 篇）
+## 教程与文章（30 篇）
 
 ### 新手入门与客户端
 
@@ -78,6 +78,11 @@
 - [Clash 规则覆写与防止更新覆盖配置](https://clashnote.blog/posts/override-keep-config-on-update/)
 - [Clash 配置文件 YAML 报错怎么看、怎么改](https://clashnote.blog/posts/clash-yaml-error-fix/)
 - [IEPL、IPLC、BGP 机场线路有什么区别，怎么看资料](https://clashnote.blog/posts/iepl-iplc-bgp-explained/)
+- [Mihomo DNS 模式：Fake-IP 与 Redir-Host 有什么区别](https://clashnote.blog/posts/mihomo-dns-fake-ip-redir-host/)
+- [Mihomo 策略组（proxy-groups）怎么写：字段、类型与常见错误](https://clashnote.blog/posts/mihomo-proxy-groups-guide/)
+- [Mihomo 规则集 rule-providers 入门：type、behavior 与 RULE-SET](https://clashnote.blog/posts/mihomo-rule-providers-guide/)
+- [Mihomo 配置里的 YAML 锚点与配置文件备份恢复](https://clashnote.blog/posts/mihomo-yaml-anchors-and-config-backup/)
+- [Mihomo 日志级别与日志怎么看：从 error 到 debug](https://clashnote.blog/posts/mihomo-log-level-and-log-reading/)
 
 ### 节点测速
 

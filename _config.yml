@@ -72,6 +72,11 @@ pagination_dir: page
 
 theme: clashnote
 
+# 机场页（/airports/、/compare/、17 个详情页）最近一次真实修改日期（YYYY-MM-DD，保留引号）。
+# 用于 sitemap.xml 的 lastmod 和 /airports/ 页面上的「页面最近修改」；
+# 只在机场数据、文案或模板确有改动时手动更新，不得填未来日期，也不要每次构建都改。
+airports_updated: '2026-12-18'
+
 ignore:
   - "**/.DS_Store"
 

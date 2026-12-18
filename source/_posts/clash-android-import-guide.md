@@ -1,7 +1,7 @@
 ---
 title: Android 使用 Clash 导入订阅教程（FlClash 等）
 date: 2026-11-07 09:05:00
-updated: 2026-12-12 12:00:00
+updated: 2026-12-18 12:00:00
 order: 20
 hub: tutorials
 categories: [新手入门]
@@ -22,7 +22,7 @@ sources:
 
 **结论：** Android 上用 Clash 的流程是"下载官方 APK → 允许安装 → 导入订阅 → 授予 VPN 权限 → 启动并验证"。最关键的前提仍然是：你要有一份**服务商确实提供、且兼容 Clash 的订阅**。
 
-> 提示：客户端不提供节点。订阅怎么向客服索取见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)，选择思路见[Clash 机场怎么选](/posts/how-to-choose-clash-airport/)。
+> 提示：客户端不提供节点。订阅怎么向客服索取见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)，选择思路见[Clash 机场怎么选](/posts/how-to-choose-clash-airport/)，机场资料见[本站首页整理的 17 家机场](/)。
 
 ## 一、选客户端
 
@@ -108,3 +108,4 @@ sources:
 - 2026-11-07：内容修订。
 - 2026-11-07：调整机场订阅相关表述。
 - 2026-12-11：按全站审计补充结构（正常结果判断、失败后的下一步、回退方法与更新记录）。
+- 2026-12-18：开头提示补充指向首页机场资料的链接，导入步骤未变。

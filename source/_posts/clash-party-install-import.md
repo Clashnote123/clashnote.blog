@@ -1,7 +1,7 @@
 ---
 title: Clash Party 安装与导入订阅教程
 date: 2026-11-07 09:04:00
-updated: 2026-12-12 12:00:00
+updated: 2026-12-18 12:00:00
 order: 19
 hub: tutorials
 categories: [新手入门]
@@ -21,7 +21,7 @@ sources:
 
 **结论：** 用 Clash Party 导入订阅分四步——从官方发布页下载匹配系统的安装包、拿到一份**确实兼容 Clash 的订阅**、在订阅管理里粘贴导入、选节点后开启系统代理并验证。其中最容易被忽略的是第二步：没有兼容订阅，客户端再好用也没有节点。
 
-> 提示：客户端本身不提供节点。机场订阅通常需要通过客服渠道询问，流程见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)，选择思路见[Clash 机场怎么选](/posts/how-to-choose-clash-airport/)。
+> 提示：客户端本身不提供节点。机场订阅通常需要通过客服渠道询问，流程见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)，选择思路见[Clash 机场怎么选](/posts/how-to-choose-clash-airport/)，各家资料见[本站机场推荐](/airports/)。
 
 ## 一、下载与安装
 
@@ -104,3 +104,4 @@ sources:
 - 2026-11-07：内容修订。
 - 2026-11-07：调整机场订阅相关表述。
 - 2026-12-11：按全站审计补充结构（正常结果判断、失败后的下一步、回退方法与更新记录）。
+- 2026-12-18：开头提示补充指向本站机场推荐的链接，安装与导入步骤未变。

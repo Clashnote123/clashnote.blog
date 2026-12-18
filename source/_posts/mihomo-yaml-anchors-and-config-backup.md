@@ -1,12 +1,12 @@
 ---
 title: Mihomo 配置里的 YAML 锚点与配置文件备份恢复
 date: 2026-12-11 09:00:00
-updated: 2026-12-12 12:00:00
+updated: 2026-12-18 12:00:00
 order: 29
 hub: wiki
 categories: [Mihomo 知识库]
 tags: [YAML 锚点, 配置备份, Mihomo, 配置文件, 回退]
-description: Mihomo YAML 锚点 配置备份：讲清 &、*、<< 的含义与 proxy-providers 合并写法，并给出改配置前备份、出错后恢复的通用做法，附检查与回退步骤。
+description: 讲清 Mihomo 配置里 YAML 锚点 &、*、<< 的含义与 proxy-providers 合并写法，并给出改配置前备份、出错后恢复的通用做法，附检查与回退步骤。
 applies: Mihomo（Clash.Meta）内核；Clash Verge Rev、Clash Party 等基于 Mihomo 的客户端
 verified: 锚点部分依据 2026-12-11 阅读的 Mihomo 官方文档（语法手册页）整理，未在任何客户端中实机测试；备份与恢复部分是通用经验，不出自官方文档。
 faq:
@@ -112,4 +112,5 @@ proxy-providers:
 
 ## 更新记录
 
-2026-12-11：首次发布，依据官方文档整理，未经客户端实机验证。
+- 2026-12-11：首次发布，依据官方文档整理，未经客户端实机验证。
+- 2026-12-18：改写文章摘要的开头为完整句子，更新记录改为列表格式，其余正文未变。

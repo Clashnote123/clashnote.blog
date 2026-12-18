@@ -1,7 +1,7 @@
 ---
 title: Clash Verge Rev Windows 11 安装与使用
 date: 2026-11-06 10:01:00
-updated: 2026-12-12 12:00:00
+updated: 2026-12-18 12:00:00
 order: 1
 hub: tutorials
 categories: [新手入门]
@@ -21,7 +21,7 @@ sources:
 
 **结论：** 在 Windows 11 上，从 Clash Verge Rev 官方 GitHub 发布页下载与你 CPU 架构匹配的安装包，安装后启动，看到主界面和"代理"页即为安装成功。下面分步说明，并给出验证办法。
 
-> 提示：Clash 客户端本身不提供任何节点。你需要一个**格式兼容的订阅**才能使用。机场订阅通常需要通过官网客服渠道询问，流程见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)。
+> 提示：Clash 客户端本身不提供任何节点。你需要一个**格式兼容的订阅**才能使用。机场订阅通常需要通过官网客服渠道询问，流程见[向机场客服索取 Clash 订阅](/posts/get-clash-subscription-from-support/)。还没有机场订阅的，可先看首页[Clash 订阅机场推荐](/)整理的 17 家机场资料（是否提供 Clash 订阅以各家客服答复为准）。
 
 ## 一、下载
 
@@ -99,3 +99,4 @@ macOS 用户请看[Clash Verge Rev macOS 安装与使用指南](/posts/clash-ver
 - 2026-11-06：首次发布。
 - 2026-11-07：调整机场订阅相关表述。
 - 2026-12-11：按全站审计补充结构（正常结果判断、失败后的下一步、回退方法与更新记录）。
+- 2026-12-18：开头提示补充指向首页机场资料的链接，安装步骤未变。

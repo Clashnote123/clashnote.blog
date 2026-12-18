@@ -41,7 +41,9 @@ const activeNav = (p) => {
 <meta name="twitter:image" content="https://clashnote.blog/img/og-image.jpg">
 <meta name="twitter:title" content="<%= pTitle %>">
 <meta name="twitter:description" content="<%= pDesc %>">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/main.css">
 <script>try{var t=localStorage.getItem('cn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <% if (isHome) { %><%- jsonld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Clash Note', url: 'https://clashnote.blog/', inLanguage: 'zh-CN', description: config.description, potentialAction: { '@type': 'SearchAction', target: 'https://clashnote.blog/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' } }) %><% } %>
@@ -114,7 +116,7 @@ const activeNav = (p) => {
       </div>
       <% Object.keys(theme.footer_links).forEach(function(g){ %>
       <div class="foot-col">
-        <h2><%= g %></h2>
+        <p class="foot-h"><%= g %></p>
         <ul><% theme.footer_links[g].forEach(function(l){ %><li><a href="<%= navPath(l.path) %>"><%= l.name %></a></li><% }) %></ul>
       </div>
       <% }) %>

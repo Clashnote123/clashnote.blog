@@ -11,6 +11,27 @@ function strip(html, max) {
   return max ? t.slice(0, max) : t;
 }
 
+// 站点时区下的「今天」（YYYY-MM-DD），用于过滤 sitemap 里的未来日期
+function todayIn(tz) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    return `${get('year')}-${get('month')}-${get('day')}`;
+  } catch (e) {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+// 把 moment 对象、Date 或 'YYYY-MM-DD…' 字符串统一成 YYYY-MM-DD；无法识别时返回 undefined
+function ymd(d) {
+  if (!d) return undefined;
+  let s = '';
+  if (typeof d === 'string') s = d.trim().slice(0, 10);
+  else if (typeof d.format === 'function') s = d.format('YYYY-MM-DD');
+  else if (d instanceof Date && !Number.isNaN(d.getTime())) s = d.toISOString().slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : undefined;
+}
+
 function lite(a) {
   const text = [a.regions, a.regionCounts].join(' ');
   const regions = KNOWN_REGIONS.filter(r => text.includes(r));
@@ -38,14 +59,15 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
   const data = locals.data || {};
   const airports = data.airports || [];
   const editorial = data.editorial || {};
+  const nAir = airports.length; // 标题与描述里的「N 家」由数据计算，不写死
   const routes = [];
 
   routes.push({
     path: 'airports/index.html', layout: ['airports'],
     data: {
       title: '机场推荐：17 家机场资料库', path: 'airports/', type: 'airports',
-      seoTitle: '17 家机场资料库：套餐、节点、线路与订阅获取指引 | Clash Note',
-      description: '按固定编辑顺序整理 17 家机场的节点地区、线路类型与套餐价格，并附 Clash 订阅获取指引；数据来自各品牌提供的资料，可按地区、预算和线路筛选。',
+      seoTitle: `${nAir} 家机场订阅资料库：套餐价格、节点与线路 | Clash Note`,
+      description: `按固定编辑顺序整理 ${nAir} 家机场订阅的套餐价格、月流量、节点地区与线路类型，并附 Clash 订阅获取指引（是否提供以各家客服答复为准）；数据来自各品牌提供的资料，可按地区、预算和线路筛选。`,
     },
   });
 
@@ -68,8 +90,8 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
     path: 'compare/index.html', layout: ['compare'],
     data: {
       title: '机场套餐对比', path: 'compare/', type: 'compare',
-      seoTitle: '机场套餐对比：2–4 家并排比较价格、流量与线路 | Clash Note',
-      description: '选择 2–4 家机场并排比较月付起价、月流量、节点地区与线路，价格口径区分月付与年付，缺失数据明确标注。',
+      seoTitle: `机场套餐价格对比：${nAir} 家月付、年付与流量包对照 | Clash Note`,
+      description: `把 ${nAir} 家机场的月付、年付与不限时流量包价格分三张静态表对照列出，也可选 2–4 家并排比较；缺失数据明确标注，品牌资料未标注日期，实际价格以官网结算页为准。`,
     },
   });
 
@@ -119,13 +141,21 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
   routes.push({ path: 'search.json', data: JSON.stringify(index) });
 
   // ---------- sitemap.xml ----------
+  // lastmod 只用人工维护的日期：文章取 front matter 的 updated / date，栏目页取 front matter 的 updated，
+  // 机场列表、套餐对比与各机场详情页取 _config.yml 的 airports_updated。
+  // 不回退到文件系统时间（CI 上等于构建时间）；晚于构建当天（站点时区）的日期一律不输出。
   const urls = [];
+  const today = todayIn(hexo.config.timezone || 'Asia/Shanghai');
+  const lastmodOf = d => { const s = ymd(d); return s && s <= today ? s : undefined; };
   const add = (loc, lastmod) => urls.push({ loc, lastmod });
-  add('/', locals.posts.toArray().map(p => (p.updated || p.date).format('YYYY-MM-DD')).sort().pop());
-  Object.keys(pageMeta).forEach(k => add('/' + k));
-  add('/airports/'); add('/compare/');
-  airports.forEach(a => add(`/airports/${a.slug}/`));
-  locals.posts.forEach(p => add('/' + p.path.replace(/index\.html$/, ''), (p.updated || p.date).format('YYYY-MM-DD')));
+  const airportsDate = lastmodOf(hexo.config.airports_updated);
+  const pageDate = {};
+  locals.pages.forEach(p => { pageDate[p.path.replace(/index\.html$/, '')] = lastmodOf(p.updated); });
+  add('/', locals.posts.toArray().map(p => lastmodOf(p.updated || p.date)).filter(Boolean).sort().pop());
+  Object.keys(pageMeta).forEach(k => add('/' + k, pageDate[k]));
+  add('/airports/', airportsDate); add('/compare/', airportsDate);
+  airports.forEach(a => add(`/airports/${a.slug}/`, airportsDate));
+  locals.posts.forEach(p => add('/' + p.path.replace(/index\.html$/, ''), lastmodOf(p.updated || p.date)));
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(u => `  <url><loc>${SITE}${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n';
   routes.push({ path: 'sitemap.xml', data: xml });

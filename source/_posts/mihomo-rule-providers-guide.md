@@ -1,5 +1,6 @@
 ---
 title: Mihomo 规则集 rule-providers 入门：type、behavior 与 RULE-SET
+seoTitle: Mihomo 规则集 rule-providers 入门 | Clash Note
 date: 2026-12-11 09:00:00
 updated: 2026-12-12 12:00:00
 order: 28
