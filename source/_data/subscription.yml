@@ -34,7 +34,7 @@ lingdongyun:   # 灵动云
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
     - date: '2026-12-24'
-      text: "本站标注由「待核实」改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中的暂停说明照旧保留"
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中的暂停说明照旧保留"
       source: '站长指定'
 
 muguang-jiasu:   # 暮光加速
@@ -59,10 +59,10 @@ muguang-jiasu:   # 暮光加速
       source: '站长转述'
 
 breezenet:   # 微风网络
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -78,6 +78,9 @@ breezenet:   # 微风网络
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 feimaoyun:   # 飞猫云
   availability: null
@@ -101,10 +104,10 @@ feimaoyun:   # 飞猫云
       source: '站长转述'
 
 dalaoyun:   # 大佬云
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -120,6 +123,9 @@ dalaoyun:   # 大佬云
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 yinxingren:   # 隐形人
   availability: null
@@ -164,10 +170,10 @@ tiziyun:   # 梯子云
       source: '站长转述'
 
 flyv:   # 飞V
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -183,6 +189,9 @@ flyv:   # 飞V
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 wanglang:   # 浪网
   availability: null
@@ -206,10 +215,10 @@ wanglang:   # 浪网
       source: '站长转述'
 
 wuyou:   # 无忧
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -225,12 +234,15 @@ wuyou:   # 无忧
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 firefly:   # Firefly
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -246,6 +258,9 @@ firefly:   # Firefly
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 weituyun:   # 唯兔云
   availability: null
@@ -269,10 +284,10 @@ weituyun:   # 唯兔云
       source: '站长转述'
 
 lingmao:   # 灵猫
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -288,6 +303,9 @@ lingmao:   # 灵猫
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'
 
 quanqiuyun:   # 全球云
   availability: null
@@ -353,10 +371,10 @@ shanyue:   # 闪跃
       source: '站长转述'
 
 sogoyun:   # Sogo云
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -372,3 +390,6 @@ sogoyun:   # Sogo云
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中不提供订阅的说明照旧保留"
+      source: '站长指定'

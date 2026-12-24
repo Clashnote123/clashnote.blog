@@ -40,8 +40,8 @@ const AV_FALLBACK = { 'public': '公开提供订阅', 'conditional': '符合条�
 const EV_FALLBACK = { 'official-written': '官方书面说明', 'support-written': '客服书面答复', 'import-tested': '授权导入验证', 'brand-doc': '仅品牌资料', 'owner-statement': '站长转述，无书面记录', 'conflict': '品牌资料写不提供或暂停，与站长转述不一致', 'unknown': '暂无依据' };
 const avLabel = k => (S.find(s => s.availability === k) || {}).availabilityLabel || AV_FALLBACK[k] || k;
 const evLabel = k => (S.find(s => s.evidenceStatus === k) || {}).evidenceLabel || EV_FALLBACK[k] || k;
-// 筛选项：「已核实」与三种未核实状态固定显示（数量为 0 也显示）；公开 / 符合条件两类只有数据里出现时才显示
-const subOptions = AV_ORDER.filter(k => nAv(k) > 0 || ['customer-service', 'unknown', 'unsupported'].includes(k));
+// 筛选项：「已核实」「需向客服确认」「资料写明不提供」固定显示（数量为 0 也显示）；其余状态只有数据里出现时才显示
+const subOptions = AV_ORDER.filter(k => nAv(k) > 0 || ['customer-service', 'unsupported'].includes(k));
 // 各状态分组的文字：「状态」N 家（该组实际出现的证据等级）
 const groupText = AV_ORDER.filter(k => nAv(k) > 0).map(k => {
   const evi = S.filter(s => s.availability === k).map(s => s.evidenceLabel).filter((v, i, arr) => arr.indexOf(v) === i).join('、');
@@ -130,7 +130,7 @@ page.extraHead += jsonld({ '@context': 'https://schema.org', '@type': 'FAQPage',
         </tbody>
       </table>
     </div>
-    <p class="note-line">「<%= avLabel('customer-service') %>」「<%= avLabel('unknown') %>」都不代表可以取得 Clash 订阅。<%= conflictNote %>购买前先向官方客服确认是否提供、哪些套餐和付款周期符合条件，确认后再购买；客服明确答复不提供的，不要为了 Clash 付费。月付起价只是普通套餐的价格，实际价格以官网结算页为准。</p>
+    <p class="note-line">「<%= avLabel('customer-service') %>」<% if (nAv('unknown')) { %>「<%= avLabel('unknown') %>」都<% } %>不代表可以取得 Clash 订阅。<%= conflictNote %>购买前先向官方客服确认是否提供、哪些套餐和付款周期符合条件，确认后再购买；客服明确答复不提供的，不要为了 Clash 付费。月付起价只是普通套餐的价格，实际价格以官网结算页为准。</p>
   </section>
 
   <h2>筛选 <%= N %> 家机场资料</h2>
@@ -163,7 +163,7 @@ page.extraHead += jsonld({ '@context': 'https://schema.org', '@type': 'FAQPage',
     <%# 目录页卡片只放订阅状态一行：获取方式、资格门槛、依据已在上方速查表逐家列出，不在同一页重复 %>
     <% A.forEach(function(a){ %><%- partial('partials/airport-card', { a: a, subMode: 'line' }) %><% }) %>
   </div>
-  <div class="empty" id="fEmpty" hidden><h3>没有符合条件的机场</h3><p>放宽条件，或点击「重置筛选」。注意：资料中没有的字段不会被当作符合。</p><% if (sm.verified === 0) { %><p class="empty-sub" id="fEmptySub" data-short="目前没有已核实的品牌" hidden>目前没有已核实的品牌：<%= N %> 家里没有任何一家有<%= verLevelText %>的记录，所以「已核实」下没有结果。「<%= avLabel('customer-service') %>」「<%= avLabel('unknown') %>」都不等于已支持，逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %><% if (nAv('unsupported') === 0 && conflictNote) { %><p class="empty-sub" id="fEmptyUnsup" hidden>「<%= avLabel('unsupported') %>」下目前没有品牌，不代表没有品牌资料写不提供：<%= conflictNote %>逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %></div>
+  <div class="empty" id="fEmpty" hidden><h3>没有符合条件的机场</h3><p>放宽条件，或点击「重置筛选」。注意：资料中没有的字段不会被当作符合。</p><% if (sm.verified === 0) { %><p class="empty-sub" id="fEmptySub" data-short="目前没有已核实的品牌" hidden>目前没有已核实的品牌：<%= N %> 家里没有任何一家有<%= verLevelText %>的记录，所以「已核实」下没有结果。「<%= avLabel('customer-service') %>」<% if (nAv('unknown')) { %>「<%= avLabel('unknown') %>」都<% } %>不等于已支持，逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %><% if (nAv('unsupported') === 0 && conflictNote) { %><p class="empty-sub" id="fEmptyUnsup" hidden>「<%= avLabel('unsupported') %>」下目前没有品牌，不代表没有品牌资料写不提供：<%= conflictNote %>逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %></div>
   <p class="note-line">选择思路见<a href="/posts/how-to-choose-clash-airport/">《Clash 机场怎么选》</a>。线路类型（IEPL / IPLC / BGP）的含义与读法见<a href="/posts/iepl-iplc-bgp-explained/">《IEPL、IPLC、BGP 机场线路有什么区别》</a>。月付起价指资料中常规周期套餐的最低月付价，不含限时活动、年付小包与不限时流量包；实际价格以结算页为准。按规则，本站通过推广链接会获得佣金，但并不影响你的购买价格。卡片简介里的“最低 / 最大”仅指本站这 <%= N %> 份资料之间的比较，不代表性能或质量。</p>
 
   <section class="section-tight" id="faq" style="max-width:900px">

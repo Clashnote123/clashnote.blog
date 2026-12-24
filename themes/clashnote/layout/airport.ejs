@@ -43,7 +43,7 @@ const docOldUser = isConflict && docSub.indexOf('老用户') > -1 && docSub.inde
 const ownerSt = cs.ownerStatement || {};
 const ownerSame = !!ownerSt.text && site.data.airports.every(x => { const o = ((x.clashSupport || {}).ownerStatement) || {}; return o.text === ownerSt.text && String(o.date || '') === String(ownerSt.date || ''); });
 // 当前状态的成因说明：只复述数据层给出的证据等级与资料原话，不下结论
-const curWhy = s.verified ? '' : isConflict ? '品牌资料写的是：' + docQuote + '；站长转述称可向客服获取，没有书面记录。两者不一致，本站无法判断哪一个是现行政策。' + (docOldUser ? '按这份资料，新订单不提供订阅，「老用户原有订阅不受影响」只针对已有订阅的用户。' : '') : s.evidenceStatus === 'owner-statement' ? '目前只有站长转述，没有书面记录，不等于已经提供。' : '';
+const curWhy = s.verified ? '' : isConflict ? '品牌资料写的是：' + docQuote + '；站长转述称可向客服获取，没有书面记录。两者不一致，本站无法判断哪一个是现行政策。' + (docOldUser ? '按这份资料，新订单不提供订阅，「老用户原有订阅不受影响」只针对已有订阅的用户；老用户续费前，也先确认续费后原订阅是否继续有效。' : '') : s.evidenceStatus === 'owner-statement' ? '目前只有站长转述，没有书面记录，不等于已经提供。' : '';
 // 套餐设备限制：数据层的文字自带「套餐设备限制（品牌资料）：」前缀，放进表格时去掉，避免与行标题重复
 const devText = String(s.deviceRestrictionsLabel || '').replace(/^套餐设备限制（品牌资料）：/, '');
 const histDate = d => d instanceof Date ? d.toISOString().slice(0, 10) : (d ? String(d) : '未标注日期');
@@ -121,7 +121,7 @@ const histDate = d => d instanceof Date ? d.toISOString().slice(0, 10) : (d ? St
       <p class="tiny">顺序统一为：先联系官方确认兼容与套餐条件 → 确认后再购买符合条件的套餐 → 按官方指引取得个人订阅 → 导入并检查。如果要先注册账号才能进入用户中心联系客服，注册不等于付款，问清之前不必下单。</p>
       <details>
         <summary>其他状态下的做法（供对照）</summary>
-        <div class="faq-a"><ul class="bullets"><% branches.forEach(function(b){ if (b.key !== curKey) { %>
+        <div class="faq-a"><ul class="bullets"><% branches.forEach(function(b){ if (b.key !== curKey && (b.key !== 'unknown' || (sm.byAvailability || {}).unknown)) { %>
           <li><strong><%= b.label %>：</strong><%= b.text %></li><% } }) %>
         </ul></div>
       </details>
