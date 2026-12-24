@@ -5,16 +5,16 @@
   {
    "url": "/",
    "lastmod": "2026-12-24",
-   "title": "Clash 订阅机场推荐｜支持第三方客户端导入的机场服务大全",
-   "description": "精选支持 Clash 订阅链接导入的机场服务，整理 Clash Verge Rev、Mihomo Party 等第三方客户端兼容方案，提供机场套餐对比、订阅获取、节点导入、配置教程与故障排查指南。",
+   "title": "Clash 订阅机场推荐｜机场订阅资料与第三方客户端导入条件大全",
+   "description": "整理机场订阅资料与 Clash 订阅链接导入方法，说明 Clash Verge Rev、Mihomo Party 等第三方客户端的订阅获取条件（是否提供以各机场客服答复为准），提供机场套餐对比、订阅获取、节点导入、配置教程与故障排查指南。",
    "h1": "Clash 订阅机场推荐与第三方客户端导入指南",
    "canonical": "https://clashnote.blog/",
    "robots": "index,follow,max-image-preview:large",
    "jsonld": [
     "WebSite"
    ],
-   "chars": 54682,
-   "utf8Bytes": 71538
+   "chars": 54774,
+   "utf8Bytes": 71814
   },
   {
    "url": "/tutorials/",
@@ -27,8 +27,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23211,
-   "utf8Bytes": 29550
+   "chars": 23214,
+   "utf8Bytes": 29559
   },
   {
    "url": "/clients/",
@@ -41,8 +41,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 17380,
-   "utf8Bytes": 21105
+   "chars": 17383,
+   "utf8Bytes": 21114
   },
   {
    "url": "/troubleshooting/",
@@ -55,8 +55,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 15587,
-   "utf8Bytes": 18529
+   "chars": 15590,
+   "utf8Bytes": 18538
   },
   {
    "url": "/wiki/",
@@ -69,8 +69,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 15585,
-   "utf8Bytes": 18156
+   "chars": 15588,
+   "utf8Bytes": 18165
   },
   {
    "url": "/about/",
@@ -83,8 +83,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 15322,
-   "utf8Bytes": 19768
+   "chars": 15325,
+   "utf8Bytes": 19777
   },
   {
    "url": "/privacy/",
@@ -97,8 +97,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 12831,
-   "utf8Bytes": 14818
+   "chars": 12834,
+   "utf8Bytes": 14827
   },
   {
    "url": "/faq/",
@@ -112,8 +112,8 @@
     "FAQPage",
     "BreadcrumbList"
    ],
-   "chars": 18706,
-   "utf8Bytes": 24655
+   "chars": 18709,
+   "utf8Bytes": 24664
   },
   {
    "url": "/speedtests/",
@@ -126,8 +126,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 16982,
-   "utf8Bytes": 21104
+   "chars": 16985,
+   "utf8Bytes": 21113
   },
   {
    "url": "/airports/",
@@ -142,8 +142,8 @@
     "ItemList",
     "FAQPage"
    ],
-   "chars": 53858,
-   "utf8Bytes": 69896
+   "chars": 53861,
+   "utf8Bytes": 69905
   },
   {
    "url": "/compare/",
@@ -156,8 +156,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 34372,
-   "utf8Bytes": 42675
+   "chars": 34375,
+   "utf8Bytes": 42684
   },
   {
    "url": "/airports/lingdongyun/",
@@ -170,8 +170,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 25746,
-   "utf8Bytes": 35297
+   "chars": 25749,
+   "utf8Bytes": 35306
   },
   {
    "url": "/airports/muguang-jiasu/",
@@ -184,8 +184,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24018,
-   "utf8Bytes": 31956
+   "chars": 24021,
+   "utf8Bytes": 31965
   },
   {
    "url": "/airports/breezenet/",
@@ -198,8 +198,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24003,
-   "utf8Bytes": 32535
+   "chars": 24006,
+   "utf8Bytes": 32544
   },
   {
    "url": "/airports/feimaoyun/",
@@ -212,8 +212,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24144,
-   "utf8Bytes": 32532
+   "chars": 24147,
+   "utf8Bytes": 32541
   },
   {
    "url": "/airports/dalaoyun/",
@@ -226,8 +226,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23731,
-   "utf8Bytes": 31917
+   "chars": 23734,
+   "utf8Bytes": 31926
   },
   {
    "url": "/airports/yinxingren/",
@@ -240,8 +240,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24325,
-   "utf8Bytes": 32485
+   "chars": 24328,
+   "utf8Bytes": 32494
   },
   {
    "url": "/airports/tiziyun/",
@@ -254,8 +254,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24221,
-   "utf8Bytes": 32309
+   "chars": 24224,
+   "utf8Bytes": 32318
   },
   {
    "url": "/airports/flyv/",
@@ -268,8 +268,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24402,
-   "utf8Bytes": 33080
+   "chars": 24405,
+   "utf8Bytes": 33089
   },
   {
    "url": "/airports/wanglang/",
@@ -282,8 +282,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24250,
-   "utf8Bytes": 32371
+   "chars": 24253,
+   "utf8Bytes": 32380
   },
   {
    "url": "/airports/wuyou/",
@@ -296,8 +296,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23935,
-   "utf8Bytes": 32288
+   "chars": 23938,
+   "utf8Bytes": 32297
   },
   {
    "url": "/airports/firefly/",
@@ -310,8 +310,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23944,
-   "utf8Bytes": 32227
+   "chars": 23947,
+   "utf8Bytes": 32236
   },
   {
    "url": "/airports/weituyun/",
@@ -324,8 +324,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24337,
-   "utf8Bytes": 32612
+   "chars": 24340,
+   "utf8Bytes": 32621
   },
   {
    "url": "/airports/lingmao/",
@@ -338,8 +338,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23592,
-   "utf8Bytes": 31956
+   "chars": 23595,
+   "utf8Bytes": 31965
   },
   {
    "url": "/airports/quanqiuyun/",
@@ -352,8 +352,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24175,
-   "utf8Bytes": 32294
+   "chars": 24178,
+   "utf8Bytes": 32303
   },
   {
    "url": "/airports/kuajie/",
@@ -366,8 +366,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23008,
-   "utf8Bytes": 30501
+   "chars": 23011,
+   "utf8Bytes": 30510
   },
   {
    "url": "/airports/shanyue/",
@@ -380,8 +380,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 23182,
-   "utf8Bytes": 30788
+   "chars": 23185,
+   "utf8Bytes": 30797
   },
   {
    "url": "/airports/sogoyun/",
@@ -394,8 +394,8 @@
    "jsonld": [
     "BreadcrumbList"
    ],
-   "chars": 24005,
-   "utf8Bytes": 32198
+   "chars": 24008,
+   "utf8Bytes": 32207
   },
   {
    "url": "/posts/airport-differences-by-need/",
@@ -409,8 +409,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 27253,
-   "utf8Bytes": 35796
+   "chars": 27256,
+   "utf8Bytes": 35805
   },
   {
    "url": "/posts/airport-subscription-link-explained/",
@@ -424,8 +424,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 22630,
-   "utf8Bytes": 30455
+   "chars": 22633,
+   "utf8Bytes": 30464
   },
   {
    "url": "/posts/all-nodes-timeout/",
@@ -439,8 +439,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 18454,
-   "utf8Bytes": 22621
+   "chars": 18457,
+   "utf8Bytes": 22630
   },
   {
    "url": "/posts/clash-airport-real-entry-cost/",
@@ -454,8 +454,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 26876,
-   "utf8Bytes": 37686
+   "chars": 26879,
+   "utf8Bytes": 37695
   },
   {
    "url": "/posts/clash-android-import-guide/",
@@ -469,8 +469,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 22729,
-   "utf8Bytes": 28724
+   "chars": 22732,
+   "utf8Bytes": 28733
   },
   {
    "url": "/posts/clash-party-install-import/",
@@ -484,8 +484,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 22187,
-   "utf8Bytes": 28016
+   "chars": 22190,
+   "utf8Bytes": 28025
   },
   {
    "url": "/posts/clash-rule-global-direct-mode/",
@@ -499,8 +499,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19344,
-   "utf8Bytes": 23855
+   "chars": 19347,
+   "utf8Bytes": 23864
   },
   {
    "url": "/posts/clash-verge-rev-import-subscription/",
@@ -514,8 +514,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 20484,
-   "utf8Bytes": 25659
+   "chars": 20487,
+   "utf8Bytes": 25668
   },
   {
    "url": "/posts/clash-verge-rev-macos/",
@@ -529,8 +529,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 21400,
-   "utf8Bytes": 26573
+   "chars": 21403,
+   "utf8Bytes": 26582
   },
   {
    "url": "/posts/clash-verge-rev-windows-install/",
@@ -544,8 +544,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 21252,
-   "utf8Bytes": 26231
+   "chars": 21255,
+   "utf8Bytes": 26240
   },
   {
    "url": "/posts/clash-yaml-error-fix/",
@@ -559,8 +559,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 21996,
-   "utf8Bytes": 27381
+   "chars": 21999,
+   "utf8Bytes": 27390
   },
   {
    "url": "/posts/connected-but-no-web/",
@@ -574,8 +574,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19238,
-   "utf8Bytes": 23747
+   "chars": 19241,
+   "utf8Bytes": 23756
   },
   {
    "url": "/posts/dns-leak-check/",
@@ -589,8 +589,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 21033,
-   "utf8Bytes": 25590
+   "chars": 21036,
+   "utf8Bytes": 25599
   },
   {
    "url": "/posts/get-clash-subscription-from-support/",
@@ -604,8 +604,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 22661,
-   "utf8Bytes": 30218
+   "chars": 22664,
+   "utf8Bytes": 30227
   },
   {
    "url": "/posts/how-to-choose-clash-airport/",
@@ -619,8 +619,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 24738,
-   "utf8Bytes": 34395
+   "chars": 24741,
+   "utf8Bytes": 34404
   },
   {
    "url": "/posts/how-to-read-speedtest-images/",
@@ -634,8 +634,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19587,
-   "utf8Bytes": 24366
+   "chars": 19590,
+   "utf8Bytes": 24375
   },
   {
    "url": "/posts/iepl-iplc-bgp-explained/",
@@ -649,8 +649,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19867,
-   "utf8Bytes": 24870
+   "chars": 19870,
+   "utf8Bytes": 24879
   },
   {
    "url": "/posts/mihomo-dns-fake-ip-redir-host/",
@@ -664,8 +664,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 27633,
-   "utf8Bytes": 33964
+   "chars": 27636,
+   "utf8Bytes": 33973
   },
   {
    "url": "/posts/mihomo-log-level-and-log-reading/",
@@ -679,8 +679,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 24863,
-   "utf8Bytes": 32104
+   "chars": 24866,
+   "utf8Bytes": 32113
   },
   {
    "url": "/posts/mihomo-proxy-groups-guide/",
@@ -694,8 +694,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 24500,
-   "utf8Bytes": 30903
+   "chars": 24503,
+   "utf8Bytes": 30912
   },
   {
    "url": "/posts/mihomo-rule-providers-guide/",
@@ -709,8 +709,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 24144,
-   "utf8Bytes": 30205
+   "chars": 24147,
+   "utf8Bytes": 30214
   },
   {
    "url": "/posts/mihomo-yaml-anchors-and-config-backup/",
@@ -724,8 +724,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 24678,
-   "utf8Bytes": 31379
+   "chars": 24681,
+   "utf8Bytes": 31388
   },
   {
    "url": "/posts/mihomo-yaml-basics/",
@@ -739,8 +739,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 21361,
-   "utf8Bytes": 25152
+   "chars": 21364,
+   "utf8Bytes": 25161
   },
   {
    "url": "/posts/no-nodes-after-import/",
@@ -754,8 +754,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 18483,
-   "utf8Bytes": 22662
+   "chars": 18486,
+   "utf8Bytes": 22671
   },
   {
    "url": "/posts/override-keep-config-on-update/",
@@ -769,8 +769,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 20209,
-   "utf8Bytes": 24466
+   "chars": 20212,
+   "utf8Bytes": 24475
   },
   {
    "url": "/posts/register-official-account-get-clash-subscription/",
@@ -784,8 +784,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 23233,
-   "utf8Bytes": 31696
+   "chars": 23236,
+   "utf8Bytes": 31705
   },
   {
    "url": "/posts/subscription-error-401-403-404/",
@@ -799,8 +799,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19500,
-   "utf8Bytes": 24033
+   "chars": 19503,
+   "utf8Bytes": 24042
   },
   {
    "url": "/posts/subscription-update-failed/",
@@ -814,8 +814,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 18807,
-   "utf8Bytes": 22932
+   "chars": 18810,
+   "utf8Bytes": 22941
   },
   {
    "url": "/posts/system-proxy-vs-tun/",
@@ -829,8 +829,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19295,
-   "utf8Bytes": 23494
+   "chars": 19298,
+   "utf8Bytes": 23503
   },
   {
    "url": "/posts/tun-mode-cannot-enable/",
@@ -844,8 +844,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 19908,
-   "utf8Bytes": 24111
+   "chars": 19911,
+   "utf8Bytes": 24120
   },
   {
    "url": "/posts/windows-no-internet-after-exit/",
@@ -859,8 +859,8 @@
     "Article",
     "BreadcrumbList"
    ],
-   "chars": 20153,
-   "utf8Bytes": 24490
+   "chars": 20156,
+   "utf8Bytes": 24499
   }
  ]
 }
