@@ -63,7 +63,7 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
   // 对比工具用的订阅资格摘要：只输出可公开的状态文字，不输出凭证位置
   const subLite = a => {
     const s = subLib.subInfo(a, subOv[a.slug] || {});
-    return { availability: s.availability, evidenceStatus: s.evidenceStatus, verified: s.verified, statusLine: s.statusLine, minPayLabel: s.minPayLabel, sourceLabel: s.sourceLabel, channelLabel: s.channelLabel };
+    return { availability: s.availability, evidenceStatus: s.evidenceStatus, verified: s.verified, statusLine: s.statusLine, minPayLabel: s.minPayLabel, sourceLabel: s.sourceLabel, verifiedLabel: s.verifiedLabel, channelLabel: s.channelLabel };
   };
   const editorial = data.editorial || {};
   const nAir = airports.length; // 标题与描述里的「N 家」由数据计算，不写死

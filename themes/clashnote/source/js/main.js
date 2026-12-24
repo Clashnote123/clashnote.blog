@@ -142,16 +142,24 @@
   /* ---------- airports filter ---------- */
   var grid = $('#airGrid');
   if (grid) {
-    var cards = $$('[data-airport]', grid), F = { q: $('#fQ'), region: $('#fRegion'), budget: $('#fBudget'), line: $('#fLine'), sort: $('#fSort') };
-    var count = $('#fCount'), empty = $('#fEmpty');
+    var cards = $$('[data-airport]', grid), F = { q: $('#fQ'), region: $('#fRegion'), budget: $('#fBudget'), line: $('#fLine'), sub: $('#fSub'), evi: $('#fEvi'), sort: $('#fSort') };
+    var count = $('#fCount'), empty = $('#fEmpty'), emptySub = $('#fEmptySub'), emptyUnsup = $('#fEmptyUnsup');
+    /* 订阅资格属性由卡片 SSR 输出；缺失一律按「待核实 / 暂无依据 / 未核实」处理，绝不当作已核实 */
+    var subOf = function (c) { return c.getAttribute('data-sub') || 'unknown'; };
+    var eviOf = function (c) { return c.getAttribute('data-evi') || 'unknown'; };
+    var isVerified = function (c) { return c.getAttribute('data-verified') === '1'; };
     function applyF() {
       var q = norm(F.q.value).trim(), n = 0;
+      var sv = F.sub ? F.sub.value : '', ev = F.evi ? F.evi.value : '';
       cards.forEach(function (c) {
         var d = c.dataset, show = true;
         if (q && d.name.indexOf(q) === -1) show = false;
         if (F.region.value && d.regions.split(',').indexOf(F.region.value) === -1) show = false;
         if (F.budget.value && !(d.min !== '' && parseFloat(d.min) <= parseFloat(F.budget.value))) show = false;
         if (F.line.value && d.lines.split(',').indexOf(F.line.value) === -1) show = false;
+        if (sv === 'verified') { if (!isVerified(c)) show = false; }
+        else if (sv && subOf(c) !== sv) show = false;
+        if (ev && eviOf(c) !== ev) show = false;
         c.hidden = !show; if (show) n++;
       });
       var s = F.sort.value, sorted = cards.slice().sort(function (a, b) {
@@ -162,10 +170,21 @@
       sorted.forEach(function (c) { grid.appendChild(c); });
       count.textContent = (n === cards.length ? '共 ' : '符合条件 ') + n + ' 家' + (n === cards.length ? '' : '（共 ' + cards.length + ' 家）');
       empty.hidden = n !== 0;
+      /* 选了「已核实」而整份资料里一家已核实的都没有：在无结果提示里说明原因（文字由页面 SSR 提供） */
+      var noneVerified = n === 0 && sv === 'verified' && !cards.some(isVerified);
+      if (emptySub) {
+        emptySub.hidden = !noneVerified;
+        if (noneVerified && emptySub.getAttribute('data-short')) count.textContent += '，' + emptySub.getAttribute('data-short');
+      }
+      /* 选了「资料写明不提供」而该状态下没有品牌：说明写不提供的品牌资料因与站长转述冲突归在「待核实」（文字由页面 SSR 提供） */
+      if (emptyUnsup) emptyUnsup.hidden = !(n === 0 && sv === 'unsupported' && !cards.some(function (c) { return subOf(c) === 'unsupported'; }));
     }
-    Object.keys(F).forEach(function (k) { F[k].addEventListener('input', applyF); F[k].addEventListener('change', applyF); });
-    $('#fReset').addEventListener('click', function () { Object.keys(F).forEach(function (k) { F[k].value = k === 'sort' ? 'rank' : ''; }); applyF(); });
+    Object.keys(F).forEach(function (k) { if (!F[k]) return; F[k].addEventListener('input', applyF); F[k].addEventListener('change', applyF); });
+    $('#fReset').addEventListener('click', function () { Object.keys(F).forEach(function (k) { if (F[k]) F[k].value = k === 'sort' ? 'rank' : ''; }); applyF(); });
     $('#airFilters').addEventListener('submit', function (e) { e.preventDefault(); });
+    /* 后退 / 前进或恢复表单时，浏览器会还原下拉框和搜索框的值但不触发事件：
+       每次进入页面（首次加载完成、从往返缓存恢复）都按当前控件值重新筛选一次，保证控件显示与卡片列表一致 */
+    window.addEventListener('pageshow', function () { applyF(); });
   }
 
   /* ---------- compare ---------- */
@@ -186,9 +205,15 @@
       var gbs = list.map(function (a) { return a.maxMonthlyGB; });
       var pgs = list.map(function (a) { var b = bestPerGb(a); return b ? b.v : null; });
       function bestIdx(arr, low) { var v = arr.filter(function (x) { return x !== null && x !== undefined; }); if (v.length < 2) return -1; var t = low ? Math.min.apply(null, v) : Math.max.apply(null, v); return arr.indexOf(t); }
+      /* 订阅资格三行：只显示 /data/airports.json 里 sub 字段的文字；字段缺失一律「待确认」，不推断、不参与高亮 */
+      var TODO = '待确认';
+      var subField = function (a, k) { var s = a && a.sub; return s && typeof s[k] === 'string' && s[k] ? s[k] : TODO; };
       var rows = [
         ['编辑顺序', function (a) { return '#' + String(a.rank).padStart(2, '0'); }],
-        ['月付起价', function (a, i) { return a.minMonthly ? money(a.minMonthly.price) + '（' + a.minMonthly.plan + ' · ' + gbt(a.minMonthly.gb) + '）' : '未提供'; }, bestIdx(mins, true)],
+        ['Clash 订阅状态', function (a) { return subField(a, 'statusLine'); }],
+        ['订阅资格门槛', function (a) { return subField(a, 'minPayLabel'); }],
+        ['依据', function (a) { return subField(a, 'sourceLabel'); }],
+        ['普通套餐月付起价', function (a, i) { return a.minMonthly ? money(a.minMonthly.price) + '（' + a.minMonthly.plan + ' · ' + gbt(a.minMonthly.gb) + '）' : '未提供'; }, bestIdx(mins, true)],
         ['最低月付 ¥/GB', function (a, i) { var b = bestPerGb(a); return b ? '¥' + b.v + '（' + b.n + '）' : '未提供'; }, bestIdx(pgs, true)],
         ['最大月流量', function (a) { return gbt(a.maxMonthlyGB); }, bestIdx(gbs, false)],
         ['节点地区', function (a) { return a.regions.length ? a.regions.join('、') : '未提供'; }],

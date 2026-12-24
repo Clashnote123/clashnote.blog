@@ -28,6 +28,41 @@ const ownerDate = ownerDates.length === 1 ? String(ownerDates[0]) : '';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
+// ---- 订阅资格：数字来自 sub_summary()，状态文字来自 sub_info()（lib/subscription.js），模板不自行判断 ----
+const sm = sub_summary();
+const S = A.map(a => sub_info(a));
+const nAv = k => (sm.byAvailability || {})[k] || 0;
+const nEv = k => (sm.byEvidence || {})[k] || 0;
+const AV_ORDER = ['public', 'conditional', 'customer-service', 'unknown', 'unsupported'];
+const EV_ORDER = ['official-written', 'support-written', 'import-tested', 'brand-doc', 'owner-statement', 'conflict', 'unknown'];
+// 某个等级当前没有品牌时才用到的备用文字，与 lib/subscription.js 的 AVAILABILITY / EVIDENCE 保持一致
+const AV_FALLBACK = { 'public': '公开提供订阅', 'conditional': '符合条件可申请', 'customer-service': '需向客服确认', 'unknown': '待核实', 'unsupported': '资料写明不提供' };
+const EV_FALLBACK = { 'official-written': '官方书面说明', 'support-written': '客服书面答复', 'import-tested': '授权导入验证', 'brand-doc': '仅品牌资料', 'owner-statement': '站长转述，无书面记录', 'conflict': '品牌资料写不提供或暂停，与站长转述不一致', 'unknown': '暂无依据' };
+const avLabel = k => (S.find(s => s.availability === k) || {}).availabilityLabel || AV_FALLBACK[k] || k;
+const evLabel = k => (S.find(s => s.evidenceStatus === k) || {}).evidenceLabel || EV_FALLBACK[k] || k;
+// 筛选项：「已核实」与三种未核实状态固定显示（数量为 0 也显示）；公开 / 符合条件两类只有数据里出现时才显示
+const subOptions = AV_ORDER.filter(k => nAv(k) > 0 || ['customer-service', 'unknown', 'unsupported'].includes(k));
+// 各状态分组的文字：「状态」N 家（该组实际出现的证据等级）
+const groupText = AV_ORDER.filter(k => nAv(k) > 0).map(k => {
+  const evi = S.filter(s => s.availability === k).map(s => s.evidenceLabel).filter((v, i, arr) => arr.indexOf(v) === i).join('、');
+  return '「' + avLabel(k) + '」' + nAv(k) + ' 家（' + evi + '）';
+}).join('，');
+const verLevels = ['official-written', 'support-written', 'import-tested'].map(evLabel);
+const verLevelText = verLevels.slice(0, -1).join('、') + '或' + verLevels[verLevels.length - 1];
+// 已核实的口径：有上述三种依据之一并记有核实日期。为 0 时如实写「目前没有已核实的品牌」
+const verText = sm.verified > 0
+  ? '已核实 ' + sm.verified + ' 家（有' + verLevelText + '，并记有核实日期）'
+  : '目前没有已核实的品牌（已核实 0 / ' + N + ' 家）';
+const noPublic = nAv('public') === 0;
+// 订阅资格门槛（最低实际付款与周期）仍未知的家数；未知不按 0、也不按普通套餐起价处理
+const nPayTodo = S.filter(s => s.minimumActualPaymentCNY === null || s.minimumActualPaymentCNY === undefined).length;
+const payTodoText = nPayTodo === N ? N + ' 家全部待确认' : nPayTodo > 0 ? '其中 ' + nPayTodo + ' 家待确认' : '均已有记录';
+// 品牌资料写不提供 / 暂停、但因与站长转述冲突而归在「待核实」的家数：要明说，免得「资料写明不提供（0）」被读成没有这类资料
+const nConflict = nEv('conflict');
+const conflictNote = nConflict > 0
+  ? '品牌资料写的是不提供、不支持或暂停的有 ' + nConflict + ' 家，因为与站长转述不一致，归在「' + avLabel('unknown') + '」，没有计入「' + avLabel('unsupported') + '」。'
+  : '';
+
 // ItemList：只声明这是一份无序清单（固定编辑顺序，非排名），每项仅 position / name / url
 page.extraHead += jsonld({ '@context': 'https://schema.org', '@type': 'ItemList', name: N + ' 家机场资料（固定编辑顺序，非排名）',
   itemListOrder: 'https://schema.org/ItemListUnordered', numberOfItems: N,
@@ -36,7 +71,7 @@ page.extraHead += jsonld({ '@context': 'https://schema.org', '@type': 'ItemList'
 // 列表页专属问答（不重复 faq.yml）。ld: true 的两条同时写入 FAQPage，文本与页面可见文字一致
 const listFaq = [
   { ld: true, q: '这 ' + N + ' 家机场的订阅怎么获取？',
-    a: '这些机场都没有公开的订阅入口。站长转述可通过官网客服渠道询问 Clash 订阅（' + (ownerDate ? ownerDate + '，' : '') + '无书面记录）；其中 ' + nContact + ' 家的品牌资料只写“不推荐”导入第三方客户端，' + nUnv + ' 家的品牌资料写的是不支持或暂停，与站长转述不一致、标为待核实。是否提供、如何获取以各家客服答复为准，流程见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。' },
+    a: '先联系官方确认，再决定是否购买。' + (noPublic ? '这些机场都没有公开的订阅入口；' : '') + '按本站现有记录，' + esc(verText) + '。Clash 订阅说明目前只有站长' + (ownerDate ? ' ' + ownerDate + ' 的' : '') + '转述，没有书面记录。品牌资料（未标注日期）方面，' + nContact + ' 家只写“不推荐”导入第三方客户端，' + nUnv + ' 家写的是不支持或暂停。获取顺序是：先联系官方客服，确认是否提供适用于 Clash 的订阅、哪些套餐和付款周期符合条件；确认后再购买符合条件的套餐；按官方指引取得个人订阅；导入后检查节点。客服明确答复不提供的，换别的方式，不要先付费碰运气。如果客服入口在用户中心、需要先注册账号才能联系，注册不等于付款，确认之前不必下单。逐家状态见<a href="#sub-table">订阅资格速查表</a>，提问清单见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。' },
   { ld: true, q: '本站收录的 ' + N + ' 家机场月付起价是多少？',
     a: '按本站收录的品牌资料（未标注日期），' + N + ' 家机场常规周期套餐的月付起价在 ' + yuan(lo.derived.minMonthly.price) + '（' + esc(lo.name) + '）至 ' + yuan(hi.derived.minMonthly.price) + '（' + esc(hi.name) + '）之间，其中 ' + le20 + ' 家不超过 ¥20。起价只取常规周期套餐的最低月付，不含限时活动、年付小包与不限时流量包；高低仅指本站这 ' + N + ' 份资料之间的比较，不代表性能或质量。逐家数字见<a href="/compare/#monthly">月付套餐对照</a>，实际价格以官网结算页为准。' },
   { q: '月付、年付小包和不限时流量包能直接比吗？',
@@ -58,42 +93,74 @@ page.extraHead += jsonld({ '@context': 'https://schema.org', '@type': 'FAQPage',
       <h2>资料概览</h2>
       <ul class="sum-list">
         <li><a href="/airports/lingdongyun/"><strong>灵动云</strong></a>（编辑顺序 #01）：<%= (((site.data.editorial || {}).lingdongyun) || {}).intro || A[0].positioning %> 月付起价 <%= yuan(A[0].derived.minMonthly.price) %>（<%= A[0].derived.minMonthly.plan %> · <%= gb(A[0].derived.minMonthly.gb) %>）。<a href="/airports/lingdongyun/">查看灵动云详情</a></li>
-        <li><strong><%= allFive %> / 17</strong> 家的资料都列出了香港、台湾、日本、新加坡、美国五个地区的节点。</li>
+        <li><strong><%= allFive %> / <%= N %></strong> 家的资料都列出了香港、台湾、日本、新加坡、美国五个地区的节点。</li>
         <li>常规周期套餐的月付起价在 <strong><%= yuan(lo.derived.minMonthly.price) %>（<a href="/airports/<%= lo.slug %>/"><%= lo.name %></a>）至 <%= yuan(hi.derived.minMonthly.price) %>（<a href="/airports/<%= hi.slug %>/"><%= hi.name %></a>）</strong>之间，其中 <%= le20 %> 家起价不超过 ¥20。逐家价格见<a href="/compare/#monthly"><%= N %> 家机场套餐价格对照表</a>。</li>
         <li>单档月流量最大的是 <strong><a href="/airports/<%= byGB[0].slug %>/"><%= byGB[0].name %></a>（<%= gb(byGB[0].derived.maxMonthlyGB) %>）</strong>，其后是 <a href="/airports/<%= byGB[1].slug %>/"><%= byGB[1].name %></a>、<a href="/airports/<%= byGB[2].slug %>/"><%= byGB[2].name %></a>（均为 <%= gb(byGB[1].derived.maxMonthlyGB) %>）。</li>
-        <li>全部 17 家都有年付小包，<%= withOnce %> 家提供不限时流量包；年付、不限时与月付套餐口径不同，不能直接比较。</li>
-        <li>这些机场都没有公开的订阅入口。站长转述可通过客服渠道获取 Clash 订阅（无书面记录）；其中 <%= nContact %> 家的品牌资料只写“不推荐”导入第三方客户端，<%= nUnv %> 家的品牌资料写的是不支持或暂停，与站长转述不一致、待核实。流程见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。</li>
+        <li><%= withSmall === N ? '全部 ' + N + ' 家都' : withSmall + ' 家' %>有年付小包，<%= withOnce %> 家提供不限时流量包；年付、不限时与月付套餐口径不同，不能直接比较。</li>
+        <li>Clash 订阅资格：<strong><%= verText %></strong><% if (sm.verified === 0) { %>，没有任何一家有<%= verLevelText %>的记录<% } %>；<%= groupText %>。<% if (noPublic) { %>这些机场都没有公开的订阅入口；<% } %>订阅资格门槛（最低实际付款与周期）<%= payTodoText %>，与普通套餐月付起价分开列出。逐家状态见<a href="#sub-table">订阅资格速查表</a>，流程见<a href="/posts/get-clash-subscription-from-support/">向机场客服索取 Clash 订阅</a>。</li>
       </ul>
       <p class="tiny">以上数字均由本站机场资料自动统计，实际价格以官网结算页为准。</p>
     </div>
-    <p class="info-strip"><strong>想用 Clash 导入？</strong>想用 Clash 等第三方客户端：这些机场没有公开的订阅入口，请通过官网客服渠道询问。先读：<a href="/posts/register-official-account-get-clash-subscription/">注册官方账号并向客服索取订阅</a> · <a href="/posts/airport-subscription-link-explained/">机场订阅链接是什么</a> · <a href="/posts/get-clash-subscription-from-support/">向客服索取 Clash 订阅</a> · <a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a>。</p>
+    <p class="info-strip"><strong>想用 Clash 导入？</strong>想用 Clash 等第三方客户端：<% if (noPublic) { %>这些机场没有公开的订阅入口，<% } %>请先通过官网客服渠道确认是否提供、哪些套餐符合条件，确认后再购买；明确不提供就不要为了 Clash 付费。先读：<a href="/posts/register-official-account-get-clash-subscription/">注册官方账号并向客服索取订阅</a> · <a href="/posts/airport-subscription-link-explained/">机场订阅链接是什么</a> · <a href="/posts/get-clash-subscription-from-support/">向客服索取 Clash 订阅</a> · <a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a>。</p>
   </div>
 </section>
 
 <div class="wrap">
+  <section class="section-tight" id="sub-table">
+    <h2><%= N %> 家机场订阅资格速查表</h2>
+    <p class="sub-intro">可获取 Clash 订阅的品牌：<strong><%= verText %></strong>；<%= groupText %>。普通套餐月付起价取自品牌资料（未标注日期），与订阅资格门槛分列；订阅资格门槛（最低符合资格的实际付款与周期）<%= payTodoText %>，不能用普通套餐起价代替。表格按固定编辑顺序排列，不是排名。</p>
+    <div class="table-wrap" role="region" aria-label="<%= N %> 家机场订阅资格速查表，可横向滚动" tabindex="0">
+      <table class="tbl sub-tbl">
+        <thead><tr><th scope="col">品牌</th><th scope="col">普通套餐月付起价</th><th scope="col">Clash 订阅资格 / 状态</th><th scope="col">最低符合资格的实际付款与周期</th><th scope="col">获取方式</th><th scope="col">依据 / 核实日期</th><th scope="col">详情</th></tr></thead>
+        <tbody>
+        <% A.forEach(function(a, i){ const s = S[i]; const mm = (a.derived || {}).minMonthly; %>
+          <tr>
+            <th scope="row"><a href="/airports/<%= a.slug %>/"><%= a.name %></a></th>
+            <td><% if (mm) { %><strong><%= yuan(mm.price) %></strong> <span class="muted">/ <%= mm.plan %> · <%= gb(mm.gb) %></span><% } else { %>未提供<% } %></td>
+            <td><%- partial('partials/sub-status', { a: a, mode: 'line' }) %></td>
+            <td><%= s.minPayLabel %></td>
+            <td><%= s.channelLabel %></td>
+            <td><%= s.sourceLabel %>；<%= s.verifiedLabel %></td>
+            <td><a href="/airports/<%= a.slug %>/#clash" aria-label="<%= a.name %> 订阅条件">订阅条件</a></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line">「<%= avLabel('customer-service') %>」「<%= avLabel('unknown') %>」都不代表可以取得 Clash 订阅。<%= conflictNote %>购买前先向官方客服确认是否提供、哪些套餐和付款周期符合条件，确认后再购买；客服明确答复不提供的，不要为了 Clash 付费。月付起价只是普通套餐的价格，实际价格以官网结算页为准。</p>
+  </section>
+
+  <h2>筛选 <%= N %> 家机场资料</h2>
   <form class="filters" id="airFilters" aria-label="筛选机场">
-    <div class="f-row">
+    <div class="f-row f-row-7">
       <label class="f-field f-grow"><span>搜索品牌 / 别名</span><input type="search" id="fQ" placeholder="例如：灵动、flyv、V2云"></label>
       <label class="f-field"><span>节点地区</span>
         <select id="fRegion"><option value="">不限</option><% allRegions.forEach(function(r){ %><option value="<%= r %>"><%= r %></option><% }) %></select>
       </label>
-      <label class="f-field"><span>月付起价</span>
+      <label class="f-field"><span>普通套餐月付起价</span>
         <select id="fBudget"><option value="">不限</option><option value="20">≤ ¥20</option><option value="25">≤ ¥25</option><option value="30">≤ ¥30</option></select>
       </label>
       <label class="f-field"><span>线路</span>
         <select id="fLine"><option value="">不限</option><option value="IEPL">IEPL</option><option value="IPLC">IPLC</option><option value="BGP">BGP</option></select>
       </label>
+      <label class="f-field"><span>订阅状态</span>
+        <select id="fSub"><option value="">全部（<%= sm.total %>）</option><option value="verified">已核实（<%= sm.verified %>）</option><% subOptions.forEach(function(k){ %><option value="<%= k %>"><%= avLabel(k) %>（<%= nAv(k) %>）</option><% }) %></select>
+      </label>
+      <label class="f-field"><span>证据等级</span>
+        <select id="fEvi"><option value="">全部（<%= sm.total %>）</option><% EV_ORDER.forEach(function(k){ %><option value="<%= k %>"><%= evLabel(k) %>（<%= nEv(k) %>）</option><% }) %></select>
+      </label>
       <label class="f-field"><span>排序</span>
-        <select id="fSort"><option value="rank">编辑顺序（默认）</option><option value="price">月付起价 低→高</option><option value="gb">最大月流量 高→低</option></select>
+        <select id="fSort"><option value="rank">编辑顺序（默认）</option><option value="price">普通套餐月付起价 低→高</option><option value="gb">最大月流量 高→低</option></select>
       </label>
     </div>
-    <div class="f-bar"><p id="fCount" role="status" aria-live="polite">共 17 家</p><button type="button" class="btn btn-ghost" id="fReset">重置筛选</button></div>
+    <div class="f-bar"><p id="fCount" role="status" aria-live="polite">共 <%= N %> 家</p><button type="button" class="btn btn-ghost" id="fReset">重置筛选</button></div>
   </form>
 
   <div class="a-grid" id="airGrid">
-    <% A.forEach(function(a){ %><%- partial('partials/airport-card', { a: a }) %><% }) %>
+    <%# 目录页卡片只放订阅状态一行：获取方式、资格门槛、依据已在上方速查表逐家列出，不在同一页重复 %>
+    <% A.forEach(function(a){ %><%- partial('partials/airport-card', { a: a, subMode: 'line' }) %><% }) %>
   </div>
-  <div class="empty" id="fEmpty" hidden><h3>没有符合条件的机场</h3><p>放宽条件，或点击「重置筛选」。注意：资料中没有的字段不会被当作符合。</p></div>
+  <div class="empty" id="fEmpty" hidden><h3>没有符合条件的机场</h3><p>放宽条件，或点击「重置筛选」。注意：资料中没有的字段不会被当作符合。</p><% if (sm.verified === 0) { %><p class="empty-sub" id="fEmptySub" data-short="目前没有已核实的品牌" hidden>目前没有已核实的品牌：<%= N %> 家里没有任何一家有<%= verLevelText %>的记录，所以「已核实」下没有结果。「<%= avLabel('customer-service') %>」「<%= avLabel('unknown') %>」都不等于已支持，逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %><% if (nAv('unsupported') === 0 && conflictNote) { %><p class="empty-sub" id="fEmptyUnsup" hidden>「<%= avLabel('unsupported') %>」下目前没有品牌，不代表没有品牌资料写不提供：<%= conflictNote %>逐家状态见<a href="#sub-table">订阅资格速查表</a>。</p><% } %></div>
   <p class="note-line">选择思路见<a href="/posts/how-to-choose-clash-airport/">《Clash 机场怎么选》</a>。线路类型（IEPL / IPLC / BGP）的含义与读法见<a href="/posts/iepl-iplc-bgp-explained/">《IEPL、IPLC、BGP 机场线路有什么区别》</a>。月付起价指资料中常规周期套餐的最低月付价，不含限时活动、年付小包与不限时流量包；实际价格以结算页为准。按规则，本站通过推广链接会获得佣金，但并不影响你的购买价格。卡片简介里的“最低 / 最大”仅指本站这 <%= N %> 份资料之间的比较，不代表性能或质量。</p>
 
   <section class="section-tight" id="faq" style="max-width:900px">

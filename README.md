@@ -41,7 +41,7 @@
 
 > **商业披露：** 表中"官网注册"为推广链接（sponsored），通过链接注册可能为本站带来佣金，但不影响购买价格。本站为独立内容站，不是 Clash、Mihomo 或任何客户端、机场的官方网站。
 
-## 教程与文章（30 篇）
+## 教程与文章（31 篇）
 
 ### 新手入门与客户端
 
@@ -60,6 +60,7 @@
 - [向机场客服索取 Clash 订阅：流程、话术与各家资料所列客服渠道](https://clashnote.blog/posts/get-clash-subscription-from-support/)
 - [17 家机场各有什么不同：按需求找机场（资料对照）](https://clashnote.blog/posts/airport-differences-by-need/)
 - [想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接](https://clashnote.blog/posts/register-official-account-get-clash-subscription/)
+- [年付折月价不是订阅开通价：Clash 机场的真实入门成本如何算](https://clashnote.blog/posts/clash-airport-real-entry-cost/)
 
 ### 故障排查
 

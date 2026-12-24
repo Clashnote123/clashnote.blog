@@ -1,3 +1,6 @@
+// 2026-12-24：本脚本里的文案早于「订阅资格」数据层，重新运行会把 editorial.yml 里已修正的措辞改回旧说法。
+// 需要重跑时，先把脚本内的相关句子改成与 lib/subscription.js 一致的口径，再删除下面这一行。
+throw new Error('已停用：请先按 lib/subscription.js 的口径更新本脚本的文案（见文件头说明）');
 // 为 17 家机场写入 intro（卡片简介）与 story（详情页"与其他机场的不同"）。
 // 全部事实取自 source/_data/airports.json（各品牌资料），不含评价性结论；"最低/最大"仅指这 17 份资料之间的比较。
 import fs from 'node:fs';

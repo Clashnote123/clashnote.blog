@@ -4,8 +4,11 @@
 #   2. 要改变某家的状态，必须同时填 availability、evidenceStatus、source、sourceDate，否则覆盖不生效。
 #      availability:   public | conditional | customer-service | unsupported | unknown
 #      evidenceStatus: official-written | support-written | import-tested | brand-doc | owner-statement | conflict | unknown
+#      把 availability 改成 public 或 conditional，还必须满足第 3 条（已核实的证据等级 + lastVerifiedAt），否则覆盖同样不生效。
 #   3. 只有 lastVerifiedAt 有日期，且 evidenceStatus 为 official-written / support-written / import-tested 时，
 #      页面才显示「已核实」和最低付款门槛；否则一律「待确认」。
+#      日期（sourceDate、lastVerifiedAt、history 里的 date）一律加引号写成 'YYYY-MM-DD'，例如 sourceDate: '2026-12-20'；
+#      不加引号会被 YAML 解析成日期对象。minimumActualPaymentCNY 只填大于 0 的实际金额，不要用 0 占位。
 #   4. evidenceRef 只写脱敏后的凭证位置（例如 docs/evidence/xxx.png），不得包含订阅地址、token、账号、订单号、完整 IP。
 #   5. history 记录政策变化，每条写 date、text、source；旧政策不要删除。
 #   6. 一家机场的政策不得套用到另一家。

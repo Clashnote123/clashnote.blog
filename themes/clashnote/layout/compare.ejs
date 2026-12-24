@@ -1,6 +1,13 @@
 <%
 const A = site.data.airports;
-const compat = a => (a.clashSupport || {}).compatLabel || '待核实';
+// ---- 订阅资格：状态文字与数字全部来自 sub_info() / sub_summary()（lib/subscription.js），模板不自行判断 ----
+const N = A.length;
+const S = {}; A.forEach(a => { S[a.slug] = sub_info(a); });
+const sm = sub_summary();
+const verText = sm.verified > 0 ? '已核实 ' + sm.verified + ' 家' : '目前没有已核实的品牌（已核实 0 / ' + sm.total + ' 家）';
+// 订阅资格门槛（最低实际付款与周期）仍未知的家数；未知不按 0、也不按普通套餐价格处理
+const nPayTodo = A.filter(a => S[a.slug].minimumActualPaymentCNY === null || S[a.slug].minimumActualPaymentCNY === undefined).length;
+const payTodoText = nPayTodo === N ? N + ' 家目前全部待确认' : nPayTodo > 0 ? '有 ' + nPayTodo + ' 家待确认' : N + ' 家均已有记录';
 const minPerGb = a => { let m = null; a.plans.cycle.forEach(p => { if (!p.limited && p.perGbMonthly && (!m || p.perGbMonthly < m.v)) m = { v: p.perGbMonthly, n: p.name }; }); return m; };
 const maxGb = a => a.derived.maxMonthlyGB;
 const yearLow = a => { let m = null; a.plans.cycle.forEach(p => { if (!p.limited && p.prices.year !== undefined && (!m || p.prices.year < m.price)) m = { price: p.prices.year, name: p.name, gb: p.trafficGB }; }); return m; };
@@ -16,7 +23,7 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
   <div class="wrap">
     <p class="eyebrow">机场套餐对比</p>
     <h1>机场套餐价格对比：<%= A.length %> 家月付、年付与流量包对照表</h1>
-    <p class="lead">下方三张表默认列出全部 17 家（无需 JavaScript），也可以选 2–4 家并排比较。月付、年付与不限时流量包分开列出，不把年付折算成月付冒充常规价格；缺失字段显示「未提供」。</p>
+    <p class="lead">下方三张表默认列出全部 <%= N %> 家（无需 JavaScript），也可以选 2–4 家并排比较。月付、年付与不限时流量包分开列出，不把年付折算成月付冒充常规价格；缺失字段显示「未提供」。</p>
   </div>
 </section>
 <div class="wrap" id="compareApp">
@@ -32,11 +39,13 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
     <p class="note-line">月付 ¥/GB = 月付价 ÷ 月流量，仅对有月付价的周期套餐计算。起价为常规周期套餐最低月付，不含限时活动。点击机场名称可进入详情页核对完整套餐。</p>
   </div>
 
+  <p class="info-strip" id="sub-note"><strong>价格不等于订阅资格：</strong>下面三张表里的月付、年付与流量包价格都是普通套餐价格。能否取得 Clash 订阅，另看每张表末尾的「Clash 订阅状态」与「订阅资格门槛（实际付款与周期）」两列：<%= verText %>；订阅资格门槛方面，<%= payTodoText %>。年付折算出来的月价不是可以按月支付的价格；未知的门槛不按 0、也不按默认符合处理。逐家依据见<a href="/airports/#sub-table">订阅资格速查表</a>，点机场名称可进入详情页查看订阅条件。</p>
+
   <section class="section-tight" id="monthly">
     <h2>一、月付套餐（周期套餐，每月重置流量）</h2>
     <div class="table-wrap"><table class="tbl" data-cmp-table>
-      <thead><tr><th>机场</th><th>月付起价</th><th>最大月流量档</th><th>最低月付 ¥/GB</th><th>同时在线设备</th><th>线路类型</th><th>节点地区</th><th>Clash 订阅获取</th></tr></thead>
-      <tbody><% A.forEach(function(a){ const mm = a.derived.minMonthly, pg = minPerGb(a); %>
+      <thead><tr><th>机场</th><th>普通套餐月付起价</th><th>最大月流量档</th><th>最低月付 ¥/GB</th><th>同时在线设备</th><th>线路类型</th><th>节点地区</th><th>Clash 订阅状态</th><th>订阅资格门槛<br>（实际付款与周期）</th></tr></thead>
+      <tbody><% A.forEach(function(a){ const mm = a.derived.minMonthly, pg = minPerGb(a), s = S[a.slug]; %>
         <tr data-slug="<%= a.slug %>">
           <td><a href="/airports/<%= a.slug %>/"><%= a.name %></a></td>
           <td><%= mm ? yuan(mm.price) + '（' + mm.plan + ' · ' + gb(mm.gb) + '）' : '未提供' %></td>
@@ -45,38 +54,41 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
           <td><%= a.devices || '未提供' %></td>
           <td><%= airport_lines(a).length ? airport_lines(a).join(' / ') : '未提供' %></td>
           <td><%= airport_regions(a).length ? airport_regions(a).join('、') : '未提供' %></td>
-          <td><%= compat(a) %></td>
+          <td><%- partial('partials/sub-status', { a: a, mode: 'line' }) %></td>
+          <td><%= s.minPayLabel %></td>
         </tr>
       <% }) %></tbody>
     </table></div>
-    <p class="note-line">起价与 ¥/GB 只取常规周期套餐，不含限时活动、年付小包与不限时流量包。</p>
+    <p class="note-line">起价与 ¥/GB 只取常规周期套餐，不含限时活动、年付小包与不限时流量包。月付起价是普通套餐价格，不是订阅资格门槛；门槛待确认时不能用月付起价代替。</p>
   </section>
 
   <section class="section-tight" id="yearly">
     <h2>二、年付总价（一次性付款，不等于月价）</h2>
     <div class="table-wrap"><table class="tbl" data-cmp-table>
-      <thead><tr><th>机场</th><th>周期套餐年付最低总价</th><th>周期套餐年付最高流量档</th><th>年付小包</th></tr></thead>
-      <tbody><% A.forEach(function(a){ const yl = yearLow(a), yt = yearTop(a), sm = small(a); %>
+      <thead><tr><th>机场</th><th>周期套餐年付最低总价</th><th>周期套餐年付最高流量档</th><th>年付小包</th><th>Clash 订阅状态</th><th>订阅资格门槛<br>（实际付款与周期）</th></tr></thead>
+      <tbody><% A.forEach(function(a){ const yl = yearLow(a), yt = yearTop(a), smallList = small(a), s = S[a.slug]; %>
         <tr data-slug="<%= a.slug %>">
           <td><a href="/airports/<%= a.slug %>/"><%= a.name %></a></td>
           <td><%= yl ? yuan(yl.price) + ' / 年（' + yl.name + ' · ' + gb(yl.gb) + ' / 月）' : '未提供' %></td>
           <td><%= yt ? yuan(yt.price) + ' / 年（' + yt.name + ' · ' + gb(yt.gb) + ' / 月）' : '未提供' %></td>
-          <td><%= sm.length ? sm.join('；') : '未提供' %></td>
+          <td><%= smallList.length ? smallList.join('；') : '未提供' %></td>
+          <td><%- partial('partials/sub-status', { a: a, mode: 'line' }) %></td>
+          <td><%= s.minPayLabel %></td>
         </tr>
       <% }) %></tbody>
     </table></div>
-    <p class="note-line">年付为一次性付款总额；每月重置流量按月计算，年付小包的月流量以资料为准。未折算成月价。</p>
+    <p class="note-line">年付为一次性付款总额；每月重置流量按月计算，年付小包的月流量以资料为准。未折算成月价：年付折月价不是可以按月支付的价格，年付总额或年付小包的价格也不等于订阅资格门槛。</p>
   </section>
 
   <section class="section-tight" id="onetime">
     <h2>三、不限时流量包（流量不过期，用完为止）</h2>
     <div class="table-wrap"><table class="tbl" data-cmp-table>
-      <thead><tr><th>机场</th><th>流量包档位与价格</th></tr></thead>
-      <tbody><% A.forEach(function(a){ const o = once(a); %>
-        <tr data-slug="<%= a.slug %>"><td><a href="/airports/<%= a.slug %>/"><%= a.name %></a></td><td><%= o.length ? o.join('；') : '资料未列出' %></td></tr>
+      <thead><tr><th>机场</th><th>流量包档位与价格</th><th>Clash 订阅状态</th><th>订阅资格门槛<br>（实际付款与周期）</th></tr></thead>
+      <tbody><% A.forEach(function(a){ const o = once(a), s = S[a.slug]; %>
+        <tr data-slug="<%= a.slug %>"><td><a href="/airports/<%= a.slug %>/"><%= a.name %></a></td><td><%= o.length ? o.join('；') : '资料未列出' %></td><td><%- partial('partials/sub-status', { a: a, mode: 'line' }) %></td><td><%= s.minPayLabel %></td></tr>
       <% }) %></tbody>
     </table></div>
-    <p class="note-line">一次性流量包与月付、年付套餐口径不同，不能直接比较单价。</p>
+    <p class="note-line">一次性流量包与月付、年付套餐口径不同，不能直接比较单价。流量包是否符合订阅资格，以右侧两列为准，不由价格推断。</p>
   </section>
 
   <p class="note-line">数据取自各品牌提供的资料（资料未标注日期），实际价格以官网结算页为准；机场顺序为固定编辑顺序，不是排名。含推广链接，佣金不影响购买价格。</p>

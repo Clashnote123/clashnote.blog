@@ -1,7 +1,24 @@
 <% page.type = 'home';
 const A = site.data.airports;
 const featured = A;
-const nUnv = A.filter(a => (a.clashSupport || {}).compat === 'unverified').length;
+// 订阅资格汇总：数字与状态文字全部来自 lib/subscription.js（sub_summary / sub_info），模板里不写死任何一家的状态或数量
+const sum = sub_summary();
+const subs = A.map(a => sub_info(a));
+const AV_ORDER = ['public', 'conditional', 'customer-service', 'unknown', 'unsupported'];
+const subGroups = AV_ORDER.concat(Object.keys(sum.byAvailability).filter(k => !AV_ORDER.includes(k)))
+  .filter(k => sum.byAvailability[k])
+  .map(k => {
+    const members = subs.filter(x => x.availability === k);
+    return {
+      n: sum.byAvailability[k],
+      label: (members[0] || {}).availabilityLabel || k,
+      evi: members.map(x => x.evidenceLabel).filter((v, i, arr) => v && arr.indexOf(v) === i)
+    };
+  });
+const nUnknown = sum.byAvailability.unknown || 0;
+const todoSub = subs.filter(x => x.minimumActualPaymentCNY === null);
+const nMinTodo = todoSub.length;
+const todoLabel = (todoSub[0] || {}).minPayLabel || '';
 const allFaq = (site.data.faq || []).reduce((acc, g) => acc.concat((g && g.items) || []), []);
 const faqIds = ['clash-not-airport', 'official-client', 'how-to-import', 'ranking', 'price-source'];
 const faqs = faqIds.map(id => allFaq.find(f => f && f.id === id)).filter(Boolean);
@@ -45,6 +62,27 @@ const wiki = hub_posts('wiki');
   </div>
 </section>
 
+<section class="section alt" id="sub-check">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Clash 订阅资格速查</h2><p class="muted">哪些状态已核实、最低可用套餐怎么确认、订阅获取条件去哪里查。</p></div></div>
+    <div class="two-col">
+      <div>
+        <ul class="sum-list">
+          <li>本站整理了 <strong><%= sum.total %></strong> 家机场的资料，其中订阅资格已核实（有官方书面说明、客服书面答复或授权导入验证记录）的 <strong><%= sum.verified %></strong> 家<% if (!sum.verified) { %>——目前没有已核实的品牌<% } %>。</li>
+          <li>按现有资料：<% subGroups.forEach(function(g, i){ %><%= i ? '；' : '' %><strong><%= g.n %></strong> 家为「<%= g.label %>」<% if (g.evi.length) { %>（<%= g.evi.join('、') %>）<% } %><% }) %>。这是资料记录，不是本站的验证结论；可以向客服询问，不等于已经提供。</li>
+          <li>最低可用套餐：卡片上的「普通套餐月付起价」取自品牌资料，不等于订阅资格门槛<% if (nMinTodo) { %>；<%= nMinTodo === sum.total ? sum.total + ' 家的订阅资格门槛目前全部' : '其中 ' + nMinTodo + ' 家的订阅资格门槛目前仍是' %>「<%= todoLabel %>」<% } %>。</li>
+        </ul>
+        <p class="info-strip"><strong>购买前先确认：</strong>先向官方客服问清是否提供 Clash 订阅、哪些套餐和付款周期符合条件，确认后再购买；明确不提供就换别的方式，不先付费碰运气。</p>
+      </div>
+      <div class="post-grid">
+        <article class="p-card"><h3><a href="/airports/#sub-table">机场订阅资料库</a></h3><p><%= sum.total %> 家的订阅状态、获取方式、资格门槛与依据列在同一张速查表里，未知项照实标出。</p></article>
+        <article class="p-card"><h3><a href="/posts/how-to-choose-clash-airport/">兼容性与套餐选择</a></h3><p>订阅资格该问清哪几项，门槛未知时预算和付款周期怎么定。</p></article>
+        <article class="p-card"><h3><a href="/posts/get-clash-subscription-from-support/">订阅获取</a> / <a href="/posts/clash-verge-rev-import-subscription/">导入教程</a></h3><p>向官方客服确认时要问的条件，以及答复不提供时的做法；取得个人订阅后，在 Clash Verge Rev 里导入并检查节点。</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="sec-head"><div><h2>新手入门学习路径</h2><p class="muted">按顺序走，少绕弯路。</p></div><a class="more" href="/tutorials/">教程目录 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
@@ -59,21 +97,21 @@ const wiki = hub_posts('wiki');
 
 <section class="section alt">
   <div class="wrap">
-    <div class="sec-head"><div><h2>机场推荐：<%= A.length %> 家机场的套餐、节点与 Clash 订阅获取方式</h2><p class="muted">本站整理的 <%= A.length %> 家机场（固定编辑顺序，并非性能排名）。套餐、节点与价格取自各品牌资料，实际价格以结算页为准；这些机场都没有公开的订阅入口，站长转述可通过官网客服渠道询问 Clash 订阅（无书面记录），其中 <%= nUnv %> 家的品牌资料写的是不支持或暂停、待核实。</p></div><a class="more" href="/airports/">按地区、预算、线路筛选机场 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="sec-head"><div><h2>机场推荐：<%= A.length %> 家机场的套餐、节点与 Clash 订阅获取方式</h2><p class="muted">本站整理的 <%= A.length %> 家机场（固定编辑顺序，并非性能排名）。套餐、节点与价格取自各品牌资料，实际价格以结算页为准。Clash 订阅资格与普通套餐价格分开列在每张卡片上：已核实 <%= sum.verified %> 家<% if (!sum.verified) { %>（目前没有已核实的品牌）<% } %><% subGroups.forEach(function(g){ %>，「<%= g.label %>」<%= g.n %> 家<% }) %>，汇总见上方<a href="#sub-check">订阅资格速查</a>。</p></div><a class="more" href="/airports/">按地区、预算、线路筛选机场 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="a-grid">
       <% featured.forEach(function(a){ %><%- partial('partials/airport-card', { a: a }) %><% }) %>
     </div>
-    <p class="note-line">含推广链接（sponsored），佣金不影响购买价格。想用 Clash 导入：订阅需通过官网客服渠道获取，详见每家详情页的「Clash 订阅与导入指引」。卡片简介里的“最低 / 最大”仅指本站这 <%= A.length %> 份资料之间的比较，不代表性能或质量。延伸阅读：<a href="/posts/airport-differences-by-need/">《17 家机场各有什么不同》</a>。</p>
+    <p class="note-line">含推广链接（sponsored），佣金不影响购买价格。想用 Clash 导入：先向官网客服确认是否提供订阅以及套餐条件，确认后再决定是否购买（完整路线见<a href="/posts/register-official-account-get-clash-subscription/">先确认、再购买、再导入的四步</a>），详见每家详情页的「Clash 订阅与导入指引」（卡片上的「查看订阅条件」）。卡片简介里的“最低 / 最大”仅指本站这 <%= A.length %> 份资料之间的比较，不代表性能或质量。延伸阅读：<a href="/posts/airport-differences-by-need/">《17 家机场各有什么不同》</a>。</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="sec-head"><div><h2>机场订阅与 Clash 机场：三个基本问题</h2><p class="muted">概念说明，不是榜单；是否提供 Clash 订阅以各机场客服答复为准。</p></div><a class="more" href="/airports/">17 家机场订阅资料库 <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="sec-head"><div><h2>机场订阅与 Clash 机场：三个基本问题</h2><p class="muted">概念说明，不是榜单；是否提供 Clash 订阅以各机场客服答复为准。</p></div><a class="more" href="/airports/"><%= A.length %> 家机场订阅资料库<svg class="ic"><use href="#i-arrow"/></svg></a></div>
     <div class="post-grid">
       <article class="p-card"><h3><a href="/posts/airport-subscription-link-explained/">机场订阅是什么</a></h3><p>机场是提供节点的商业服务。机场订阅通常是一条带个人凭证的订阅链接，客户端通过它下载并更新节点配置。官方客户端靠账号登录，不一定用到订阅；Clash 必须有一份格式兼容的订阅才能读到节点。</p></article>
-      <article class="p-card"><h3><a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a></h3><p>顺序是：先确认能否拿到兼容 Clash 的订阅、怎么拿，再比较套餐与线路；首次购买选最小周期，导入后立刻验证。本站不做性能排名，也不替任何机场保证一定能导入 Clash。</p></article>
-      <article class="p-card"><h3><a href="/posts/get-clash-subscription-from-support/">Clash 机场订阅怎么获取</a></h3><p>本站收录的 <%= A.length %> 家机场都没有公开的订阅入口。站长转述可通过官网客服渠道询问 Clash 订阅（无书面记录），其中 <%= nUnv %> 家的品牌资料写的是不支持或暂停、待核实。购买前请先向客服确认，不要购买转售订阅。</p></article>
+      <article class="p-card"><h3><a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a></h3><p>顺序是：先确认能否拿到兼容 Clash 的订阅、怎么拿，再比较套餐与线路；首次购买选符合条件的最小周期，导入后立刻验证。本站不做性能排名，也不替任何机场保证一定能导入 Clash。</p></article>
+      <article class="p-card"><h3><a href="/posts/get-clash-subscription-from-support/">Clash 机场订阅怎么获取</a></h3><p>本站收录的 <%= A.length %> 家机场都没有公开的订阅入口。站长转述可通过官网客服渠道询问 Clash 订阅（无书面记录）<% if (nUnknown) { %>，其中 <%= nUnknown %> 家的品牌资料写的是不支持或暂停、待核实<% } %>。购买前请先向客服确认，不要购买转售订阅。</p></article>
     </div>
   </div>
 </section>

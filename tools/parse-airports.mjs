@@ -30,10 +30,10 @@ const OWNER_TEXT = '站长转述：该机场可通过订阅链接导入 Clash �
 // 按审计结论：品牌资料明确写"不支持 / 暂停 / 新订单不提供"的 8 家，与站长转述直接冲突 → unverified；
 // 品牌资料仅写"不推荐"的 9 家，与站长转述不直接冲突 → support_after_contact。
 const CONFLICT = new Set(['lingdongyun', 'breezenet', 'dalaoyun', 'flyv', 'wuyou', 'firefly', 'lingmao', 'sogoyun']);
-const LINGDONG_STEPS = ['在官网用户中心通过 Crisp 在线客服或工单联系客服（资料：工单 24 小时内回复）', '说明需要「适用于 Clash 客户端的订阅配置」，按客服指引领取', '订阅含个人凭证，不要公开或转发；网上出售的订阅不是官方渠道', '领取后按《Clash Verge Rev 正确导入订阅链接》导入'];
+const LINGDONG_STEPS = ['在官网用户中心通过 Crisp 在线客服或工单联系客服（资料：工单 24 小时内回复）', '说明需要「适用于 Clash 客户端的订阅配置」，先问清是否提供、哪些套餐和付款周期符合条件', '订阅含个人凭证，不要公开或转发；网上出售的订阅不是官方渠道', '客服确认提供、购买符合条件的套餐并按指引取得个人订阅后，按《Clash Verge Rev 正确导入订阅链接》导入'];
 function supportSteps(service) {
   const ch = service && (service['客服渠道'] || service['客服时间']) ? '（资料所列：' + [service['客服渠道'], service['客服时间'] ? '客服时间 ' + service['客服时间'] : null].filter(Boolean).join('；') + '）' : '（资料未列具体渠道，以官网用户中心为准）';
-  return ['通过官网用户中心的客服渠道联系客服' + ch, '询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？我的套餐如何获取？」', '按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅', '领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点'];
+  return ['通过官网用户中心的客服渠道联系客服' + ch, '询问：「是否提供适用于 Clash / Mihomo 客户端的订阅？哪些套餐和付款周期符合条件、怎么获取？」', '客服确认提供后，再购买符合条件的套餐，按客服指引领取订阅；订阅含个人凭证，不要公开、转发，也不要购买网上转售的订阅', '领取后按《Clash Verge Rev 正确导入订阅链接》导入并验证节点'];
 }
 function buildClashSupport(slug, dev, service, sourceFile) {
   const conflict = CONFLICT.has(slug);

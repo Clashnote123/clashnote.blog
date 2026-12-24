@@ -10,11 +10,47 @@ page.extraHead = jsonld({ '@context': 'https://schema.org', '@type': 'Breadcrumb
   { '@type': 'ListItem', position: 3, name: a.name, item: abs(page.path) } ] });
 const cta = a.referralUrl || a.officialUrl;
 const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofollow noopener noreferrer';
+
+// ---- 订阅资格：状态文字与数字全部来自 sub_info() / sub_summary()（lib/subscription.js），模板不自行判断 ----
+const cs = a.clashSupport || {};
+const s = sub_info(a);
+const sm = sub_summary();
+const verText = sm.verified > 0 ? '已核实 ' + sm.verified + ' 家' : '目前没有已核实的品牌（已核实 0 / ' + sm.total + ' 家）';
+// 条件分支：按当前状态突出一条，其余折叠。非当前状态的标题用备用文字，与 lib/subscription.js 的 AVAILABILITY 保持一致
+const curKey = s.verified ? 'verified' : s.availability === 'unsupported' ? 'unsupported' : s.availability === 'unknown' ? 'unknown' : 'ask';
+const branches = [
+  { key: 'verified', label: '已核实',
+    text: '对照上表「最低符合资格的套餐与实际付款」选定套餐和付款周期，购买后按官方指引取得个人订阅，导入并检查节点是否加载。这一条只适用于有书面或实测核实记录的品牌；政策可能调整，付款前仍建议向官方客服再确认一次。' },
+  { key: 'ask', label: '需向客服确认',
+    text: '先问清再买。付款前先联系官方客服，问清四件事：是否提供可用于 Clash / Mihomo 的订阅、哪些套餐与付款周期符合条件、最低实际付款是多少、适用哪些客户端。得到明确答复后，再购买符合条件的套餐，按官方指引取得个人订阅，导入并检查。客服明确答复不提供的，改用官方客户端或另作选择，不要先付费碰运气。' },
+  { key: 'unknown', label: '待核实',
+    text: '以客服当下的书面答复（工单或在线客服的文字记录）为准。付款前先问清是否提供可用于 Clash / Mihomo 的订阅、哪些套餐与付款周期符合条件；答复不提供，或得不到明确答复，就不要为了 Clash 购买。已有订阅的老用户，续费前同样先确认续费后原订阅是否继续有效。' },
+  { key: 'unsupported', label: '资料写明不提供',
+    text: '不要为了 Clash 购买这家的套餐。政策如有变化，以客服当下的书面答复为准，确认提供并问清符合条件的套餐后再考虑。' }
+];
+const curBranch = branches.filter(b => b.key === curKey)[0];
+const curLabel = s.verified ? curBranch.label : s.availabilityLabel;
+const curCallout = { ok: 'callout-ok', warn: 'callout-warn', mid: 'callout-mid', no: 'callout-warn' }[s.badge] || 'callout-mid';
+// 品牌资料对订阅的原话（冲突时要让读者看到资料写的是哪个方向）；资料没写订阅链接一项时退到第三方客户端一项
+const docSub = (cs.brandDocument || {}).subscription || '';
+const docThird = (cs.brandDocument || {}).thirdParty || '';
+const docQuote = docSub ? '订阅链接「' + docSub + '」' : docThird ? '第三方客户端「' + docThird + '」' : '不提供或暂停';
+const isConflict = !s.verified && s.evidenceStatus === 'conflict';
+// 资料自己区分了新订单与老用户时，照资料原话点出这一区别（只在资料这样写的品牌上出现）
+const docOldUser = isConflict && docSub.indexOf('老用户') > -1 && docSub.indexOf('新订单') > -1;
+// 站长转述是否是同一句话、同一日期（由数据计算）
+const ownerSt = cs.ownerStatement || {};
+const ownerSame = !!ownerSt.text && site.data.airports.every(x => { const o = ((x.clashSupport || {}).ownerStatement) || {}; return o.text === ownerSt.text && String(o.date || '') === String(ownerSt.date || ''); });
+// 当前状态的成因说明：只复述数据层给出的证据等级与资料原话，不下结论
+const curWhy = s.verified ? '' : isConflict ? '品牌资料写的是：' + docQuote + '；站长转述称可向客服获取，没有书面记录。两者不一致，本站无法判断哪一个是现行政策。' + (docOldUser ? '按这份资料，新订单不提供订阅，「老用户原有订阅不受影响」只针对已有订阅的用户。' : '') : s.evidenceStatus === 'owner-statement' ? '目前只有站长转述，没有书面记录，不等于已经提供。' : '';
+// 套餐设备限制：数据层的文字自带「套餐设备限制（品牌资料）：」前缀，放进表格时去掉，避免与行标题重复
+const devText = String(s.deviceRestrictionsLabel || '').replace(/^套餐设备限制（品牌资料）：/, '');
+const histDate = d => d instanceof Date ? d.toISOString().slice(0, 10) : (d ? String(d) : '未标注日期');
 %>
 <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/airports/">机场推荐</a><span>/</span><span aria-current="page"><%= a.name %></span></nav></div>
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">编辑顺序 #<%= String(a.rank).padStart(2, '0') %> · 共 17 家</p>
+    <p class="eyebrow">编辑顺序 #<%= String(a.rank).padStart(2, '0') %> · 共 <%= site.data.airports.length %> 家</p>
     <h1><%= page.title %></h1>
     <p class="lead"><% if (ed.lead) { %><%= ed.lead %><% } else if (a.positioning) { %>品牌资料自述：<%= a.positioning %><% } %></p>
     <p class="badges">
@@ -35,7 +71,7 @@ const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofol
         <% if (ed.take) { %><p><strong>编辑提示：</strong><%= ed.take %></p><% } %>
       </div>
       <dl class="fact-grid">
-        <div><dt>月付起价</dt><dd><% if (mm) { %><%= yuan(mm.price) %><small> / <%= mm.plan %> · <%= gb(mm.gb) %></small><% } else { %>未提供<% } %></dd></div>
+        <div><dt>普通套餐月付起价</dt><dd><% if (mm) { %><%= yuan(mm.price) %><small> / <%= mm.plan %> · <%= gb(mm.gb) %></small><% } else { %>未提供<% } %></dd></div>
         <div><dt>最大月流量</dt><dd><%= gb(a.derived.maxMonthlyGB) %></dd></div>
         <div><dt>节点地区</dt><dd><%= a.regions || '未提供' %></dd></div>
         <div><dt>各地区节点数</dt><dd><%= a.regionCounts || '未提供' %></dd></div>
@@ -52,26 +88,67 @@ const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofol
     <section class="d-sec" id="diff">
       <h2><%= a.name %> 与其他机场的不同</h2>
       <div class="prose"><p><%= ed.story %></p></div>
-      <p class="tiny">以上内容整理自品牌提供的资料，“最低 / 最大”仅指本站这 17 份资料之间的比较；不代表性能或质量排名，价格以官网结算页为准。更多对照见<a href="/posts/airport-differences-by-need/">17 家机场各有什么不同：按需求找机场</a>。</p>
+      <p class="tiny">以上内容整理自品牌提供的资料，“最低 / 最大”仅指本站这 <%= site.data.airports.length %> 份资料之间的比较；不代表性能或质量排名，价格以官网结算页为准。更多对照见<a href="/posts/airport-differences-by-need/">17 家机场各有什么不同：按需求找机场</a>。</p>
     </section>
     <% } %>
 
-    <% const cs = a.clashSupport || {}; const cbadge = { support_after_contact: 'badge-info', unverified: 'badge-mid', confirmed_supported: 'badge-ok', conditional_support: 'badge-info', unsupported: 'badge-no' }[cs.compat] || 'badge-mid'; %>
-    <section class="d-sec" id="clash">
+    <section class="d-sec" id="clash" data-sub="<%= s.availability %>" data-evi="<%= s.evidenceStatus %>" data-verified="<%= s.verified ? 1 : 0 %>">
       <h2>Clash 订阅与导入指引</h2>
-      <p>Clash 客户端本身不提供节点，需要服务商提供<strong>兼容 Clash / Mihomo 的订阅</strong>。<%= a.name %> 没有公开的订阅入口。</p>
-      <p><strong>兼容性状态：</strong><span class="badge <%= cbadge %>"><%= cs.compatLabel || '待核实' %></span></p>
+      <p>Clash 客户端本身不提供节点，需要服务商提供<strong>兼容 Clash / Mihomo 的订阅</strong>。<% if (isConflict) { %><%= a.name %> 的品牌资料写的是：<%= docQuote %>，与站长转述不一致，是否提供尚未核实。<% } else if (s.availability !== 'public') { %><%= a.name %> 没有公开的订阅入口。<% } %></p>
+      <p><strong>当前订阅状态：</strong><%- partial('partials/sub-status', { a: a, mode: 'line' }) %>；订阅资格门槛：<%= s.minPayLabel %>；<%= s.verifiedLabel %>。</p>
+
+      <h3>订阅资格（当前记录）</h3>
+      <p class="muted">下表由本站的订阅资格记录生成：没有依据的项目一律显示「待确认」，不根据套餐价格或别家的政策推断。本站整理的 <%= sm.total %> 家机场中，<%= verText %>。</p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>项目</th><th>当前记录</th></tr></thead>
+        <tbody>
+          <tr><td>订阅状态</td><td><%- partial('partials/sub-status', { a: a, mode: 'badge' }) %></td></tr>
+          <tr><td>证据等级</td><td><%= s.evidenceLabel %></td></tr>
+          <tr><td>获取方式</td><td><%= s.channelLabel %></td></tr>
+          <tr><td>支持的客户端</td><td><%= s.supportedClientsLabel %></td></tr>
+          <tr><td>最低符合资格的套餐与实际付款</td><td><%= s.minPayLabel %><% if (mm) { %> <span class="sub-evi">（普通套餐月付起价 <%= yuan(mm.price) %> 只是套餐价格，不等于订阅资格门槛）</span><% } %></td></tr>
+          <tr><td>凭证能否重置</td><td><%= s.credentialsResetLabel %></td></tr>
+          <tr><td>套餐设备限制（品牌资料）</td><td><%= devText || '资料未写' %> <span class="sub-evi">（针对普通套餐；用于 Clash 订阅时是否相同，待确认）</span></td></tr>
+          <tr><td>依据与日期</td><td><%= s.sourceLabel %></td></tr>
+          <tr><td>核实情况</td><td><%= s.verifiedLabel %></td></tr>
+          <% if (s.notes) { %><tr><td>备注</td><td><%= s.notes %></td></tr><% } %>
+        </tbody>
+      </table></div>
+
+      <h3>按当前状态怎么做</h3>
+      <div class="callout <%= curCallout %>"><p><strong><%= a.name %> 当前为「<%= curLabel %>」：</strong><%= curWhy %><%= curBranch.text %></p></div>
+      <p class="tiny">顺序统一为：先联系官方确认兼容与套餐条件 → 确认后再购买符合条件的套餐 → 按官方指引取得个人订阅 → 导入并检查。如果要先注册账号才能进入用户中心联系客服，注册不等于付款，问清之前不必下单。</p>
+      <details>
+        <summary>其他状态下的做法（供对照）</summary>
+        <div class="faq-a"><ul class="bullets"><% branches.forEach(function(b){ if (b.key !== curKey) { %>
+          <li><strong><%= b.label %>：</strong><%= b.text %></li><% } }) %>
+        </ul></div>
+      </details>
+
+      <h3>依据来源（三层分开）</h3>
       <div class="table-wrap"><table class="tbl">
         <thead><tr><th>依据层次</th><th>内容</th></tr></thead>
         <tbody>
           <tr><td>品牌方资料</td><td>订阅链接：<%= (cs.brandDocument || {}).subscription || '未提供' %>；第三方客户端：<%= (cs.brandDocument || {}).thirdParty || '未提供' %>。来源：<%= a.sourceFile %>，资料日期未标注。</td></tr>
-          <tr><td>站长转述（编辑核对）</td><td><%= (cs.ownerStatement || {}).text || '无' %>（<%= (cs.ownerStatement || {}).date || '' %>）。<strong>无书面记录或截图。</strong></td></tr>
-          <tr><td>本站独立测试</td><td>目前没有。本站没有实际购买订阅或导入测试。</td></tr>
+          <tr><td>站长转述（编辑核对）</td><td><%= (cs.ownerStatement || {}).text || '无' %>（<%= (cs.ownerStatement || {}).date || '' %>）。<strong>无书面记录或截图。</strong><% if (ownerSame) { %>本站 <%= sm.total %> 家机场记录的站长转述是同一句话、同一日期。<% } %></td></tr>
+          <tr><td>本站独立测试</td><td><%= s.verified && s.evidenceStatus === 'import-tested' ? '有授权导入验证记录，见上方「订阅资格」表的依据与日期。' : '目前没有。本站没有实际购买订阅或导入测试。' %></td></tr>
         </tbody>
       </table></div>
-      <p class="tiny"><strong>核实范围：</strong>未联网核验服务商后台、公开文档或实际订阅；<%= cs.conflictWithBrandDoc ? '品牌资料与站长转述不一致，请以客服答复为准，购买前先确认。' : '品牌资料未写"不支持"，但站长转述也无书面记录，请以客服答复为准。' %></p>
+      <% if (!s.verified) { %><p class="tiny"><strong>核实范围：</strong>未联网核验服务商后台、公开文档或实际订阅；<%= cs.conflictWithBrandDoc ? '品牌资料写的是不提供或暂停，与站长转述不一致，请以客服答复为准，购买前先确认。' : '品牌资料未写"不支持"，但站长转述也无书面记录，请以客服答复为准。' %></p><% } %>
+      <h3>政策记录</h3>
+      <p class="tiny">以下是本站保存的资料记录（品牌资料、站长转述等），旧记录保留不删；这是资料记录，不是本站对 <%= a.name %> 核实后的结论。<% if (isConflict) { %>下面的记录互相矛盾：品牌资料没有标注日期，无法判断它与站长转述谁先谁后，排在后面的不代表是现行政策。<% } %></p>
+      <% if (s.history.length) { %>
+      <ul class="kv-list"><% s.history.forEach(function(h){ h = h || {}; %>
+        <li><span><%= histDate(h.date) %></span><span><%= h.text || '（记录内容缺失）' %><% if (h.source) { %>（来源：<%= h.source %>）<% } %></span></li><% }) %>
+      </ul>
+      <% } else { %><p class="muted">暂无政策记录。</p><% } %>
+
       <h3>怎么向客服确认并领取订阅</h3>
-      <ol class="steps-list"><% (cs.howTo || []).forEach(function(s){ %><li><%= s %></li><% }) %></ol>
+      <ol class="steps-list" start="0">
+        <li><strong>购买前先确认：</strong>还没付款的，先不要付款。先完成下面的联系与询问，得到「是否提供可用于 Clash 的订阅、哪些套餐与付款周期符合条件、最低实际付款」的明确答复后，再购买符合条件的套餐。需要先注册账号才能联系客服时，注册不等于付款。</li>
+        <% (cs.howTo || []).forEach(function(step){ %><li><%= step %></li><% }) %>
+      </ol>
+      <p class="tiny">客服明确答复不提供时，不要为了 Clash 购买或续费，改用官方客户端或另作选择。客服不一定会提供订阅，以上步骤不构成任何保证。</p>
       <p class="tiny">本站不提供、也不公开任何订阅链接或令牌。官方客户端不等同于 Clash 客户端，官方客户端的账号登录与 Clash 订阅是两种不同机制。</p>
       <h3>相关阅读</h3>
       <ul class="bullets">
@@ -191,8 +268,11 @@ const ctaRel = a.referralUrl ? 'sponsored nofollow noopener noreferrer' : 'nofol
   <aside class="detail-side">
     <div class="side-card">
       <h2><%= a.name %></h2>
-      <p class="muted">月付起价 <strong class="big"><%= mm ? yuan(mm.price) : '未提供' %></strong></p>
-      <% if (cta) { %><a class="btn btn-primary btn-block" href="<%= cta %>" target="_blank" rel="<%= ctaRel %>"><%= a.referralUrl ? '前往官网注册' : '访问官网' %> <svg class="ic"><use href="#i-ext"/></svg></a><% } %>
+      <p class="muted">普通套餐月付起价 <strong class="big"><%= mm ? yuan(mm.price) : '未提供' %></strong></p>
+      <%# 未核实时主按钮是「查看订阅条件」，注册 / 官网入口降为次级按钮；已核实后才恢复为主按钮 %>
+      <p class="tiny">Clash 订阅：<%- partial('partials/sub-status', { a: a, mode: 'badge' }) %> 订阅资格门槛：<%= s.minPayLabel %>。<% if (s.verified) { %><a href="#clash">查看订阅条件</a><% } %></p>
+      <% if (!s.verified) { %><a class="btn btn-primary btn-block" href="#clash">查看订阅条件 <svg class="ic"><use href="#i-arrow"/></svg></a><% } %>
+      <% if (cta) { %><a class="btn <%= s.verified ? 'btn-primary' : 'btn-ghost' %> btn-block" href="<%= cta %>" target="_blank" rel="<%= ctaRel %>"><%= a.referralUrl ? '前往注册（推广链接）' : '访问官网' %> <svg class="ic"><use href="#i-ext"/></svg></a><% } %>
       <% if (a.referralUrl) { %><p class="tiny">推广链接（sponsored）。只通过官网注册购买，价格以结算页为准。</p><% } else { %><p class="tiny">资料中未提供推广链接，仅提供官网入口。</p><% } %>
       <a class="btn btn-ghost btn-block" href="/compare/?add=<%= a.slug %>">加入对比</a>
       <ul class="side-links">

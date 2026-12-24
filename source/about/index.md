@@ -3,7 +3,7 @@ title: 关于
 h1: 关于 Clash Note 与编辑原则
 layout: page
 description: 了解 Clash Note 的定位与编辑原则、技术资料与机场资料的来源和核查方式、测速方法、推广链接与佣金披露，以及错误资料的更正与隐私说明。
-updated: 2026-12-12 12:00:00
+updated: 2026-12-24 12:00:00
 ---
 
 Clash Note（clashnote.blog）是一个独立的中文内容站，主要内容是 **Clash / Mihomo 的使用教程、订阅导入、配置知识与故障排查**，另有一部分**机场订阅兼容与套餐资料**作为辅助。本站不是 Clash、Mihomo、Clash Verge Rev 等任何项目的官方网站，也不是任何机场的官方网站。
@@ -49,7 +49,7 @@ Clash Note（clashnote.blog）是一个独立的中文内容站，主要内容�
 
 ## 推广链接与商业关系披露
 
-- 机场详情页和目录中的"前往官网"链接均为推广链接（含推广码），已标记 `rel="sponsored nofollow noopener noreferrer"`。
+- 首页、机场目录和详情页中的「前往注册（推广链接）」按钮均为推广链接（含推广码），已标记 `rel="sponsored nofollow noopener noreferrer"`。
 - 通过这些链接注册或购买，本站**可能获得佣金**，**佣金不会增加你支付的价格**。
 - 优惠码抄录自品牌资料，是否生效以结算页为准。
 

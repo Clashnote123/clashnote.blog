@@ -1,0 +1,866 @@
+{
+ "capturedAt": "2026-12-24",
+ "commit": "working-tree",
+ "pages": [
+  {
+   "url": "/",
+   "lastmod": "2026-12-24",
+   "title": "Clash 订阅机场推荐｜支持第三方客户端导入的机场服务大全",
+   "description": "精选支持 Clash 订阅链接导入的机场服务，整理 Clash Verge Rev、Mihomo Party 等第三方客户端兼容方案，提供机场套餐对比、订阅获取、节点导入、配置教程与故障排查指南。",
+   "h1": "Clash 订阅机场推荐与第三方客户端导入指南",
+   "canonical": "https://clashnote.blog/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "WebSite"
+   ],
+   "chars": 54682,
+   "utf8Bytes": 71538
+  },
+  {
+   "url": "/tutorials/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 教程：Clash Verge Rev 安装、订阅导入到故障排查 | Clash Note",
+   "description": "Clash Verge Rev 安装、订阅导入、规则与全局模式、系统代理与 TUN，以及按问题拆分的排查文章，按学习顺序整理。",
+   "h1": "Clash 教程目录：从安装到排查",
+   "canonical": "https://clashnote.blog/tutorials/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23211,
+   "utf8Bytes": 29550
+  },
+  {
+   "url": "/clients/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 下载：各系统客户端与官方下载渠道 | Clash Note",
+   "description": "Clash 下载前先看：Clash Verge Rev、Clash Party、FlClash 等客户端的官方项目页、最新稳定版核对记录、系统与 CPU 对照及安全下载注意事项。",
+   "h1": "Clash 下载：各系统客户端怎么选、去哪里下载",
+   "canonical": "https://clashnote.blog/clients/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 17380,
+   "utf8Bytes": 21105
+  },
+  {
+   "url": "/troubleshooting/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 故障排查：订阅 401、节点超时、TUN、连接不上 | Clash Note",
+   "description": "订阅导入 401/403/404、没有节点、节点超时、TUN 无法开启、已连接但无法上网、退出后无法联网等问题的排查路径索引。",
+   "h1": "Clash 故障排查：按报错与症状查找",
+   "canonical": "https://clashnote.blog/troubleshooting/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 15587,
+   "utf8Bytes": 18529
+  },
+  {
+   "url": "/wiki/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo 知识库：YAML 配置、DNS 与规则覆写 | Clash Note",
+   "description": "Mihomo YAML 配置结构、DNS 请求路径与泄露检查、规则覆写与防止订阅更新覆盖配置等进阶知识。",
+   "h1": "Mihomo 知识库：配置、DNS 与规则",
+   "canonical": "https://clashnote.blog/wiki/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 15585,
+   "utf8Bytes": 18156
+  },
+  {
+   "url": "/about/",
+   "lastmod": "2026-12-24",
+   "title": "关于 | Clash Note",
+   "description": "了解 Clash Note 的定位与编辑原则、技术资料与机场资料的来源和核查方式、测速方法、推广链接与佣金披露，以及错误资料的更正与隐私说明。",
+   "h1": "关于 Clash Note 与编辑原则",
+   "canonical": "https://clashnote.blog/about/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 15322,
+   "utf8Bytes": 19768
+  },
+  {
+   "url": "/privacy/",
+   "lastmod": "2026-12-12",
+   "title": "隐私说明 | Clash Note",
+   "description": "Clash Note 如何处理数据：站内无账号系统，搜索与对比在浏览器本地完成，仅用 localStorage 保存主题偏好。",
+   "h1": "隐私说明",
+   "canonical": "https://clashnote.blog/privacy/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 12831,
+   "utf8Bytes": 14818
+  },
+  {
+   "url": "/faq/",
+   "lastmod": "2026-12-24",
+   "title": "Clash 常见问题：订阅导入、连接排查与机场资料 | Clash Note",
+   "description": "Clash、Mihomo、订阅导入、连接排查与机场资料、推广披露的常见问题与简明解答，每条都链接到详细教程。",
+   "h1": "Clash 与机场常见问题",
+   "canonical": "https://clashnote.blog/faq/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "chars": 18706,
+   "utf8Bytes": 24655
+  },
+  {
+   "url": "/speedtests/",
+   "lastmod": "2026-12-12",
+   "title": "机场节点测速：方法、指标口径与凭证标准 | Clash Note",
+   "description": "节点测速方法与凭证标准：区分延迟、下载上传速度、流媒体与 AI 可用性；目前收录 1 条站长提供的灵动云测速记录（未独立复测），不发布榜单或评分。",
+   "h1": "节点测速：方法、口径与凭证",
+   "canonical": "https://clashnote.blog/speedtests/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 16982,
+   "utf8Bytes": 21104
+  },
+  {
+   "url": "/airports/",
+   "lastmod": "2026-12-24",
+   "title": "17 家机场订阅资料库：套餐价格、节点与线路 | Clash Note",
+   "description": "按固定编辑顺序整理 17 家机场订阅的套餐价格、月流量、节点地区与线路类型，并附 Clash 订阅获取指引（是否提供以各家客服答复为准）；数据来自各品牌提供的资料，可按地区、预算和线路筛选。",
+   "h1": "17 家机场订阅资料：套餐价格、节点线路与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList",
+    "ItemList",
+    "FAQPage"
+   ],
+   "chars": 53858,
+   "utf8Bytes": 69896
+  },
+  {
+   "url": "/compare/",
+   "lastmod": "2026-12-24",
+   "title": "机场套餐价格对比：17 家月付、年付与流量包对照 | Clash Note",
+   "description": "把 17 家机场的月付、年付与不限时流量包价格分三张静态表对照列出，也可选 2–4 家并排比较；缺失数据明确标注，品牌资料未标注日期，实际价格以官网结算页为准。",
+   "h1": "机场套餐价格对比：17 家月付、年付与流量包对照表",
+   "canonical": "https://clashnote.blog/compare/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 34372,
+   "utf8Bytes": 42675
+  },
+  {
+   "url": "/airports/lingdongyun/",
+   "lastmod": "2026-12-24",
+   "title": "灵动云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "灵动云 60 个节点覆盖 5 个地区（IEPL + BGP 线路），月付 ¥20 起，附套餐、优惠码与 Clash 订阅获取指引。",
+   "h1": "灵动云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/lingdongyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 25746,
+   "utf8Bytes": 35297
+  },
+  {
+   "url": "/airports/muguang-jiasu/",
+   "lastmod": "2026-12-24",
+   "title": "暮光加速套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "暮光加速 55 个节点，BGP 智能路由 + IPLC 出口，至尊版每月 1500 GB ¥180；附 Clash 订阅获取指引。",
+   "h1": "暮光加速：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/muguang-jiasu/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24018,
+   "utf8Bytes": 31956
+  },
+  {
+   "url": "/airports/breezenet/",
+   "lastmod": "2026-12-24",
+   "title": "微风网络套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "微风网络全 IPLC 专线、53 个节点，乘风 200 GB ¥25 / 月；附 Clash 订阅获取指引。",
+   "h1": "微风网络：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/breezenet/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24003,
+   "utf8Bytes": 32535
+  },
+  {
+   "url": "/airports/feimaoyun/",
+   "lastmod": "2026-12-24",
+   "title": "飞猫云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "飞猫云节点地区覆盖广（含韩国、东南亚、欧洲、南美），星耀版 150 GB ¥25 / 月，另有 ¥84 / 年学生版；附 Clash 订阅获取指引。",
+   "h1": "飞猫云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/feimaoyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24144,
+   "utf8Bytes": 32532
+  },
+  {
+   "url": "/airports/dalaoyun/",
+   "lastmod": "2026-12-24",
+   "title": "大佬云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "大佬云 2026 年 9 月新上线，6 个地区 60 个节点 IEPL 专线，初云福利版 120 GB ¥19.99 / 月；附 Clash 订阅获取指引。",
+   "h1": "大佬云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/dalaoyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23731,
+   "utf8Bytes": 31917
+  },
+  {
+   "url": "/airports/yinxingren/",
+   "lastmod": "2026-12-24",
+   "title": "隐形人套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "隐形人入门月付 ¥24 含 144 GB，顶档钻石穹顶 1600 GB ¥185 / 月，节点含德法英；附 Clash 订阅获取指引。",
+   "h1": "隐形人：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/yinxingren/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24325,
+   "utf8Bytes": 32485
+  },
+  {
+   "url": "/airports/tiziyun/",
+   "lastmod": "2026-12-24",
+   "title": "梯子云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "梯子云（LadderCloud）顶档每月 1600 GB，入门月付 ¥25 含 125 GB，6 个地区 50+ 节点；附 Clash 订阅获取指引。",
+   "h1": "梯子云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/tiziyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24221,
+   "utf8Bytes": 32309
+  },
+  {
+   "url": "/airports/flyv/",
+   "lastmod": "2026-12-24",
+   "title": "飞V套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "飞V（FlyV）60 个节点，各地区线路类型逐项标注，入门 150 GB ¥25 / 月；官网 flyv.site；附 Clash 订阅获取指引。",
+   "h1": "飞V：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/flyv/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24402,
+   "utf8Bytes": 33080
+  },
+  {
+   "url": "/airports/wanglang/",
+   "lastmod": "2026-12-24",
+   "title": "浪网套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "浪网（WaveNet）商业档每月 2000 GB ¥200，入门 150 GB ¥30；月付套餐 BGP + 专线出口，年付标准为全 IPLC；附 Clash 订阅获取指引。",
+   "h1": "浪网：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/wanglang/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24250,
+   "utf8Bytes": 32371
+  },
+  {
+   "url": "/airports/wuyou/",
+   "lastmod": "2026-12-24",
+   "title": "无忧套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "无忧月付 ¥19 起，年付 MINI 仅 ¥79，全线节点 1x、IPLC，主打 TikTok 跨区直连；附 Clash 订阅获取指引。",
+   "h1": "无忧：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/wuyou/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23935,
+   "utf8Bytes": 32288
+  },
+  {
+   "url": "/airports/firefly/",
+   "lastmod": "2026-12-24",
+   "title": "Firefly套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "Firefly 月付 ¥25 含 150 GB，IPLC 专线，原生 IP，主打低延迟与晚高峰稳定；附 Clash 订阅获取指引。",
+   "h1": "Firefly：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/firefly/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23944,
+   "utf8Bytes": 32227
+  },
+  {
+   "url": "/airports/weituyun/",
+   "lastmod": "2026-12-24",
+   "title": "唯兔云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "唯兔云（V2云）月付 ¥19.9 起，节点含马来西亚、英德法泰菲印，年付加强专线 IEPL；附 Clash 订阅获取指引。",
+   "h1": "唯兔云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/weituyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24337,
+   "utf8Bytes": 32612
+  },
+  {
+   "url": "/airports/lingmao/",
+   "lastmod": "2026-12-24",
+   "title": "灵猫套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "灵猫全 IPLC 专线，仅 Small / Big 两档周期套餐，年付 Big 资料自述约 ¥0.082 / GB；附 Clash 订阅获取指引。",
+   "h1": "灵猫：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/lingmao/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23592,
+   "utf8Bytes": 31956
+  },
+  {
+   "url": "/airports/quanqiuyun/",
+   "lastmod": "2026-12-24",
+   "title": "全球云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "全球云 60+ 节点，覆盖马来西亚、德国、土耳其、巴西等，入门 120 GB ¥20 / 月，三年付 6 折；附 Clash 订阅获取指引。",
+   "h1": "全球云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/quanqiuyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24175,
+   "utf8Bytes": 32294
+  },
+  {
+   "url": "/airports/kuajie/",
+   "lastmod": "2026-12-24",
+   "title": "跨界套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "跨界入门 120 GB ¥20 / 月，顶档无界 1800 GB ¥130，IPLC 专线 50+ 节点；附 Clash 订阅获取指引。",
+   "h1": "跨界：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/kuajie/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23008,
+   "utf8Bytes": 30501
+  },
+  {
+   "url": "/airports/shanyue/",
+   "lastmod": "2026-12-24",
+   "title": "闪跃套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "闪跃（FlashLeap）全 IPLC 专线，闪动 150 GB ¥24 / 月，原生 IP，主打晚高峰稳定；附 Clash 订阅获取指引。",
+   "h1": "闪跃：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/shanyue/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 23182,
+   "utf8Bytes": 30788
+  },
+  {
+   "url": "/airports/sogoyun/",
+   "lastmod": "2026-12-24",
+   "title": "Sogo云套餐、节点与 Clash 订阅获取指引 | Clash Note",
+   "description": "Sogo云（SOGO Cloud）IEPL 专线，55 个节点，资料称覆盖 15 个国家和地区，另有 4 档不限时流量；附 Clash 订阅获取指引。",
+   "h1": "Sogo云：套餐、节点与 Clash 订阅获取指引",
+   "canonical": "https://clashnote.blog/airports/sogoyun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "BreadcrumbList"
+   ],
+   "chars": 24005,
+   "utf8Bytes": 32198
+  },
+  {
+   "url": "/posts/airport-differences-by-need/",
+   "lastmod": "2026-12-24",
+   "title": "17 家机场各有什么不同：按需求找机场（资料对照） | Clash Note",
+   "description": "按预算、流量、节点地区、长周期折扣、不限时流量、独享线路、客户端与付款方式等需求，对照本站 17 家机场资料里的不同之处，并链接到各家详情页；不是排名，价格以官网为准。",
+   "h1": "17 家机场各有什么不同：按需求找机场（资料对照）",
+   "canonical": "https://clashnote.blog/posts/airport-differences-by-need/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 27253,
+   "utf8Bytes": 35796
+  },
+  {
+   "url": "/posts/airport-subscription-link-explained/",
+   "lastmod": "2026-12-24",
+   "title": "机场订阅链接是什么？官方客户端、订阅与 Clash 导入的关系 | Clash Note",
+   "description": "讲清机场订阅链接是什么、和官方客户端账号登录有什么区别、为什么有的机场没有公开订阅入口，以及想用 Clash 导入时应该先确认什么、怎么向客服索取。",
+   "h1": "机场订阅链接是什么？官方客户端、订阅与 Clash 导入的关系",
+   "canonical": "https://clashnote.blog/posts/airport-subscription-link-explained/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 22630,
+   "utf8Bytes": 30455
+  },
+  {
+   "url": "/posts/all-nodes-timeout/",
+   "lastmod": "2026-12-18",
+   "title": "Clash 节点全部显示超时如何排查 | Clash Note",
+   "description": "节点延迟测试全部超时的排查顺序：本地网络、系统时间、冲突软件、延迟测试设置，最后才是节点和订阅本身。",
+   "h1": "Clash 节点全部显示超时如何排查",
+   "canonical": "https://clashnote.blog/posts/all-nodes-timeout/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 18454,
+   "utf8Bytes": 22621
+  },
+  {
+   "url": "/posts/clash-airport-real-entry-cost/",
+   "lastmod": "2026-12-24",
+   "title": "年付折月价不是订阅开通价：Clash 机场的真实入门成本如何算 | Clash Note",
+   "description": "月付起价、年付折月价、年付小包和不限时流量包是四种不同的价格口径。本文用 17 家机场资料里的套餐标价，演示第一次实际要付多少钱怎么算，并说明这些数字为什么都不等于取得 Clash 订阅的资格门槛（目前全部待确认），附购买前核对清单。",
+   "h1": "年付折月价不是订阅开通价：Clash 机场的真实入门成本如何算",
+   "canonical": "https://clashnote.blog/posts/clash-airport-real-entry-cost/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 26876,
+   "utf8Bytes": 37686
+  },
+  {
+   "url": "/posts/clash-android-import-guide/",
+   "lastmod": "2026-12-18",
+   "title": "Android 使用 Clash 导入订阅教程（FlClash 等） | Clash Note",
+   "description": "Android 手机使用 Clash 类客户端导入订阅的完整流程：选择客户端、从官方发布页下载 APK、允许安装与 VPN 权限、导入订阅、验证节点，以及后台被杀、省电限制等常见问题。",
+   "h1": "Android 使用 Clash 导入订阅教程（FlClash 等）",
+   "canonical": "https://clashnote.blog/posts/clash-android-import-guide/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 22729,
+   "utf8Bytes": 28724
+  },
+  {
+   "url": "/posts/clash-party-install-import/",
+   "lastmod": "2026-12-18",
+   "title": "Clash Party 安装与导入订阅教程 | Clash Note",
+   "description": "Clash Party（原 Mihomo Party）的下载安装与订阅导入步骤：如何选对安装包、导入前先确认订阅可用、导入后选节点、开启系统代理并验证，以及导入失败时的排查入口。",
+   "h1": "Clash Party 安装与导入订阅教程",
+   "canonical": "https://clashnote.blog/posts/clash-party-install-import/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 22187,
+   "utf8Bytes": 28016
+  },
+  {
+   "url": "/posts/clash-rule-global-direct-mode/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 规则模式、全局模式、直连模式的区别 | Clash Note",
+   "description": "一张表讲清 Clash 三种出站模式：规则（Rule）按规则分流，全局（Global）全走同一节点，直连（Direct）完全不走代理，以及各自适用场景。",
+   "h1": "Clash 规则模式、全局模式、直连模式的区别",
+   "canonical": "https://clashnote.blog/posts/clash-rule-global-direct-mode/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19344,
+   "utf8Bytes": 23855
+  },
+  {
+   "url": "/posts/clash-verge-rev-import-subscription/",
+   "lastmod": "2026-12-24",
+   "title": "Clash Verge Rev 正确导入订阅链接 | Clash Note",
+   "description": "导入前先确认你的订阅是否真的兼容 Clash，再在 Clash Verge Rev 中粘贴链接导入、更新并验证节点；附失败时的分流排查。",
+   "h1": "Clash Verge Rev 正确导入订阅链接",
+   "canonical": "https://clashnote.blog/posts/clash-verge-rev-import-subscription/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 20484,
+   "utf8Bytes": 25659
+  },
+  {
+   "url": "/posts/clash-verge-rev-macos/",
+   "lastmod": "2026-12-18",
+   "title": "Clash Verge Rev macOS 安装与使用指南 | Clash Note",
+   "description": "在 macOS 上从官方 Releases 下载 Clash Verge Rev，区分 Apple 芯片与 Intel 安装包，处理&#34;无法验证开发者&#34;提示，开启系统代理，并说明 TUN 与服务模式的授权要点。",
+   "h1": "Clash Verge Rev macOS 安装与使用指南",
+   "canonical": "https://clashnote.blog/posts/clash-verge-rev-macos/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 21400,
+   "utf8Bytes": 26573
+  },
+  {
+   "url": "/posts/clash-verge-rev-windows-install/",
+   "lastmod": "2026-12-18",
+   "title": "Clash Verge Rev Windows 11 安装与使用 | Clash Note",
+   "description": "在 Windows 11 上从 GitHub Releases 下载并安装 Clash Verge Rev，认识界面各页面，并确认客户端能正常启动的验证方法。",
+   "h1": "Clash Verge Rev Windows 11 安装与使用",
+   "canonical": "https://clashnote.blog/posts/clash-verge-rev-windows-install/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 21252,
+   "utf8Bytes": 26231
+  },
+  {
+   "url": "/posts/clash-yaml-error-fix/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 配置文件 YAML 报错怎么看、怎么改 | Clash Note",
+   "description": "Clash / Mihomo 配置文件 YAML 报错的读法：根据日志里的行号和提示定位 Tab、缺空格、缩进错位、全角符号、特殊字符未加引号等常见原因，并给出检查命令与修复步骤。",
+   "h1": "Clash 配置文件 YAML 报错怎么看、怎么改",
+   "canonical": "https://clashnote.blog/posts/clash-yaml-error-fix/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 21996,
+   "utf8Bytes": 27381
+  },
+  {
+   "url": "/posts/connected-but-no-web/",
+   "lastmod": "2026-12-18",
+   "title": "Clash 已连接但浏览器无法访问网页怎么办 | Clash Note",
+   "description": "客户端显示已连接、节点有延迟，浏览器却打不开网页：用二分法依次排查系统代理、模式与规则、DNS、浏览器插件和节点可用性。",
+   "h1": "Clash 已连接但浏览器无法访问网页怎么办",
+   "canonical": "https://clashnote.blog/posts/connected-but-no-web/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19238,
+   "utf8Bytes": 23747
+  },
+  {
+   "url": "/posts/dns-leak-check/",
+   "lastmod": "2026-12-12",
+   "title": "Clash DNS 泄露与 DNS 请求路径检查 | Clash Note",
+   "description": "理解 DNS 请求在 Clash 中怎么走，如何用第三方检测站和日志判断是否泄露，以及 fake-ip、系统 DNS、浏览器安全 DNS 的常见泄露原因。",
+   "h1": "Clash DNS 泄露与 DNS 请求路径检查",
+   "canonical": "https://clashnote.blog/posts/dns-leak-check/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 21033,
+   "utf8Bytes": 25590
+  },
+  {
+   "url": "/posts/get-clash-subscription-from-support/",
+   "lastmod": "2026-12-24",
+   "title": "向机场客服索取 Clash 订阅：流程、话术与各家资料所列客服渠道 | Clash Note",
+   "description": "机场没有公开订阅入口时，如何通过官网客服渠道索取适用于 Clash 的订阅：四步流程、可直接使用的提问话术、安全注意事项，以及本站机场资料里各家所列的客服渠道。",
+   "h1": "向机场客服索取 Clash 订阅：流程、话术与各家资料所列客服渠道",
+   "canonical": "https://clashnote.blog/posts/get-clash-subscription-from-support/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 22661,
+   "utf8Bytes": 30218
+  },
+  {
+   "url": "/posts/how-to-choose-clash-airport/",
+   "lastmod": "2026-12-24",
+   "title": "Clash 机场怎么选：先确认能不能导入，再看套餐与线路 | Clash Note",
+   "description": "想用 Clash 导入机场订阅，购买前该确认什么：订阅能否获取、如何向客服索取、订阅资格怎么核对、该问客服哪些问题、套餐与线路怎么读、为什么要问清资格再定付款周期，以及购买后如何验证。附本站机场资料的使用方法。",
+   "h1": "Clash 机场怎么选：先确认能不能导入，再看套餐与线路",
+   "canonical": "https://clashnote.blog/posts/how-to-choose-clash-airport/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 24738,
+   "utf8Bytes": 34395
+  },
+  {
+   "url": "/posts/how-to-read-speedtest-images/",
+   "lastmod": "2026-12-12",
+   "title": "如何正确阅读机场节点测速图 | Clash Note",
+   "description": "一张测速图能说明什么、不能说明什么：区分 TLS RTT、HTTPS 延迟、下载上传速度、流媒体与 AI 可用性，以及判断一张图是否可信的检查清单。",
+   "h1": "如何正确阅读机场节点测速图",
+   "canonical": "https://clashnote.blog/posts/how-to-read-speedtest-images/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19587,
+   "utf8Bytes": 24366
+  },
+  {
+   "url": "/posts/iepl-iplc-bgp-explained/",
+   "lastmod": "2026-12-12",
+   "title": "IEPL、IPLC、BGP 机场线路有什么区别，怎么看资料 | Clash Note",
+   "description": "讲清机场宣传里 IEPL、IPLC、BGP 各是什么意思、能说明什么、不能说明什么，并给出读机场资料时的核对清单，避免只看&#34;专线&#34;二字就下结论。",
+   "h1": "IEPL、IPLC、BGP 机场线路有什么区别，怎么看资料",
+   "canonical": "https://clashnote.blog/posts/iepl-iplc-bgp-explained/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19867,
+   "utf8Bytes": 24870
+  },
+  {
+   "url": "/posts/mihomo-dns-fake-ip-redir-host/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo DNS 模式：Fake-IP 与 Redir-Host 有什么区别 | Clash Note",
+   "description": "Mihomo 的 fake-ip 与 redir-host 有何区别：enhanced-mode 取值、fake-ip-filter、各类 nameserver 的分工、TUN dns-hijack 的关系，附示例与回退。",
+   "h1": "Mihomo DNS 模式：Fake-IP 与 Redir-Host 有什么区别",
+   "canonical": "https://clashnote.blog/posts/mihomo-dns-fake-ip-redir-host/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 27633,
+   "utf8Bytes": 33964
+  },
+  {
+   "url": "/posts/mihomo-log-level-and-log-reading/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo 日志级别与日志怎么看：从 error 到 debug | Clash Note",
+   "description": "讲清 Mihomo 日志 log-level 的五个取值（silent、error、warning、info、debug）各输出什么，以及排查问题时怎样读日志、什么时候临时调到 debug，并提醒控制器的安全设置。",
+   "h1": "Mihomo 日志级别与日志怎么看：从 error 到 debug",
+   "canonical": "https://clashnote.blog/posts/mihomo-log-level-and-log-reading/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 24863,
+   "utf8Bytes": 32104
+  },
+  {
+   "url": "/posts/mihomo-proxy-groups-guide/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo 策略组（proxy-groups）怎么写：字段、类型与常见错误 | Clash Note",
+   "description": "Clash 策略组 proxy-groups 的写法说明：整理 name、type、proxies、use、url、interval 等通用字段的含义，给出最小可用示例，并列出名称不一致、引用不存在的组等常见错误。",
+   "h1": "Mihomo 策略组（proxy-groups）怎么写：字段、类型与常见错误",
+   "canonical": "https://clashnote.blog/posts/mihomo-proxy-groups-guide/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 24500,
+   "utf8Bytes": 30903
+  },
+  {
+   "url": "/posts/mihomo-rule-providers-guide/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo 规则集 rule-providers 入门 | Clash Note",
+   "description": "Mihomo rule-providers 规则集入门：说明 type、behavior、format、interval、path 各字段的含义与搭配，给出 RULE-SET 的引用写法、示例配置和常见报错的排查方向。",
+   "h1": "Mihomo 规则集 rule-providers 入门：type、behavior 与 RULE-SET",
+   "canonical": "https://clashnote.blog/posts/mihomo-rule-providers-guide/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 24144,
+   "utf8Bytes": 30205
+  },
+  {
+   "url": "/posts/mihomo-yaml-anchors-and-config-backup/",
+   "lastmod": "2026-12-18",
+   "title": "Mihomo 配置里的 YAML 锚点与配置文件备份恢复 | Clash Note",
+   "description": "讲清 Mihomo 配置里 YAML 锚点 &amp;、*、&lt;&lt; 的含义与 proxy-providers 合并写法，并给出改配置前备份、出错后恢复的通用做法，附检查与回退步骤。",
+   "h1": "Mihomo 配置里的 YAML 锚点与配置文件备份恢复",
+   "canonical": "https://clashnote.blog/posts/mihomo-yaml-anchors-and-config-backup/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 24678,
+   "utf8Bytes": 31379
+  },
+  {
+   "url": "/posts/mihomo-yaml-basics/",
+   "lastmod": "2026-12-12",
+   "title": "Mihomo YAML 配置文件入门 | Clash Note",
+   "description": "读懂 Mihomo 配置文件的结构：基础端口、DNS、proxies、proxy-groups、rules 五大块，附 YAML 缩进规则与最小可读示例。",
+   "h1": "Mihomo YAML 配置文件入门",
+   "canonical": "https://clashnote.blog/posts/mihomo-yaml-basics/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 21361,
+   "utf8Bytes": 25152
+  },
+  {
+   "url": "/posts/no-nodes-after-import/",
+   "lastmod": "2026-12-18",
+   "title": "Clash 导入订阅成功但没有节点如何处理 | Clash Note",
+   "description": "Clash 订阅显示导入成功但代理页没有节点：从订阅内容是否为空、格式是否兼容、扩展配置过滤和 Mihomo 内核版本四个方向逐步排查并验证。",
+   "h1": "Clash 导入订阅成功但没有节点如何处理",
+   "canonical": "https://clashnote.blog/posts/no-nodes-after-import/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 18483,
+   "utf8Bytes": 22662
+  },
+  {
+   "url": "/posts/override-keep-config-on-update/",
+   "lastmod": "2026-12-12",
+   "title": "Clash 规则覆写与防止更新覆盖配置 | Clash Note",
+   "description": "订阅更新会覆盖手动修改。用 Clash Verge Rev 的扩展配置（Merge 与 Script）追加规则、策略组，既保留自定义内容，又不被更新冲掉。",
+   "h1": "Clash 规则覆写与防止更新覆盖配置",
+   "canonical": "https://clashnote.blog/posts/override-keep-config-on-update/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 20209,
+   "utf8Bytes": 24466
+  },
+  {
+   "url": "/posts/register-official-account-get-clash-subscription/",
+   "lastmod": "2026-12-24",
+   "title": "想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接 | Clash Note",
+   "description": "想用 Clash、Clash Verge Rev 等第三方客户端的完整路线：先向机场官方客服确认是否提供订阅、哪些套餐符合条件（需要时先注册，注册不等于付款），确认后再购买，按官方指引取得订阅链接，导入并验证；附安全注意事项。",
+   "h1": "想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接",
+   "canonical": "https://clashnote.blog/posts/register-official-account-get-clash-subscription/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 23233,
+   "utf8Bytes": 31696
+  },
+  {
+   "url": "/posts/subscription-error-401-403-404/",
+   "lastmod": "2026-12-18",
+   "title": "订阅导入报错 401、403、404 与超时怎么排查 | Clash Note",
+   "description": "Clash 导入订阅时报 401、403、404 或超时怎么办？区分四类报错的含义，给出每一类的检查顺序、处理方式与仍然失败时的下一步。",
+   "h1": "订阅导入报错 401、403、404 与超时怎么排查",
+   "canonical": "https://clashnote.blog/posts/subscription-error-401-403-404/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19500,
+   "utf8Bytes": 24033
+  },
+  {
+   "url": "/posts/subscription-update-failed/",
+   "lastmod": "2026-12-18",
+   "title": "Clash 订阅更新失败、失效与版本兼容 | Clash Note",
+   "description": "订阅此前正常、现在更新失败：区分链接失效、账号状态、网络限制和客户端版本不兼容四类原因并给出处理步骤。",
+   "h1": "Clash 订阅更新失败、失效与版本兼容",
+   "canonical": "https://clashnote.blog/posts/subscription-update-failed/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 18807,
+   "utf8Bytes": 22932
+  },
+  {
+   "url": "/posts/system-proxy-vs-tun/",
+   "lastmod": "2026-12-12",
+   "title": "Windows 系统代理与 TUN 模式有什么区别 | Clash Note",
+   "description": "系统代理依赖程序自愿遵守设置，TUN 通过虚拟网卡接管流量；比较两者的原理、覆盖范围、权限要求和适用场景。",
+   "h1": "Windows 系统代理与 TUN 模式有什么区别",
+   "canonical": "https://clashnote.blog/posts/system-proxy-vs-tun/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19295,
+   "utf8Bytes": 23494
+  },
+  {
+   "url": "/posts/tun-mode-cannot-enable/",
+   "lastmod": "2026-12-18",
+   "title": "Clash TUN 模式无法开启的排查 | Clash Note",
+   "description": "Clash TUN 模式开关打不开、开了没效果或报错：按服务模式、管理员权限、冲突软件、TUN 配置项与日志的顺序逐步排查，并给出回退方案。",
+   "h1": "Clash TUN 模式无法开启的排查",
+   "canonical": "https://clashnote.blog/posts/tun-mode-cannot-enable/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 19908,
+   "utf8Bytes": 24111
+  },
+  {
+   "url": "/posts/windows-no-internet-after-exit/",
+   "lastmod": "2026-12-18",
+   "title": "退出 Clash 后 Windows 仍无法联网怎么办 | Clash Note",
+   "description": "关闭 Clash 后浏览器仍打不开网页，多半是系统代理残留。用图形界面或 PowerShell 关闭代理、刷新 DNS，并说明如何避免再次发生。",
+   "h1": "退出 Clash 后 Windows 仍无法联网怎么办",
+   "canonical": "https://clashnote.blog/posts/windows-no-internet-after-exit/",
+   "robots": "index,follow,max-image-preview:large",
+   "jsonld": [
+    "Article",
+    "BreadcrumbList"
+   ],
+   "chars": 20153,
+   "utf8Bytes": 24490
+  }
+ ]
+}

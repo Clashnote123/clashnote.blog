@@ -1,4 +1,7 @@
-﻿// 将 editorial.yml 中与兼容性相关的措辞按证据层次统一（可重复运行）
+// 2026-12-24：本脚本里的文案早于「订阅资格」数据层，重新运行会把 editorial.yml 里已修正的措辞改回旧说法。
+// 需要重跑时，先把脚本内的相关句子改成与 lib/subscription.js 一致的口径，再删除下面这一行。
+throw new Error('已停用：请先按 lib/subscription.js 的口径更新本脚本的文案（见文件头说明）');
+// 将 editorial.yml 中与兼容性相关的措辞按证据层次统一（可重复运行）
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml'); const f = 'source/_data/editorial.yml';
 const ed = yaml.load(fs.readFileSync(f, 'utf8'));

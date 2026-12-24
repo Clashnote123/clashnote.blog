@@ -52,13 +52,6 @@ hexo.extend.helper.register('jsonld', function (obj) {
 hexo.extend.helper.register('cycle_label', function (k) {
   return { month: '月付', quarter: '季付', halfyear: '半年付', year: '年付', twoyear: '两年付', threeyear: '三年付' }[k] || k;
 });
-hexo.extend.helper.register('clash_badge', function (c) {
-  // 统一数据源 clashSupport；字段缺失时回退为「待核实」，绝不输出 undefined
-  const MAP = { supported: ['ok', '支持导入 Clash'], unsupported: ['no', '暂不支持导入 Clash'], unknown: ['mid', 'Clash 兼容待核实'] };
-  const st = c && MAP[c.status] ? c.status : 'unknown';
-  const title = String((c && c.evidence) || '').replace(/"/g, '&quot;');
-  return `<span class="badge badge-${MAP[st][0]}" title="${title}">${MAP[st][1]}</span>`;
-});
 hexo.extend.helper.register('post_url', function (slug) {
   return '/posts/' + slug + '/';
 });

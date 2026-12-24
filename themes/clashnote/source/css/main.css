@@ -208,7 +208,7 @@ summary::-webkit-details-marker { display: none; } summary::after { content: "+"
 .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
 .copy-btn { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.1); color: #cfd8ee; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: .75rem; cursor: pointer; }
 .copy-btn:hover { background: rgba(255,255,255,.2); }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; font-size: .92rem; } .prose th, .prose td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; } .prose th { background: var(--soft-2); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; font-size: .92rem; } .prose th, .prose td { overflow-wrap: normal; min-width: 5.5em; } .prose th, .prose td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; } .prose th { background: var(--soft-2); }
 .hljs-comment, .hljs-quote { color: #7f8db0; } .hljs-attr, .hljs-attribute, .hljs-keyword { color: #8fb3ff; } .hljs-string, .hljs-number, .hljs-literal { color: #9be3b1; } .hljs-meta, .hljs-built_in { color: #f5c984; }
 .post-faq, .post-sources, .related { margin-top: 40px; } .post-sources ul { padding-left: 1.2em; font-size: .92rem; }
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 0; } .pn a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; color: var(--text); } .pn a:hover { border-color: var(--primary); text-decoration: none; }
@@ -284,3 +284,40 @@ summary::-webkit-details-marker { display: none; } summary::after { content: "+"
 .sub-badge { white-space: nowrap; }
 .sub-evi { font-size: .8rem; color: var(--muted); }
 .a-facts .sub-facts-row dd { line-height: 1.6; }
+
+/* 2026-12-24: 机场目录 —— 订阅状态 / 证据等级筛选（共 7 个控件）与订阅资格速查表 */
+@media (min-width: 1025px) { .f-row.f-row-7 { grid-template-columns: repeat(4, 1fr); } .f-row.f-row-7 .f-grow { grid-column: span 2; } }
+@media (min-width: 641px) and (max-width: 1024px) { .f-row.f-row-7 .f-grow { grid-column: 1 / -1; } }
+.f-row.f-row-7 .f-field { min-width: 0; } .f-row.f-row-7 select { text-overflow: ellipsis; }
+.sub-intro { max-width: 900px; }
+.sub-tbl { min-width: 1000px; }
+.sub-tbl th, .sub-tbl td { padding: 10px 12px; }
+.sub-tbl thead th { white-space: normal; vertical-align: bottom; }
+.sub-tbl thead th:nth-child(3) { min-width: 180px; } .sub-tbl thead th:nth-child(4) { min-width: 132px; }
+.sub-tbl thead th:nth-child(5) { min-width: 150px; } .sub-tbl thead th:nth-child(6) { min-width: 230px; }
+.sub-tbl tbody th { background: var(--card); font-weight: 650; white-space: nowrap; } .sub-tbl tbody tr:last-child th { border-bottom: 0; }
+.sub-tbl thead th:first-child, .sub-tbl tbody th { position: sticky; left: 0; z-index: 1; }
+.sub-tbl td:nth-child(2), .sub-tbl td:nth-child(7) { white-space: nowrap; }
+.sub-tbl .sub-evi { display: block; margin-top: 4px; }
+.table-wrap[tabindex]:focus-visible { outline-offset: -3px; }
+.empty .empty-sub { max-width: 640px; margin: 12px auto 0; font-size: .92rem; color: var(--muted); }
+@media (max-width: 640px) { .sub-tbl { min-width: 900px; font-size: .86rem; } .sub-tbl th, .sub-tbl td { padding: 9px 10px; } .sub-tbl thead th:nth-child(6) { min-width: 200px; } }
+
+/* 2026-12-24: 卡片标签列加宽；详情页折叠块间距；对比表证据等级换行 */
+.a-card .a-facts div { grid-template-columns: 8.2em minmax(0, 1fr); }
+.d-sec > details { margin: 12px 0; }
+.tbl[data-cmp-table] .sub-evi { display: block; margin-top: 4px; }
+
+/* 2026-12-24（复审修正）：
+   1. 对比页三张静态表首列（机场名）固定，横向滚动到订阅状态两列时仍能对上是哪一家；写法与 .cmp-tbl / .sub-tbl 的首列一致
+   2. 窄屏下卡片里的订阅资格行不再分左右两列：标签和内容排成一段、占满卡片宽度，避免内容列过窄被拆成很多行
+      （实测 320–414px 卡片总高度比两列、比「标签单独一行」都低；更宽时两列更省，所以只到 430px）
+   3. 首页「订阅资格速查」在浅底版块上，三张入口卡改用页面底色以便与版块背景区分 */
+.tbl[data-cmp-table] th:first-child, .tbl[data-cmp-table] td:first-child { position: sticky; left: 0; z-index: 1; }
+.tbl[data-cmp-table] td:first-child { background: var(--card); font-weight: 600; white-space: nowrap; }
+@media (max-width: 430px) {
+  .a-card .a-facts .sub-facts-row { display: block; }
+  .a-card .a-facts .sub-facts-row dt, .a-card .a-facts .sub-facts-row dd { display: inline; }
+  .a-card .a-facts .sub-facts-row dt::after { content: "："; }
+}
+#sub-check .p-card { background: var(--bg); }
