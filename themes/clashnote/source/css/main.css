@@ -279,3 +279,8 @@ summary::-webkit-details-marker { display: none; } summary::after { content: "+"
 /* 2026-12-18: cards on alt sections; long section leads */
 .section.alt .chips a, .section.alt details { background: var(--bg); }
 .sec-head > div { flex: 1 1 0; min-width: min(100%, 280px); }
+
+/* 2026-12-24: 订阅资格状态组件 */
+.sub-badge { white-space: nowrap; }
+.sub-evi { font-size: .8rem; color: var(--muted); }
+.a-facts .sub-facts-row dd { line-height: 1.6; }

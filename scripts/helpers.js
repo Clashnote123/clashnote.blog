@@ -31,6 +31,17 @@ function stripHtml(html, max) {
   return max ? t.slice(0, max) : t;
 }
 
+const subLib = require('../lib/subscription');
+// 订阅资格：统一从 lib/subscription.js 计算，模板只读结果，不自行拼状态文字
+hexo.extend.helper.register('sub_info', function (a) {
+  const ov = ((this.site.data || {}).subscription || {})[(a || {}).slug] || {};
+  return subLib.subInfo(a, ov);
+});
+hexo.extend.helper.register('sub_summary', function () {
+  const data = this.site.data || {};
+  const ovs = data.subscription || {};
+  return subLib.summarize((data.airports || []).map(a => subLib.subInfo(a, ovs[a.slug] || {})));
+});
 hexo.extend.helper.register('abs', abs);
 hexo.extend.helper.register('yuan', yuan);
 hexo.extend.helper.register('gb', gb);

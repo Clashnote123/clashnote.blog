@@ -1,0 +1,368 @@
+# 订阅资格：人工维护的补充数据（与 source/_data/airports.json 按 slug 对应）。
+# 读取逻辑见 lib/subscription.js。规则：
+#   1. 没有证据的字段保持 null，页面显示「待确认」。不要根据价格、记忆或别家的政策填写。
+#   2. 要改变某家的状态，必须同时填 availability、evidenceStatus、source、sourceDate，否则覆盖不生效。
+#      availability:   public | conditional | customer-service | unsupported | unknown
+#      evidenceStatus: official-written | support-written | import-tested | brand-doc | owner-statement | conflict | unknown
+#   3. 只有 lastVerifiedAt 有日期，且 evidenceStatus 为 official-written / support-written / import-tested 时，
+#      页面才显示「已核实」和最低付款门槛；否则一律「待确认」。
+#   4. evidenceRef 只写脱敏后的凭证位置（例如 docs/evidence/xxx.png），不得包含订阅地址、token、账号、订单号、完整 IP。
+#   5. history 记录政策变化，每条写 date、text、source；旧政策不要删除。
+#   6. 一家机场的政策不得套用到另一家。
+
+lingdongyun:   # 灵动云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「已暂停提供（平台遭遇异常流量攻击，为保护节点安全，暂停第三方客户端订阅链接）」；第三方客户端「暂不支持导入 Clash、小火箭等」"
+      source: "品牌资料 01_灵动云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+muguang-jiasu:   # 暮光加速
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 02_暮光加速.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+breezenet:   # 微风网络
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 03_微风网络.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+feimaoyun:   # 飞猫云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 04_飞猫云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+dalaoyun:   # 大佬云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（只能使用官方客户端）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 05_大佬云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+yinxingren:   # 隐形人
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 06_隐形人.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+tiziyun:   # 梯子云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 07_梯子云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+flyv:   # 飞V
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不对外发放，防止订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 08_飞V.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+wanglang:   # 浪网
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 09_浪网.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+wuyou:   # 无忧
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 10_无忧.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+firefly:   # Firefly
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 11_Firefly.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+weituyun:   # 唯兔云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 12_唯兔云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+lingmao:   # 灵猫
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 13_灵猫.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+quanqiuyun:   # 全球云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 14_全球云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+kuajie:   # 跨界
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 15_跨界.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+shanyue:   # 闪跃
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不推荐使用，避免订阅外泄被他人盗用导致节点拥挤」；第三方客户端「不推荐导入 Clash、小火箭等」"
+      source: "品牌资料 16_闪跃.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'
+
+sogoyun:   # Sogo云
+  availability: null
+  evidenceStatus: null
+  source: null
+  sourceDate: null
+  lastVerifiedAt: null
+  supportedClients: null
+  minimumEligiblePlan: null
+  paymentCycle: null
+  minimumActualPaymentCNY: null
+  credentialsReset: null
+  evidenceRef: null
+  notes: null
+  history:
+    - date: null
+      text: "品牌资料（未标注日期，站内导入 2026-11-06）：订阅链接「不提供（只能使用自研官方客户端）」；第三方客户端「不支持导入 Clash、小火箭等」"
+      source: "品牌资料 17_Sogo云.md"
+    - date: '2026-11-09'
+      text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
+      source: '站长转述'

@@ -2,6 +2,7 @@
 'use strict';
 
 const SITE = 'https://clashnote.blog';
+const subLib = require('../lib/subscription');
 const KNOWN_REGIONS = ['香港', '台湾', '日本', '新加坡', '美国', '韩国', '马来西亚', '越南', '菲律宾', '泰国', '印度', '英国', '法国', '德国', '阿根廷', '土耳其', '巴西'];
 
 function strip(html, max) {
@@ -58,6 +59,12 @@ function lite(a) {
 hexo.extend.generator.register('clashnote-routes', function (locals) {
   const data = locals.data || {};
   const airports = data.airports || [];
+  const subOv = data.subscription || {};
+  // 对比工具用的订阅资格摘要：只输出可公开的状态文字，不输出凭证位置
+  const subLite = a => {
+    const s = subLib.subInfo(a, subOv[a.slug] || {});
+    return { availability: s.availability, evidenceStatus: s.evidenceStatus, verified: s.verified, statusLine: s.statusLine, minPayLabel: s.minPayLabel, sourceLabel: s.sourceLabel, channelLabel: s.channelLabel };
+  };
   const editorial = data.editorial || {};
   const nAir = airports.length; // 标题与描述里的「N 家」由数据计算，不写死
   const routes = [];
@@ -97,7 +104,7 @@ hexo.extend.generator.register('clashnote-routes', function (locals) {
 
   routes.push({
     path: 'data/airports.json',
-    data: JSON.stringify(airports.map(lite)),
+    data: JSON.stringify(airports.map(a => Object.assign(lite(a), { sub: subLite(a) }))),
   });
 
   routes.push({

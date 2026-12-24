@@ -1,0 +1,10 @@
+<%
+/* 订阅资格状态组件。用法：partial('partials/sub-status', { a: a, mode: 'badge' | 'line' | 'facts' })
+   所有文字来自 sub_info(a)，模板不得自行写「支持 / 可用」。 */
+const s = sub_info(locals.a);
+const mode = locals.mode || 'badge';
+%><% if (mode === 'badge') { %><span class="badge badge-<%= s.badge %> sub-badge" title="<%= s.sourceLabel %>"><%= s.availabilityLabel %></span><% } else if (mode === 'line') { %><span class="badge badge-<%= s.badge %> sub-badge"><%= s.availabilityLabel %></span> <span class="sub-evi"><%= s.evidenceLabel %></span><% } else { %>
+<div class="sub-facts-row"><dt>Clash 订阅状态</dt><dd><span class="badge badge-<%= s.badge %> sub-badge"><%= s.availabilityLabel %></span> <span class="sub-evi"><%= s.evidenceLabel %></span></dd></div>
+<div class="sub-facts-row"><dt>获取方式</dt><dd><%= s.channelLabel %></dd></div>
+<div class="sub-facts-row"><dt>订阅资格门槛</dt><dd><%= s.minPayLabel %></dd></div>
+<div class="sub-facts-row"><dt>依据 / 核实</dt><dd><%= s.sourceLabel %>；<%= s.verifiedLabel %></dd></div><% } %>

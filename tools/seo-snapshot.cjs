@@ -1,0 +1,5 @@
+const fs=require('fs'),path=require('path');
+const sm=fs.readFileSync('public/sitemap.xml','utf8'); const locs=[...sm.matchAll(/<loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g)].map(m=>({loc:m[1],lastmod:m[2]||null}));
+const out=locs.map(u=>{ const p=u.loc.replace('https://clashnote.blog',''); const f=path.join('public',decodeURI(p),'index.html'); const h=fs.existsSync(f)?fs.readFileSync(f,'utf8'):''; const g=(re)=>((h.match(re)||[])[1]||'').replace(/<[^>]+>/g,'').trim();
+ return {url:p,lastmod:u.lastmod,title:g(/<title>(.*?)<\/title>/s),description:g(/name="description" content="(.*?)"/s),h1:g(/<h1[^>]*>(.*?)<\/h1>/s),canonical:g(/rel="canonical" href="(.*?)"/),robots:g(/name="robots" content="(.*?)"/),jsonld:[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>{try{const j=JSON.parse(m[1]);return j['@type']||(j['@graph']||[]).map(x=>x['@type']).join('+')}catch(e){return 'INVALID'}}),bytes:h.length}; });
+fs.writeFileSync(process.argv[2],JSON.stringify({capturedAt:process.argv[3],commit:process.argv[4],pages:out},null,1)); console.log('pages',out.length);
