@@ -58,9 +58,12 @@ const noPublic = nAv('public') === 0;
 const nPayTodo = S.filter(s => s.minimumActualPaymentCNY === null || s.minimumActualPaymentCNY === undefined).length;
 const payTodoText = nPayTodo === N ? N + ' 家全部待确认' : nPayTodo > 0 ? '其中 ' + nPayTodo + ' 家待确认' : '均已有记录';
 // 品牌资料写不提供 / 暂停、但因与站长转述冲突而归在「待核实」的家数：要明说，免得「资料写明不提供（0）」被读成没有这类资料
-const nConflict = nEv('conflict');
+const docNo = A.map((a, i) => ({ a: a, s: S[i] })).filter(x => (x.a.clashSupport || {}).conflictWithBrandDoc);
+const nConflict = docNo.length;
+const docNoUnk = docNo.filter(x => x.s.availability === 'unknown').length;
+const docNoAsk = docNo.filter(x => x.s.availability === 'customer-service').map(x => x.a.name);
 const conflictNote = nConflict > 0
-  ? '品牌资料写的是不提供、不支持或暂停的有 ' + nConflict + ' 家，因为与站长转述不一致，归在「' + avLabel('unknown') + '」，没有计入「' + avLabel('unsupported') + '」。'
+  ? '品牌资料写的是不提供、不支持或暂停的有 ' + nConflict + ' 家，与站长转述不一致，没有计入「' + avLabel('unsupported') + '」：' + [docNoUnk ? docNoUnk + ' 家归在「' + avLabel('unknown') + '」' : '', docNoAsk.length ? docNoAsk.join('、') + '按站长转述归在「' + avLabel('customer-service') + '」' : ''].filter(Boolean).join('，') + '。'
   : '';
 
 // ItemList：只声明这是一份无序清单（固定编辑顺序，非排名），每项仅 position / name / url

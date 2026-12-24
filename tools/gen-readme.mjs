@@ -44,7 +44,7 @@ ${air.length} 家机场按**固定的编辑顺序**排列，**不是性能排名
 |---|---|---|---|---|---|
 ${rows.join('\n')}
 
-**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 ${air.filter(a => a.clashSupport.compat === 'support_after_contact').length} 家的品牌资料只写“不推荐”，${air.filter(a => a.clashSupport.compat === 'unverified').length} 家写的是不支持或暂停、与站长转述不一致，标为待核实。具体以客服答复为准。
+**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 ${air.filter(a => a.clashSupport.compat === 'support_after_contact').length} 家的品牌资料只写“不推荐”，${air.filter(a => a.clashSupport.compat === 'unverified').length} 家写的是不支持或暂停、与站长转述不一致。具体以客服答复为准。
 
 - 流程与话术：[向机场客服索取 Clash 订阅](${SITE}/posts/get-clash-subscription-from-support/)
 - 完整路线：[想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接](${SITE}/posts/register-official-account-get-clash-subscription/)

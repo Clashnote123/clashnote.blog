@@ -14,10 +14,10 @@
 #   6. 一家机场的政策不得套用到另一家。
 
 lingdongyun:   # 灵动云
-  availability: null
-  evidenceStatus: null
-  source: null
-  sourceDate: null
+  availability: customer-service
+  evidenceStatus: owner-statement
+  source: '状态由站长指定'
+  sourceDate: '2026-12-24'
   lastVerifiedAt: null
   supportedClients: null
   minimumEligiblePlan: null
@@ -33,6 +33,9 @@ lingdongyun:   # 灵动云
     - date: '2026-11-09'
       text: "站长转述：该机场可通过订阅链接导入 Clash 等第三方客户端，订阅链接须通过客服渠道获取，没有公开入口（无书面记录）"
       source: '站长转述'
+    - date: '2026-12-24'
+      text: "本站标注由「待核实」改为「需向客服确认」。依据仍是站长转述，无书面记录；没有收到新的官方说明，品牌资料中的暂停说明照旧保留"
+      source: '站长指定'
 
 muguang-jiasu:   # 暮光加速
   availability: null

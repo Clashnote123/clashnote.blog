@@ -35,7 +35,8 @@ const curCallout = { ok: 'callout-ok', warn: 'callout-warn', mid: 'callout-mid',
 const docSub = (cs.brandDocument || {}).subscription || '';
 const docThird = (cs.brandDocument || {}).thirdParty || '';
 const docQuote = docSub ? '订阅链接「' + docSub + '」' : docThird ? '第三方客户端「' + docThird + '」' : '不提供或暂停';
-const isConflict = !s.verified && s.evidenceStatus === 'conflict';
+// 看品牌资料本身是否写不提供 / 暂停，不看状态标签：标签由站长改为「需向客服确认」时，资料原话仍要照实显示
+const isConflict = !s.verified && (s.evidenceStatus === 'conflict' || cs.conflictWithBrandDoc === true);
 // 资料自己区分了新订单与老用户时，照资料原话点出这一区别（只在资料这样写的品牌上出现）
 const docOldUser = isConflict && docSub.indexOf('老用户') > -1 && docSub.indexOf('新订单') > -1;
 // 站长转述是否是同一句话、同一日期（由数据计算）

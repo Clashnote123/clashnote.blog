@@ -15,7 +15,8 @@ const subGroups = AV_ORDER.concat(Object.keys(sum.byAvailability).filter(k => !A
       evi: members.map(x => x.evidenceLabel).filter((v, i, arr) => v && arr.indexOf(v) === i)
     };
   });
-const nUnknown = sum.byAvailability.unknown || 0;
+// 品牌资料写不支持或暂停的家数：看资料本身，不看状态标签
+const nDocNo = A.filter(a => (a.clashSupport || {}).conflictWithBrandDoc).length;
 const todoSub = subs.filter(x => x.minimumActualPaymentCNY === null);
 const nMinTodo = todoSub.length;
 const todoLabel = (todoSub[0] || {}).minPayLabel || '';
@@ -111,7 +112,7 @@ const wiki = hub_posts('wiki');
     <div class="post-grid">
       <article class="p-card"><h3><a href="/posts/airport-subscription-link-explained/">机场订阅是什么</a></h3><p>机场是提供节点的商业服务。机场订阅通常是一条带个人凭证的订阅链接，客户端通过它下载并更新节点配置。官方客户端靠账号登录，不一定用到订阅；Clash 必须有一份格式兼容的订阅才能读到节点。</p></article>
       <article class="p-card"><h3><a href="/posts/how-to-choose-clash-airport/">Clash 机场怎么选</a></h3><p>顺序是：先确认能否拿到兼容 Clash 的订阅、怎么拿，再比较套餐与线路；首次购买选符合条件的最小周期，导入后立刻验证。本站不做性能排名，也不替任何机场保证一定能导入 Clash。</p></article>
-      <article class="p-card"><h3><a href="/posts/get-clash-subscription-from-support/">Clash 机场订阅怎么获取</a></h3><p>本站收录的 <%= A.length %> 家机场都没有公开的订阅入口。站长转述可通过官网客服渠道询问 Clash 订阅（无书面记录）<% if (nUnknown) { %>，其中 <%= nUnknown %> 家的品牌资料写的是不支持或暂停、待核实<% } %>。购买前请先向客服确认，不要购买转售订阅。</p></article>
+      <article class="p-card"><h3><a href="/posts/get-clash-subscription-from-support/">Clash 机场订阅怎么获取</a></h3><p>本站收录的 <%= A.length %> 家机场都没有公开的订阅入口。站长转述可通过官网客服渠道询问 Clash 订阅（无书面记录）<% if (nDocNo) { %>，其中 <%= nDocNo %> 家的品牌资料写的是不支持或暂停，与转述不一致<% } %>。购买前请先向客服确认，不要购买转售订阅。</p></article>
     </div>
   </div>
 </section>

@@ -30,7 +30,7 @@
 | 16 | **[闪跃](https://clashnote.blog/airports/shanyue/)** | ¥24（闪动 Flicker 150 GB） | 香港、台湾、日本、新加坡、美国 | 全 IPLC 专线、原生 IP，闪动档 150 GB ¥24；支持 Linux，流量与设备规则以官网为准 | [官网注册](https://vip02.flashleapaff.com/#/?code=mS7mSSyk) |
 | 17 | **[Sogo云](https://clashnote.blog/airports/sogoyun/)** | ¥25（基础版 150 GB） | 香港、台湾、日本、新加坡、美国 等 | IEPL + 三网 BGP，资料称覆盖 15 个国家和地区；提供 4 档不限时流量，支持软路由 | [官网注册](https://wzjc.sogoyunaff.cc/#/?code=EJx2Kerr) |
 
-**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 9 家的品牌资料只写“不推荐”，8 家写的是不支持或暂停、与站长转述不一致，标为待核实。具体以客服答复为准。
+**Clash 订阅怎么拿：** 这些机场没有公开的订阅入口，站长转述可通过官网客服渠道获取 Clash 订阅（无书面记录）。其中 9 家的品牌资料只写“不推荐”，8 家写的是不支持或暂停、与站长转述不一致。具体以客服答复为准。
 
 - 流程与话术：[向机场客服索取 Clash 订阅](https://clashnote.blog/posts/get-clash-subscription-from-support/)
 - 完整路线：[想用 Clash 或第三方客户端？先注册官方账号，再向客服索取订阅链接](https://clashnote.blog/posts/register-official-account-get-clash-subscription/)
